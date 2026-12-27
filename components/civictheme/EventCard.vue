@@ -16,7 +16,7 @@
         >
       </div>
       <div class="ct-event-card__title">
-        <LocalgovAnchor v-if="to" :to="to" class="ct-event-card__title-link">{{
+        <LocalgovAnchor v-if="to" :to="to" :new-window="newWindow" class="ct-event-card__title-link">{{
           title
         }}</LocalgovAnchor>
         <template v-else>{{ title }}</template>

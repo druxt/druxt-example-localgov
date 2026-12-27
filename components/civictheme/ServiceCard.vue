@@ -10,7 +10,7 @@
       </CivicthemeHeading>
       <CivicthemeItemList :items="links" direction="vertical" class="ct-service-card__links">
         <template #default="{ item }"
-          ><CivicthemeLink :to="item.to" :text="item.text" :theme="theme"
+          ><CivicthemeLink :to="item.to" :text="item.text" :new-window="item.newWindow" :theme="theme"
         /></template>
       </CivicthemeItemList>
     </div>

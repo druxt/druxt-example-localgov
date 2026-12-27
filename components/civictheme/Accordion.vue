@@ -9,7 +9,7 @@
           data-collapsible
           data-collapsible-duration="250"
           data-collapsible-trigger-wide
-          :data-collapsible-collapsed="open[index] ? null : ''"
+          :data-collapsible-collapsed="!ready || open[index] ? null : ''"
         >
           <component :is="`h${level}`" class="ct-accordion__panels__panel__header">
             <button
@@ -17,8 +17,8 @@
               type="button"
               class="ct-accordion__panels__panel__header__button"
               data-collapsible-trigger
-              :data-collapsible-trigger-collapsed="open[index] ? null : ''"
-              :aria-expanded="open[index] ? 'true' : 'false'"
+              :data-collapsible-trigger-collapsed="!ready || open[index] ? null : ''"
+              :aria-expanded="!ready || open[index] ? 'true' : 'false'"
               :aria-controls="`${id}-${index}`"
               @click="$set(open, index, !open[index])"
             >
@@ -27,7 +27,7 @@
             </button>
           </component>
           <div
-            v-show="open[index]"
+            v-show="!ready || open[index]"
             :id="`${id}-${index}`"
             class="ct-accordion__panels__panel__content"
             role="region"
@@ -47,10 +47,10 @@
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import panels from '~/mixins/panels'
 
 export default {
-  mixins: [theme],
+  mixins: [panels],
   props: {
     /** Names the panels on the page, so it is one no other accordion has. */
     id: { type: String, required: true },

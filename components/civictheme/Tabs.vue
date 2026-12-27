@@ -30,11 +30,12 @@
     <div class="ct-tabs__panels">
       <div
         v-for="(panel, index) in panels"
-        v-show="index === selected"
+        v-show="!ready || index === selected"
         :id="`${id}-${index}`"
         :key="index"
-        :class="['ct-tabs__panels__panel', { 'ct-tabs__panel--selected': index === selected }]"
+        :class="['ct-tabs__panels__panel', { 'ct-tabs__panel--selected': !ready || index === selected }]"
         role="tabpanel"
+        tabindex="0"
         :aria-labelledby="`${id}-${index}-tab`"
       >
         <CivicthemeBasicContent :theme="theme" :html="panel.html" />
@@ -44,10 +45,10 @@
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import panels from '~/mixins/panels'
 
 export default {
-  mixins: [theme],
+  mixins: [panels],
   props: {
     id: { type: String, required: true },
     panels: { type: Array, default: () => [] },

@@ -28,6 +28,7 @@
           :data-collapsible="opens(item) ? '' : null"
           :data-collapsible-collapsed="opens(item) && open !== index ? '' : null"
           @focusout="leave(index, $event)"
+          @keydown.esc="dismiss"
         >
           <template v-if="opens(item)">
             <a
@@ -39,7 +40,6 @@
               :data-collapsible-trigger-collapsed="open === index ? null : ''"
               @click.prevent="open = open === index ? null : index"
               @keydown.space.prevent="open = open === index ? null : index"
-              @keydown.esc="open = null"
             >
               <CivicthemeTextIcon
                 :text="item.text"
@@ -116,6 +116,12 @@ export default {
     },
     outside({ target }) {
       if (!this.$el.contains(target)) this.open = null
+    },
+    /** Closes the open drawer, and goes back to the button that opened it. */
+    dismiss({ currentTarget }) {
+      if (this.open === null) return
+      this.open = null
+      currentTarget.querySelector('[aria-expanded]').focus()
     },
     /** Closes a drawer once the keyboard has moved past it. */
     leave(index, { currentTarget, relatedTarget }) {

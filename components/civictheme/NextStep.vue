@@ -5,7 +5,7 @@
         <CivicthemeHeading :level="2" :theme="theme" class="ct-next-step__title">
           <CivicthemeLink
             :to="to"
-            :text="title"
+            :text="`Next: ${title}`"
             :theme="theme"
             icon="right-arrow-2"
             class="ct-next-step__title__link"
