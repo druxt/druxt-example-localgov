@@ -18,6 +18,7 @@
       <UiGrid v-slot="{ item }" :items="shown(items)">
         <UiEventCard
           :title="item.attributes.title"
+          :level="2"
           :to="pathOf(item)"
           :date="eventDate(item.attributes.localgov_event_date)"
           :summary="summaryOf(item)"

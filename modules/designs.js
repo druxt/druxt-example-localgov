@@ -31,6 +31,7 @@ const SHEETS = {
     fonts: ['noto-sans', 400, 600, 700],
     files: () => [
       file('@utrecht/component-library-css/dist/index.css'),
+      file('@utrecht/component-library-css/dist/html.css'),
       file('@nl-design-system-unstable/voorbeeld-design-tokens/dist/theme.css'),
     ],
   },

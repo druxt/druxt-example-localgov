@@ -1,7 +1,7 @@
 <template>
   <LocalgovPage :title="chapterTitle(entity)">
     <UiBasicContent :html="body" />
-    <UiNextStep v-if="next" :title="`Next: ${next.text}`" :to="next.to" />
+    <UiNextStep v-if="next" :title="next.text" :to="next.to" />
     <template #sidebar><UiSideNavigation title="Step by step" :items="chapters" /></template>
   </LocalgovPage>
 </template>

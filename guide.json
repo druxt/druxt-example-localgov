@@ -3,8 +3,8 @@
     "title": "Change every card at once",
     "body": "Drupal has the words, and one Vue file here draws every card like these. Swap the line marked - for the line marked +, and save. Every title grows as you save, with no reload. This is the United Kingdom's card, so have that design chosen in the bar.",
     "file": "components/govuk/NavigationCard.vue",
-    "find": "<h3 class=\"govuk-heading-s\">",
-    "change": "<h3 class=\"govuk-heading-l\">",
+    "find": "<component :is=\"`h${level}`\" class=\"govuk-heading-s\">",
+    "change": "<component :is=\"`h${level}`\" class=\"govuk-heading-l\">",
     "to": "/adult-health-and-social-care",
     "go": "Go to a service",
     "spotlight": ".localgov-govuk-card"

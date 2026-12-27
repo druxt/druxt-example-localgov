@@ -44,8 +44,8 @@ Open: components/govuk/NavigationCard.vue
 
 This is the United Kingdom's card, so have that design chosen in the bar. In the template, swap this line:
 
-    - <h3 class="govuk-heading-s">
-    + <h3 class="govuk-heading-l">
+    - <component :is="`h${level}`" class="govuk-heading-s">
+    + <component :is="`h${level}`" class="govuk-heading-l">
 
 Save. On the "Adult health and social care" page, the title of every card is
 now bigger, and the page did not reload.

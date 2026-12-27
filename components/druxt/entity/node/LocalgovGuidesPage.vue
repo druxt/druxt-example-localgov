@@ -2,7 +2,7 @@
   <LocalgovPage :title="overview ? overview.attributes.title : title" section="Guide">
     <UiHeading>{{ chapterTitle(entity) }}</UiHeading>
     <UiBasicContent :html="body" />
-    <UiNextStep v-if="next" :title="`Next: ${next.text}`" :to="next.to" />
+    <UiNextStep v-if="next" :title="next.text" :to="next.to" />
     <template #sidebar><UiSideNavigation title="In this guide" :items="chapters" /></template>
   </LocalgovPage>
 </template>

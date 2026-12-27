@@ -383,3 +383,12 @@
     overflow-y: auto;
   }
 }
+
+/* GOV.UK Frontend has no striped table. */
+.localgov-govuk-table--striped tbody tr:nth-child(odd) {
+  background: #f3f2f1;
+}
+
+.localgov-govuk-table--striped :is(th, td):first-child {
+  padding-left: 10px;
+}

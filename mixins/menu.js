@@ -27,6 +27,12 @@ export default {
     toggle(index) {
       this.open = this.open === index ? null : index
     },
+    /** Closes the open panel, and goes back to the button that opened it. */
+    dismiss({ currentTarget }) {
+      if (this.open === null) return
+      this.open = null
+      currentTarget.querySelector('[aria-expanded]').focus()
+    },
     /** Closes a panel once the keyboard has moved past it. */
     leave(index, { currentTarget, relatedTarget }) {
       if (relatedTarget && this.open === index && !currentTarget.contains(relatedTarget))

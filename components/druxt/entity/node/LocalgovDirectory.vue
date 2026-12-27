@@ -15,7 +15,7 @@
     >
       <UiSingleFilter :items="filters(items)" />
       <UiGrid v-slot="{ item }" :items="shown(items)">
-        <UiPromoCard :title="item.attributes.title" :to="pathOf(item)" :summary="summaryOf(item)" />
+        <UiPromoCard :title="item.attributes.title" :level="2" :to="pathOf(item)" :summary="summaryOf(item)" />
       </UiGrid>
     </LocalgovList>
   </LocalgovPage>

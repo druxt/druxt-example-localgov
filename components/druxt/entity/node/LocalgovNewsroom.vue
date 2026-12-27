@@ -15,6 +15,7 @@
       <UiGrid v-slot="{ item }" :items="items">
         <UiPromoCard
           :title="item.attributes.title"
+          :level="2"
           :to="pathOf(item)"
           :date="dateOf(item.attributes.localgov_news_date)"
           :summary="summaryOf(item)"

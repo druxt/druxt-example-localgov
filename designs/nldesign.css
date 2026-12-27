@@ -20,11 +20,12 @@
   margin: 0;
 }
 
-.localgov-text > * {
+/* The kit's styles for plain HTML leave no space between its parts. */
+.localgov-text.utrecht-html > * {
   margin: 0 0 1rem;
 }
 
-.localgov-text > :last-child {
+.localgov-text.utrecht-html > :last-child {
   margin-bottom: 0;
 }
 
@@ -569,4 +570,8 @@
   .localgov-nldesign-header__inner {
     padding-block: 0.75rem;
   }
+}
+
+.localgov-nldesign-table--striped tbody tr:nth-child(odd) {
+  background: var(--basis-color-accent-1-bg-subtle);
 }

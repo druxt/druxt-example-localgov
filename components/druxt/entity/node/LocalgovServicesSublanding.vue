@@ -9,6 +9,7 @@
       <UiGrid v-slot="{ item }" :items="items">
         <UiNavigationCard
           :title="item.attributes.title"
+          :level="2"
           :to="pathOf(item)"
           :summary="summaryOf(item)"
         />
