@@ -236,11 +236,13 @@ for (const [id, design] of [
     test('a guide goes to its next page', async ({ page }) => {
       await page.goto('/order-copy-certificate')
       await expect(heading(page, 'Information to provide', 2)).toBeVisible()
-      await content(page).getByRole('link', { name: 'Next: Order a copy of a certificate' }).click()
+      await content(page)
+        .getByRole('link', { name: /^Next ?: Order a copy of a certificate$/ })
+        .click()
       await expect(page).toHaveURL(/\/order-copy-certificate\/order-copy-certificate$/)
       await expect(heading(page, 'Information to provide', 2)).toHaveCount(0)
       await expect(
-        content(page).getByRole('link', { name: 'Next: Other certificates' })
+        content(page).getByRole('link', { name: /^Next ?: Other certificates$/ })
       ).toBeVisible()
     })
 
@@ -267,6 +269,39 @@ for (const [id, design] of [
         await expect(second).toHaveAttribute('aria-selected', 'true', { timeout: 1000 })
       }).toPass()
       await expect(content(page).getByRole('tabpanel')).toHaveCount(1)
+    })
+
+    test('panels can be read with no JavaScript', async ({ baseURL, browser }) => {
+      const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+      const page = await context.newPage()
+      await page.goto(`/fostering/types-fostering?design=${id}`)
+      await expect(
+        content(page).getByRole('button', { name: 'Short-term foster care' })
+      ).toHaveAttribute('aria-expanded', 'true')
+      const panel = await content(page)
+        .locator('[aria-controls]')
+        .first()
+        .getAttribute('aria-controls')
+      await expect(page.locator(`[id="${panel}"]`)).toBeVisible()
+      await page.goto(`/test-subsite-demo-all-components/example-page-tables-and-tabs?design=${id}`)
+      const tabs = await content(page).getByRole('tab').count()
+      expect(tabs).toBeGreaterThan(1)
+      await expect(content(page).getByRole('tabpanel')).toHaveCount(tabs)
+      await context.close()
+    })
+
+    test('Escape closes the menu, and goes back to its button', async ({ page }) => {
+      await page.goto('/')
+      const services = menu(page).getByRole('button', { name: 'Services', exact: true })
+      const link = menu(page).getByRole('link', { name: 'Adult health and social care' })
+      await expect(async () => {
+        await services.click()
+        await expect(link).toBeVisible({ timeout: 1000 })
+      }).toPass()
+      await link.focus()
+      await page.keyboard.press('Escape')
+      await expect(link).toBeHidden()
+      await expect(services).toBeFocused()
     })
 
     test('an alert is on its page, and stays closed once closed', async ({ page }) => {
