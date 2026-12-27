@@ -42,9 +42,10 @@ export default {
     eventDate,
     pathOf,
     summaryOf,
-    yearOf: ({ attributes }) => (attributes.localgov_event_date || {}).value.slice(0, 4),
+    /** The year its card says, in the event's own time zone. */
+    yearOf: ({ attributes }) => (eventDate(attributes.localgov_event_date) || {}).year,
     filters(items) {
-      return [...new Set(items.map(this.yearOf))].sort().map((year) => ({
+      return [...new Set(items.map(this.yearOf).filter(Boolean))].sort().map((year) => ({
         text: year,
         selected: year === this.year,
         to: { path: this.$route.path, query: year === this.year ? {} : { year } },

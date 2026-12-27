@@ -96,7 +96,7 @@ export const dateOf = (value, timeZone = 'UTC') => {
  * When an event is: its day and its hours, in the event's own time zone.
  *
  * @param {object} [value] - A Smart Date value: a start, an end and a zone.
- * @returns {{ iso: string, text: string, hours: string }|null} The time.
+ * @returns {{ iso: string, text: string, hours: string, year: string }|null} The time.
  */
 export const eventDate = (value) => {
   const { end_value: end, timezone, value: start } = value || {}
@@ -110,6 +110,7 @@ export const eventDate = (value) => {
     iso: start,
     text: last && last.text !== day.text ? `${day.text} to ${last.text}` : day.text,
     hours: end ? `${hour(start)} to ${hour(end)}` : hour(start),
+    year: day.text.slice(-4),
   }
 }
 
@@ -123,6 +124,31 @@ export const addressLines = (address) =>
   ['address_line1', 'address_line2', 'locality', 'administrative_area', 'postal_code']
     .map((line) => (address || {})[line])
     .filter(Boolean)
+
+/**
+ * How to reach the people behind a page of services.
+ *
+ * @param {object} attributes - The node's attributes.
+ * @returns {object|null} What <LocalgovContact> takes, or null with nothing to say.
+ */
+export const contactOf = (attributes) => {
+  const online = attributes.localgov_contact_us_online
+  const map = linkOf(attributes.localgov_link_to_map)
+  const contact = {
+    address: [
+      attributes.localgov_address_first_line,
+      ...((attributes.localgov_address || {}).value || '').split(/\r?\n/),
+    ].filter(Boolean),
+    phone: attributes.localgov_phone || '',
+    email: attributes.localgov_email_address || '',
+    hours: plain((attributes.localgov_opening_hours || {}).processed),
+    more: [
+      online && { label: 'Online', to: online, text: 'Contact us online' },
+      map && { label: 'Map', to: map.to, text: 'See it on a map' },
+    ].filter(Boolean),
+  }
+  return Object.values(contact).some(({ length }) => length) ? contact : null
+}
 
 /**
  * What a size in bytes is called.
@@ -186,7 +212,7 @@ export const alertType = (type) =>
  * paths, each with `*` for anything, and no list means every page.
  *
  * @param {object} [visibility] - The banner's `visibility`.
- * @param {string} path - The page's path.
+ * @param {string|string[]} path - The page's path, or every path it has.
  * @param {boolean} [front] - Whether it is the front page.
  * @returns {boolean} True when the banner shows there.
  */
@@ -203,7 +229,8 @@ export const alertShows = (visibility, path, front = false) => {
       .split('*')
       .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))
       .join('.*')
-    return new RegExp(`^${expression}$`, 'i').test(path)
+    const isIt = new RegExp(`^${expression}$`, 'i')
+    return [path].flat().some((one) => isIt.test(one))
   })
   // Drupal sends the setting as the text of a checkbox: "0" is off.
   return Number(negate) ? !matches : matches

@@ -21,11 +21,21 @@ for (const name of Object.keys(COMPONENTS.govuk)) {
   })
 }
 
-/** Waits for a stylesheet, so a page is never seen without one. */
+/**
+ * Whether a stylesheet has loaded, so a page is never seen without one. It is
+ * asked for as a printer's, which changes nothing on the screen: a browser
+ * remembers a preload that failed, and would not ask for it again. It goes once
+ * it has loaded, or every design would be in a printed page.
+ */
 const loaded = (href) =>
   new Promise((resolve) => {
     const link = document.createElement('link')
-    Object.assign(link, { as: 'style', href, onerror: resolve, onload: resolve, rel: 'preload' })
+    const end = (isLoaded) => () => {
+      resolve(isLoaded)
+      link.remove()
+    }
+    Object.assign(link, { href, media: 'print', rel: 'stylesheet' })
+    Object.assign(link, { onerror: end(false), onload: end(true) })
     document.head.appendChild(link)
   })
 
@@ -53,7 +63,8 @@ export default ({ app, query, req, res }, inject) => {
       return designOf(state.id).page
     },
     async choose(id) {
-      await loaded(css(id))
+      // The page keeps the design it has when the next one can't be had.
+      if (!(await loaded(css(id)))) return
       state.id = designOf(id).id
       document.cookie = cookie()
       // An earlier choice in the address would win when the page loads again.

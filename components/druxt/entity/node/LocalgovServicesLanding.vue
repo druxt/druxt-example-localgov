@@ -46,7 +46,7 @@
 
 <script>
 import node from '~/mixins/node'
-import { linkOf, pathOf, plain, SERVICE_STATUS, summaryOf } from '~/utils/localgov'
+import { contactOf, linkOf, pathOf, SERVICE_STATUS, summaryOf } from '~/utils/localgov'
 
 export default {
   mixins: [node],
@@ -58,26 +58,7 @@ export default {
     },
     tasks: ({ attributes }) =>
       (attributes.localgov_common_tasks || []).map((link) => linkOf(link)).filter(Boolean),
-    contact: ({ attributes }) => {
-      const address = [
-        attributes.localgov_address_first_line,
-        ...((attributes.localgov_address || {}).value || '').split(/\r?\n/),
-      ].filter(Boolean)
-      if (!address.length && !attributes.localgov_phone && !attributes.localgov_email_address)
-        return null
-      const online = attributes.localgov_contact_us_online
-      const map = linkOf(attributes.localgov_link_to_map)
-      return {
-        address,
-        phone: attributes.localgov_phone || '',
-        email: attributes.localgov_email_address || '',
-        hours: plain((attributes.localgov_opening_hours || {}).processed),
-        more: [
-          online && { label: 'Online', to: online, text: 'Contact us online' },
-          map && { label: 'Map', to: map.to, text: 'See it on a map' },
-        ].filter(Boolean),
-      }
-    },
+    contact: ({ attributes }) => contactOf(attributes),
   },
   methods: {
     pathOf,

@@ -5,7 +5,7 @@
   <NuxtLink v-if="inside" :to="link.to" v-on="$listeners"><slot /></NuxtLink>
   <a
     v-else
-    :href="link.href || to || null"
+    :href="href"
     :target="newWindow ? '_blank' : null"
     :rel="newWindow ? 'noopener' : null"
     v-on="$listeners"
@@ -22,6 +22,9 @@ export default {
   computed: {
     inside: ({ link, newWindow }) => !newWindow && !!link.to,
     link: ({ $links, to }) => $links.resolve(to),
+    /** A page of this site has an address here, however Drupal wrote it. */
+    href: ({ $router, link, to }) =>
+      link.href || (link.to && $router.resolve(link.to).href) || to || null,
   },
 }
 </script>

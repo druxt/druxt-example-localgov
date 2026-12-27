@@ -39,7 +39,7 @@ export default {
       alerts.filter(
         ({ attributes: { token, visibility } }) =>
           !closed.includes(token) &&
-          paths.some((path) => alertShows(visibility, path, paths[0] === '/'))
+          alertShows(visibility, paths, paths[0] === '/')
       ),
   },
   mounted() {
