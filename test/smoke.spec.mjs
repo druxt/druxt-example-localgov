@@ -211,6 +211,8 @@ for (const [id, design] of [
     test('the events have their dates, and one opens', async ({ page }) => {
       await page.goto('/events')
       await expect(content(page).getByText('31 December 2021 to 1 January 2022')).toBeVisible()
+      // A title is a heading, right below the page's own.
+      await expect(heading(page, 'Hogmanay 2021', 2)).toBeVisible()
       // A year leaves out the events of the others.
       await content(page).getByRole('link', { name: '2021', exact: true }).click()
       await expect(page).toHaveURL(/year=2021/)
@@ -393,6 +395,23 @@ test('a page from before a deploy loads again when a script is gone', async ({ p
   await expect(page.locator('main h1')).toHaveText('News')
   expect(gone).toBeGreaterThan(1)
   expect(new URL(page.url()).pathname).toBe('/news')
+})
+
+test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/news?design=civictheme')
+  await page.waitForLoadState('networkidle')
+  const open = page.getByRole('banner').getByRole('button', { name: 'Menu' })
+  await open.click()
+  const close = page.getByRole('button', { name: 'Close', exact: true })
+  const links = page.getByRole('navigation', { name: 'Menu', exact: true }).getByRole('link')
+  await close.focus()
+  await page.keyboard.press('Shift+Tab')
+  await expect(links.last()).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(close).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(open).toBeFocused()
 })
 
 for (const id of ['govuk', 'nldesign', 'civictheme'])
