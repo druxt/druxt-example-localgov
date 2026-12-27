@@ -1,0 +1,42 @@
+{
+  "name": "@druxt/example-tools",
+  "version": "0.0.0-dev.20261227042830",
+  "private": true,
+  "description": "The bar, guide, notes, overlay and start-up scripts that the Druxt examples share.",
+  "keywords": [
+    "druxt",
+    "drupal",
+    "nuxt",
+    "example"
+  ],
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "require": "./dist/index.ssr.js",
+      "import": "./dist/index.esm.js"
+    },
+    "./components/*": "./dist/components/*",
+    "./runtime/*.js": "./dist/runtime/*.js",
+    "./start": "./dist/start/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "main": "dist/index.ssr.js",
+  "module": "dist/index.esm.js",
+  "files": [
+    "dist",
+    "templates",
+    "loader.js"
+  ],
+  "peerDependencies": {
+    "druxt": "*",
+    "vue": "^2.7.0"
+  },
+  "packageManager": "npm@8.19.4",
+  "engines": {
+    "node": ">=16.20.1"
+  },
+  "jest-junit": {
+    "outputDirectory": "reports/junit",
+    "outputName": "junit.xml"
+  }
+}
