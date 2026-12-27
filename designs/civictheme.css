@@ -1,0 +1,94 @@
+/* What CivicTheme leaves to each site. */
+
+/* The gaps between the parts of a page. CivicTheme gives a component none of
+   its own, as each site sets them. */
+.ct-layout__main > * + * {
+  margin-top: 2.5rem;
+}
+
+.localgov-sections .ct-list > .row,
+.ct-layout__sidebar_top_right > * + * {
+  margin-top: 1.5rem;
+}
+
+.ct-layout__main .ct-heading:not([class*='__']) {
+  margin-bottom: 1.25rem;
+}
+
+.ct-message + .ct-message {
+  margin-top: 0.75rem;
+}
+
+/* LocalGov's call-out box can have a picture behind it, and can be in a column
+   of its own. There, the button goes below the words and wraps, where CivicTheme
+   keeps it on one line beside them. */
+.localgov-call-out {
+  padding: 0 1.5rem;
+  background-position: center;
+  background-size: cover;
+}
+
+.localgov-columns > :not(.localgov-columns__full) .localgov-call-out .ct-promo__wrapper {
+  display: block;
+}
+
+.localgov-columns > :not(.localgov-columns__full) .localgov-call-out .ct-promo__links {
+  margin-top: 1.5rem;
+}
+
+.localgov-columns > :not(.localgov-columns__full) .localgov-call-out .ct-promo__button {
+  padding: 0.75rem 1.5rem;
+  white-space: normal;
+}
+
+.localgov-name {
+  font-family: Lexend, sans-serif;
+}
+
+/* CivicTheme's service card has a title with no link, set as a heading 4. Here
+   it links to the service, and so looks as the linked title of CivicTheme's
+   navigation card does. */
+.ct-service-card .ct-service-card__title.ct-heading {
+  font-family: var(--ct-typography-heading-4-font-name);
+  font-size: var(--ct-typography-heading-4-font-size);
+  font-weight: var(--ct-typography-heading-4-font-weight);
+  letter-spacing: var(--ct-typography-heading-4-letter-spacing);
+  line-height: var(--ct-typography-heading-4-line-height);
+}
+
+.ct-service-card__title-link {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.ct-service-card__title-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+/* The row with the menu stays under the tools' bar as the page scrolls, and the
+   rest of the header goes. CivicTheme has no sticky header of its own, so
+   this is CSS's. A short window, or one zoomed in, keeps the room to read. */
+@media (min-height: 30em) {
+  /* On what a link or the keyboard goes to, and not on the page: a menu in the
+     row would then count as hidden, and the page would jump to it. */
+  :is(main, footer) * {
+    scroll-margin-top: 6rem;
+  }
+
+  .ct-header {
+    display: contents;
+  }
+
+  .ct-header .ct-header__middle {
+    position: sticky;
+    z-index: 20;
+    top: var(--druxt-example-bar-height, 0px);
+    background-color: var(--ct-header-light-background-color, #fff);
+  }
+}
+
+/* The menu on a phone fills the window, and its close button is at the top. */
+.ct-mobile-navigation[data-flyout] [data-flyout-panel] {
+  top: var(--druxt-example-bar-height, 0px);
+}

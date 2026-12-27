@@ -1,0 +1,28 @@
+<!-- The frame of a content type's page: the design's banner with the trail and
+     the title, then the body, with a column beside it when a page has one. -->
+<template>
+  <div>
+    <UiBanner :title="title" :section="section" :image="image" theme="dark">
+      <template #breadcrumb><DruxtBreadcrumb /></template>
+      <template v-if="summary || $slots.banner" #default>
+        <UiParagraph v-if="summary" theme="dark" size="large">{{ summary }}</UiParagraph>
+        <slot name="banner" />
+      </template>
+    </UiBanner>
+    <UiLayout>
+      <slot />
+      <template v-if="$slots.sidebar" #sidebar><slot name="sidebar" /></template>
+    </UiLayout>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    title: { type: String, required: true },
+    summary: { type: String, default: '' },
+    section: { type: String, default: '' },
+    image: { type: Object, default: null },
+  },
+}
+</script>
