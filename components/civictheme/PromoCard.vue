@@ -15,7 +15,7 @@
           ><time :datetime="date.iso">{{ date.text }}</time></CivicthemeTag
         >
       </div>
-      <div class="ct-promo-card__title">
+      <component :is="`h${level}`" class="ct-promo-card__title">
         <LocalgovAnchor
           v-if="to"
           :to="to"
@@ -24,7 +24,7 @@
           >{{ title }}</LocalgovAnchor
         >
         <template v-else>{{ title }}</template>
-      </div>
+      </component>
       <CivicthemeParagraph v-if="summary" :theme="theme" no-margin class="ct-promo-card__summary">{{
         summary
       }}</CivicthemeParagraph>

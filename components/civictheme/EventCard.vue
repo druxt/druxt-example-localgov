@@ -15,12 +15,12 @@
           ><time :datetime="date.iso">{{ date.text }}</time></CivicthemeTag
         >
       </div>
-      <div class="ct-event-card__title">
+      <component :is="`h${level}`" class="ct-event-card__title">
         <LocalgovAnchor v-if="to" :to="to" :new-window="newWindow" class="ct-event-card__title-link">{{
           title
         }}</LocalgovAnchor>
         <template v-else>{{ title }}</template>
-      </div>
+      </component>
       <CivicthemeParagraph v-if="location" :theme="theme" class="ct-event-card__location">{{
         location
       }}</CivicthemeParagraph>

@@ -18,6 +18,7 @@
       data-flyout-direction="right"
       :data-flyout-expanded="open ? '' : null"
       @keydown.esc="hide"
+      @keydown.tab="wrap"
     >
       <div ref="panel" data-flyout-panel class="ct-mobile-navigation__panel" tabindex="-1">
         <div :class="['ct-mobile-navigation-close', panelClass]">
@@ -75,6 +76,16 @@ export default {
       this.open = true
       await this.$nextTick()
       this.$refs.panel.focus()
+    },
+    /** Keeps the keyboard in the open panel, which covers the page. */
+    wrap(event) {
+      const parts = [...this.$refs.panel.querySelectorAll('a, button')]
+      const [first, last] = [parts[0], parts[parts.length - 1]]
+      const at = document.activeElement
+      const leaving = event.shiftKey ? [first, this.$refs.panel].includes(at) : at === last
+      if (!leaving) return
+      event.preventDefault()
+      ;(event.shiftKey ? last : first).focus()
     },
     hide() {
       this.open = false

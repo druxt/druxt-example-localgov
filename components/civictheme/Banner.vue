@@ -9,12 +9,12 @@
       >
         <div class="container">
           <div v-if="$slots.breadcrumb" class="row">
-            <div class="col-xxs-12">
+            <div :class="column">
               <div class="ct-banner__breadcrumb"><slot name="breadcrumb" /></div>
             </div>
           </div>
           <div v-if="section" class="row">
-            <div class="col-xxs-12">
+            <div :class="column">
               <p :class="['ct-heading', themeClass, 'ct-banner__site-section']">{{ section }}</p>
             </div>
           </div>

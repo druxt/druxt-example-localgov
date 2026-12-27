@@ -13,7 +13,7 @@
       <img :src="image.src" :alt="image.alt" class="ct-image" />
     </div>
     <div class="ct-navigation-card__content">
-      <div class="ct-navigation-card__title">
+      <component :is="`h${level}`" class="ct-navigation-card__title">
         <LocalgovAnchor
           v-if="to"
           :to="to"
@@ -22,7 +22,7 @@
           >{{ title }}</LocalgovAnchor
         >
         <template v-else>{{ title }}</template>
-      </div>
+      </component>
       <CivicthemeParagraph
         v-if="summary"
         :theme="theme"

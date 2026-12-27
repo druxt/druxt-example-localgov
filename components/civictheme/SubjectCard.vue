@@ -10,7 +10,7 @@
       <div v-if="image" class="ct-subject-card__image">
         <img :src="image.src" :alt="image.alt" class="ct-image" />
       </div>
-      <div class="ct-subject-card__title">
+      <component :is="`h${level}`" class="ct-subject-card__title">
         <LocalgovAnchor
           v-if="to"
           :to="to"
@@ -19,7 +19,7 @@
           >{{ title }}</LocalgovAnchor
         >
         <template v-else>{{ title }}</template>
-      </div>
+      </component>
     </div>
   </div>
 </template>

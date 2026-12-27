@@ -3,7 +3,7 @@
 <template>
   <span class="ct-text-icon">
     <CivicthemeIcon v-if="icon && before" :symbol="icon" :class="iconClass" />
-    <template v-if="icons.length && !before"
+    <template v-if="icons.length"
       ><span class="ct-text-icon__text">{{ start }} </span
       ><span class="ct-text-icon__group"
         ><span class="ct-text-icon__text">{{ end }}</span>
@@ -32,7 +32,8 @@ export default {
     words: ({ text }) => text.trim().split(/\s+/),
     start: ({ words }) => words.slice(0, -1).join(' '),
     end: ({ words }) => words[words.length - 1],
-    icons: ({ external, icon }) => [icon, external && 'upper-right-arrow'].filter(Boolean),
+    /** Those after the words. */
+    icons: ({ before, external, icon }) => [!before && icon, external && 'upper-right-arrow'].filter(Boolean),
   },
 }
 </script>

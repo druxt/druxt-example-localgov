@@ -66,6 +66,17 @@
   text-decoration: underline;
 }
 
+/* CivicTheme's cards have no heading in them. Here a card's title is one, at the
+   level its page needs, and looks as CivicTheme draws it. */
+:is(h2, h3, h4):is(
+    .ct-event-card__title,
+    .ct-navigation-card__title,
+    .ct-promo-card__title,
+    .ct-subject-card__title
+  ) {
+  margin: 0;
+}
+
 /* The row with the menu stays under the tools' bar as the page scrolls, and the
    rest of the header goes. CivicTheme has no sticky header of its own, so
    this is CSS's. A short window, or one zoomed in, keeps the room to read. */
