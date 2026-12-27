@@ -100,7 +100,12 @@ describe('dates', () => {
         end_value: '2022-07-22T23:45:00+01:00',
         timezone: 'Europe/London',
       })
-    ).toEqual({ iso: '2022-07-22T23:30:00+01:00', text: '22 July 2022', hours: '23:30 to 23:45' })
+    ).toEqual({
+      iso: '2022-07-22T23:30:00+01:00',
+      text: '22 July 2022',
+      hours: '23:30 to 23:45',
+      year: '2022',
+    })
   })
 
   test('an event can go on past its day', () => {
@@ -114,6 +119,12 @@ describe('dates', () => {
   test('an event can have no end, or no date', () => {
     expect(lg.eventDate({ value: '2021-12-31T10:00:00Z' }).hours).toBe('10:00')
     expect(lg.eventDate()).toBeNull()
+  })
+
+  test('is in the year of its own time zone', () => {
+    const value = '2025-12-31T23:30:00+00:00'
+    expect(lg.eventDate({ value, timezone: 'Europe/Paris' }).year).toBe('2026')
+    expect(lg.eventDate({ value }).year).toBe('2025')
   })
 })
 
@@ -189,6 +200,12 @@ describe('an alert banner', () => {
     expect(lg.alertShows(on('<front>'), '/', true)).toBe(true)
     expect(lg.alertShows(on('<front>'), '/news')).toBe(false)
   })
+
+  test('is for a page by any of its paths, and hidden from it by any', () => {
+    expect(lg.alertShows(on('/home'), ['/', '/home'], true)).toBe(true)
+    expect(lg.alertShows(on('/home', '1'), ['/', '/home'], true)).toBe(false)
+    expect(lg.alertShows(on('/news', '1'), ['/', '/home'], true)).toBe(true)
+  })
 })
 
 describe('an editor’s sections', () => {
@@ -219,5 +236,23 @@ describe('an editor’s sections', () => {
     expect(
       lg.sections([paragraph('lost', { parent_uuid: 'gone', region: 'first' }), loose])
     ).toHaveLength(2)
+  })
+})
+
+describe('how to reach a service', () => {
+  test.each([
+    [{ localgov_contact_us_online: 'https://example.com/form' }, { more: [{ label: 'Online' }] }],
+    [{ localgov_opening_hours: { processed: '<p>9 to 5</p>' } }, { hours: '9 to 5' }],
+    [{ localgov_link_to_map: { uri: 'https://example.com/map' } }, { more: [{ label: 'Map' }] }],
+    [
+      { localgov_address_first_line: 'Hall', localgov_address: { value: '1 High St\r\nTown' } },
+      { address: ['Hall', '1 High St', 'Town'] },
+    ],
+  ])('is enough with only %j', (attributes, contact) => {
+    expect(lg.contactOf(attributes)).toMatchObject(contact)
+  })
+
+  test('is nothing when an editor gave nothing', () => {
+    expect(lg.contactOf({ localgov_phone: null })).toBeNull()
   })
 })
