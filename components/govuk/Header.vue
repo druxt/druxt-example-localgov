@@ -32,7 +32,7 @@
                 { 'govuk-service-navigation__item--active': active(item) },
               ]"
               @focusout="leave(index, $event)"
-              @keydown.esc="open = null"
+              @keydown.esc="dismiss"
             >
               <template v-if="item.below">
                 <button

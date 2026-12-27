@@ -1,6 +1,6 @@
 <template>
   <div class="localgov-scroll">
-    <table class="govuk-table">
+    <table :class="['govuk-table', { 'localgov-govuk-table--striped': striped }]">
       <caption v-if="caption" class="govuk-table__caption govuk-table__caption--m">
         {{
           caption

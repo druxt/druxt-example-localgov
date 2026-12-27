@@ -1,7 +1,7 @@
 <!-- GOV.UK Frontend draws its tabs only inside this class, which its own script
-     sets. This component does that script's work, so it sets the class too. -->
+     sets. This component does that script's work, so it sets the class too, once it runs. -->
 <template>
-  <div class="govuk-frontend-supported">
+  <div :class="{ 'govuk-frontend-supported': ready }">
     <div class="govuk-tabs">
       <ul class="govuk-tabs__list" role="tablist">
         <li
@@ -31,11 +31,12 @@
       </ul>
       <div
         v-for="(panel, index) in panels"
-        v-show="index === selected"
+        v-show="!ready || index === selected"
         :id="`${id}-${index}`"
         :key="index"
         class="govuk-tabs__panel"
         role="tabpanel"
+        tabindex="0"
         :aria-labelledby="`${id}-${index}-tab`"
       >
         <GovukBasicContent :html="panel.html" />
@@ -45,10 +46,10 @@
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import panels from '~/mixins/panels'
 
 export default {
-  mixins: [theme],
+  mixins: [panels],
   props: {
     id: { type: String, required: true },
     panels: { type: Array, default: () => [] },

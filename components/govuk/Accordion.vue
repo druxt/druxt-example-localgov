@@ -1,8 +1,8 @@
 <!-- GOV.UK Frontend draws its accordion only inside this class, which its own
      script sets. This component does that script's work, so it sets the class
-     too, and has the markup the script makes. -->
+     too, once it runs, and has the markup the script makes. -->
 <template>
-  <div class="govuk-frontend-supported">
+  <div :class="{ 'govuk-frontend-supported': ready }">
     <div class="govuk-accordion">
       <div
         v-for="(panel, index) in panels"
@@ -14,7 +14,7 @@
             <button
               type="button"
               class="govuk-accordion__section-button"
-              :aria-expanded="open[index] ? 'true' : 'false'"
+              :aria-expanded="!ready || open[index] ? 'true' : 'false'"
               :aria-controls="`${id}-${index}`"
               @click="$set(open, index, !open[index])"
             >
@@ -46,10 +46,10 @@
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import panels from '~/mixins/panels'
 
 export default {
-  mixins: [theme],
+  mixins: [panels],
   props: {
     id: { type: String, required: true },
     level: { type: Number, default: 3 },

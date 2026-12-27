@@ -6,7 +6,7 @@
     </component>
     <ul class="govuk-list">
       <li v-for="(link, index) in links" :key="index">
-        <GovukLink :to="link.to" :text="link.text" />
+        <GovukLink :to="link.to" :text="link.text" :new-window="link.newWindow" />
       </li>
     </ul>
   </div>

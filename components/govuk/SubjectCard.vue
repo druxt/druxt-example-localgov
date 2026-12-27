@@ -4,6 +4,7 @@
     :to="to"
     :summary="summary"
     :image="image"
+    :level="level"
     :new-window="newWindow"
   />
 </template>

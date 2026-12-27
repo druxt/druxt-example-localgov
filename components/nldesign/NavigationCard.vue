@@ -4,7 +4,7 @@
   <div :class="['localgov-nldesign-card', { 'localgov-nldesign-card--image': image }]">
     <img v-if="image" :src="image.src" :alt="image.alt" />
     <div class="localgov-nldesign-card__words">
-      <h3 class="utrecht-heading-4">
+      <component :is="`h${level}`" class="utrecht-heading-4">
         <LocalgovAnchor
           v-if="to"
           :to="to"
@@ -13,7 +13,7 @@
           >{{ title }}</LocalgovAnchor
         >
         <template v-else>{{ title }}</template>
-      </h3>
+      </component>
       <p v-if="date" class="utrecht-paragraph utrecht-paragraph--small">
         <time :datetime="date.iso">{{ date.text }}</time>
       </p>

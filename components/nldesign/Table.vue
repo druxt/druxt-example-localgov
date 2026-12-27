@@ -1,6 +1,9 @@
 <template>
   <div class="localgov-scroll">
-    <table class="utrecht-table utrecht-table--html-table">
+    <table :class="[
+        'utrecht-table utrecht-table--html-table',
+        { 'localgov-nldesign-table--striped': striped },
+      ]">
       <caption v-if="caption" class="utrecht-table__caption">
         {{
           caption

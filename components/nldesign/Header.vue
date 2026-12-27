@@ -20,7 +20,7 @@
           :key="item.text"
           :class="{ 'localgov-nldesign-nav__active': active(item) }"
           @focusout="leave(index, $event)"
-          @keydown.esc="open = null"
+          @keydown.esc="dismiss"
         >
           <template v-if="item.below">
             <button

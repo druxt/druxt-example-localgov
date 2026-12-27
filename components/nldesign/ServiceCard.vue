@@ -7,7 +7,7 @@
       </component>
       <ul class="utrecht-link-list utrecht-link-list--html-ul">
         <li v-for="(link, index) in links" :key="index">
-          <NldesignLink :to="link.to" :text="link.text" />
+          <NldesignLink :to="link.to" :text="link.text" :new-window="link.newWindow" />
         </li>
       </ul>
     </div>

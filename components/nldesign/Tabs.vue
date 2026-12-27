@@ -19,11 +19,12 @@
     </ul>
     <div
       v-for="(panel, index) in panels"
-      v-show="index === selected"
+      v-show="!ready || index === selected"
       :id="`${id}-${index}`"
       :key="index"
       class="localgov-nldesign-tabs__panel"
       role="tabpanel"
+      tabindex="0"
       :aria-labelledby="`${id}-${index}-tab`"
     >
       <NldesignBasicContent :html="panel.html" />
@@ -32,10 +33,10 @@
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import panels from '~/mixins/panels'
 
 export default {
-  mixins: [theme],
+  mixins: [panels],
   props: {
     id: { type: String, required: true },
     panels: { type: Array, default: () => [] },
