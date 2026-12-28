@@ -114,15 +114,15 @@ describe('the script the pipeline runs', () => {
   })
 
   /** Runs the script with a file in the repository, then takes it out again. */
-  const withFile = (text, then) => {
-    const file = join(repo, 'notes.txt')
+  const withFile = (text, then, name = 'notes.txt') => {
+    const file = join(repo, name)
     const git = (...args) => spawnSync('git', args, { cwd: repo })
     writeFileSync(file, text)
-    git('add', 'notes.txt')
+    git('add', name)
     try {
       return then(file)
     } finally {
-      git('rm', '--quiet', '--force', '--cached', 'notes.txt')
+      git('rm', '--quiet', '--force', '--cached', name)
       rmSync(file, { force: true })
     }
   }
@@ -133,6 +133,26 @@ describe('the script the pipeline runs', () => {
     expect(result.status).toBe(1)
     expect(result.stdout).toContain('[FAIL] notes.txt:2:')
     expect(withFile(`${KEY}\n Alice Jones <alice@example.org>\n`, () => check({})).status).toBe(0)
+  })
+
+  test('rejects a tracked file with a generator over two lines, and says where', () => {
+    const folded = ['One.', 'Generated' + ' by', ' Copilot', ''].join('\n')
+    const result = withFile(folded, () => check({}))
+    expect(result.status).toBe(1)
+    expect(result.stdout).toContain('[FAIL] notes.txt:2:')
+    const staged = withFile(folded, (file) => {
+      writeFileSync(file, 'Nothing.\n')
+      return check({})
+    })
+    expect(staged.status).toBe(1)
+    const tool = ['Generated' + ' by', ' a script', ''].join('\n')
+    expect(withFile(tool, () => check({})).status).toBe(0)
+  })
+
+  test.each(['café.txt', 'two\nlines.txt', 'back\\slash.txt'])('reads a file named %j', (name) => {
+    expect(withFile(`${people[2]}\n`, () => check({}), name).status).toBe(0)
+    const folded = `${KEY}\n ${assistants[5].slice(KEY.length + 1)}\n`
+    expect(withFile(folded, () => check({}), name).status).toBe(1)
   })
 
   test('reads what is staged, when the file on disk has changed since', () => {

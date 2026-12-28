@@ -88,13 +88,15 @@ test.describe('smoke: the example tools', () => {
       await expect(note(page)).toContainText('200 OK', { timeout: 1000 })
       return (await note(page).innerText()).match(/localgov_services_landing\/[\w-]+/)[0]
     }
-    const go = (path) => page.evaluate((to) => window.$nuxt.$router.push(to), path)
     let own
     await page.goto('/adult-health-and-social-care')
     await expect(async () => {
       own = await asked()
     }).toPass({ timeout: 6000 })
-    await go('/births-deaths-marriages-and-citizenship')
+    const menu = page.getByRole('navigation', { name: 'Main' })
+    await press(menu.getByRole('button', { name: 'Services' }), 'aria-expanded', 'true')
+    await menu.getByRole('link', { name: 'Births, deaths, marriages and citizenship' }).click()
+    await expect(page).toHaveURL(/births-deaths-marriages-and-citizenship$/)
     await expect(async () => expect(await asked()).not.toBe(own)).toPass({ timeout: 6000 })
     await page.goBack()
     await expect(page).toHaveURL(/adult-health-and-social-care$/)

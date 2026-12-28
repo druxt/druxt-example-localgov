@@ -180,6 +180,14 @@ describe('in a repository', () => {
     expect(lintPrivateRefs(root)).toEqual(['notes.md:1: forge.local'])
   })
 
+  test.each(['--skip-worktree', '--assume-unchanged'])('reads what is staged under %s', (flag) => {
+    writeFileSync(join(root, 'notes.md'), 'http://forge.local\n')
+    git('add', 'notes.md')
+    git('update-index', flag, 'notes.md')
+    rmSync(join(root, 'notes.md'))
+    expect(lintPrivateRefs(root)).toEqual(['notes.md:1: forge.local'])
+  })
+
   test("exempts only the rule's own source and test", () => {
     execFileSync('mkdir', ['-p', join(root, 'tools'), join(root, 'test')])
     for (const file of [

@@ -152,24 +152,27 @@ trap 'rm -f "$errors"' EXIT
 search() { git grep "$@" 2>>"$errors"; git grep --cached "$@" 2>>"$errors"; }
 found="$(search -nIiE "$pattern" -- .)"
 
-# A trailer that goes on over the next line is two lines to git grep, so the
-# files that have one are read again with those joined.
-key='co-authored'"-by:"
+# A trailer or a footer that goes on over the next line is two lines to git
+# grep, so the files that have one are read again with those joined. Names are
+# read up to a NUL, as git quotes one that is not plain, and awk gets the name
+# from the environment, as it reads the backslashes of a -v.
+key='co-authored'"-by:|generated (with|by)"
 folded() {
-  awk -v file="$1" -v key="$key" '
+  FILE="$1" awk -v key="$key" '
+    BEGIN { file = ENVIRON["FILE"] }
     function done() { if (parts > 1) printf "%s:%d:%s\n", file, start, text; parts = 0 }
     parts && /^[[:blank:]]/ { text = text $0; parts++; next }
     { done() }
-    index(tolower($0), key) { text = $0; start = NR; parts = 1 }
+    tolower($0) ~ key { text = $0; start = NR; parts = 1 }
     END { done() }' | grep -iE "$pattern"
 }
-while IFS= read -r file; do
+while IFS= read -r -d '' file; do
   [ -n "$file" ] || continue
   # shellcheck disable=SC2094 # The first is only its name, for the report.
   found="${found}
 $([ -f "$file" ] && folded "$file" < "$file" 2>>"$errors")
-$(git show ":$file" 2>>"$errors" | folded "$file")"
-done <<< "$(search -lIiF "$key" -- . | sort -u)"
+$(git show ":0:$file" 2>>"$errors" | folded "$file")"
+done < <(search -lzIiE "$key" -- . | sort -zu)
 found="$(printf '%s\n' "$found" | sort -u)"
 
 # git grep answers "no match" for a file it could not open, and says so only

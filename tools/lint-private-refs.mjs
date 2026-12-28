@@ -138,7 +138,8 @@ export function findPrivateRefs(text) {
 }
 
 /**
- * What a commit would take, for each file that has changes not staged with it.
+ * What a commit would take, for each file that has changes not staged with it,
+ * or that git was told not to compare with the one on disk.
  *
  * @param {string} root - The repository.
  * @returns {Map<string, string>} The staged text of each, by its name.
@@ -148,8 +149,13 @@ function stagedTexts(root) {
     execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 2 ** 28 })
   const texts = new Map()
   // The letters leave out a file in conflict, which has no staged text.
-  const names = git('diff', '--name-only', '--no-renames', '--diff-filter=MTD', '-z')
-  for (const file of names.split('\0').filter(Boolean)) {
+  const changed = git('diff', '--name-only', '--no-renames', '--diff-filter=MTD', '-z').split('\0')
+  // `S` is a file marked skip-worktree, and a small letter assume-unchanged.
+  const marked = git('ls-files', '-v', '-z')
+    .split('\0')
+    .filter((entry) => /^[Sa-z] /.test(entry))
+    .map((entry) => entry.slice(2))
+  for (const file of new Set([...changed, ...marked].filter(Boolean))) {
     // A submodule has a commit staged, and no text.
     if (git('ls-files', '--stage', '--', file).startsWith('160000')) continue
     texts.set(file, git('show', `:${file}`))
