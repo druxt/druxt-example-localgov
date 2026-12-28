@@ -32,6 +32,9 @@ const attribution = new RegExp(
   'im'
 )
 
+// A trailer's value may go on over indented lines, so those are joined to it.
+const attributed = (message) => message.replace(/\r?\n(?=[ \t])/g, '').match(attribution)
+
 // The messages commitlint leaves unchecked by default: a merge, a revert, a
 // fixup and the like. Its own list is turned off below, because it is applied
 // before any rule runs, and an ignored message would carry an attribution
@@ -47,14 +50,12 @@ const unchecked = [
 module.exports = {
   extends: [require.resolve('@commitlint/config-conventional')],
   defaultIgnores: false,
-  ignores: [
-    (message) => unchecked.some((shape) => shape.test(message)) && !attribution.test(message),
-  ],
+  ignores: [(message) => unchecked.some((shape) => shape.test(message)) && !attributed(message)],
   plugins: [
     {
       rules: {
         'no-ai-attribution': ({ raw }) => {
-          const hit = raw.match(attribution)
+          const hit = attributed(raw)
           return [
             !hit,
             hit

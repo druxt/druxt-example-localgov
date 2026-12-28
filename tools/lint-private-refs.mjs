@@ -32,7 +32,8 @@ const PRIVATE_HOST = [
 ]
 
 /**
- * The host after a scheme's `://`, or after `git@`. The scheme itself is not
+ * The host after a scheme's `://`, after `git@`, or after a `//` that starts a
+ * link with no scheme, as in `href="//host/path"`. The scheme itself is not
  * matched, since looking for one at every character makes a long line slow.
  *
  * Userinfo is stepped over rather than captured, because a git remote often
@@ -40,7 +41,8 @@ const PRIVATE_HOST = [
  * instead of the host would let the whole URL through. It ends before a path,
  * a query or a fragment, so an address in those is never read as the host.
  */
-const URL_HOST = /(?::\/\/(?:[^/?#@\s]*@)?|\bgit@)(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9._-]+)/gi
+const URL_HOST =
+  /(?:(?::|(?<![^\s"'`(<=[]))\/\/(?:[^/?#@\s]*@)?|\bgit@)(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9._-]+)/gi
 
 /**
  * A host as a browser reads it, so that an address is judged the same in any
@@ -81,7 +83,13 @@ function isPrivate(host) {
  * What follows a scheme, for a URL parser to find the host in: it may be
  * percent-encoded, or behind more than one `@`, where a pattern reads another.
  */
-const URL_AFTER = /:\/\/(?=([^\s"'`<>]{1,2048}))/g
+const URL_AFTER = /(?::|(?<![^\s"'`(<=[]))\/\/(?=([^\s"'`<>]{1,2048}))/g
+
+/**
+ * A host with nothing of the sentence around it left on its end. A dash or a
+ * comma straight after a URL is read as part of the host, and hides the real one.
+ */
+const PUBLIC_HOST = /^(?!.*xn--)[a-z0-9.:-]+$/i
 
 /**
  * The host a browser takes from what follows a scheme.
@@ -108,11 +116,16 @@ export function findPrivateRefs(text) {
   text.split('\n').forEach((line, index) => {
     // By where each reference starts, so one that both readings find is one.
     const refs = new Map()
+    // Where a URL parser found a whole, public host. The pattern below may read
+    // another there, such as one in the user's name, which nothing goes to.
+    const settled = new Set()
     for (const match of line.matchAll(URL_AFTER)) {
       const host = parsed(match[1])
       if (host && isPrivate(host)) refs.set(match.index, host)
+      else if (host && PUBLIC_HOST.test(host)) settled.add(match.index)
     }
     for (const match of line.matchAll(URL_HOST)) {
+      if (settled.has(match.index)) continue
       // A bracketed address is whole as written, colons at its end included.
       // Any other host may have the sentence's punctuation after it.
       const host = match[1].startsWith('[') ? match[1].slice(1, -1) : match[1].replace(/[.:]+$/, '')
@@ -122,6 +135,26 @@ export function findPrivateRefs(text) {
       found.push({ line: index + 1, host })
   })
   return found
+}
+
+/**
+ * What a commit would take, for each file that has changes not staged with it.
+ *
+ * @param {string} root - The repository.
+ * @returns {Map<string, string>} The staged text of each, by its name.
+ */
+function stagedTexts(root) {
+  const git = (...args) =>
+    execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 2 ** 28 })
+  const texts = new Map()
+  // The letters leave out a file in conflict, which has no staged text.
+  const names = git('diff', '--name-only', '--no-renames', '--diff-filter=MTD', '-z')
+  for (const file of names.split('\0').filter(Boolean)) {
+    // A submodule has a commit staged, and no text.
+    if (git('ls-files', '--stage', '--', file).startsWith('160000')) continue
+    texts.set(file, git('show', `:${file}`))
+  }
+  return texts
 }
 
 /** The tracked files, which are the ones that get published. */
@@ -139,31 +172,32 @@ export function trackedFiles(root = ROOT) {
 const SELF = ['tools/lint-private-refs.mjs', 'test/private-refs.test.mjs']
 
 /**
- * Reads every tracked text file for private hosts.
+ * Reads every tracked text file for private hosts, as it is on disk and as it
+ * is staged.
  *
  * @param {string} [root] - The repository.
  * @returns {string[]} One `file:line: host` for each reference.
  */
 export function lintPrivateRefs(root = ROOT) {
-  const problems = []
+  const problems = new Set()
+  const staged = stagedTexts(root)
+  const read = (file, text) => {
+    if (text.includes('\0')) return
+    for (const hit of findPrivateRefs(text)) problems.add(`${file}:${hit.line}: ${hit.host}`)
+  }
   for (const file of trackedFiles(root)) {
     if (SELF.includes(file)) continue
-    let text
+    read(file, staged.get(file) || '')
     try {
-      text = fs.readFileSync(path.join(root, file), 'utf8')
+      read(file, fs.readFileSync(path.join(root, file), 'utf8'))
     } catch (error) {
       // A submodule is listed as a file and is a directory, and a deleted file
       // is listed until the deletion is staged. Any other failure would leave
       // a file unread behind a clean result.
       if (!['EISDIR', 'ENOENT'].includes(error.code)) throw error
-      continue
-    }
-    if (text.includes('\0')) continue
-    for (const hit of findPrivateRefs(text)) {
-      problems.push(`${file}:${hit.line}: ${hit.host}`)
     }
   }
-  return problems
+  return [...problems]
 }
 
 /**

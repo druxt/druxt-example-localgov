@@ -20,13 +20,14 @@ setsid npm run dev -- dev --port "$port" > "$log" 2>&1 &
 pid=$!
 trap 'kill -- "-$pid" 2> /dev/null || true' EXIT
 
-# The closing tag is part of the match: the page also carries Drupal's data
-# as JSON, which has the words but not the markup a wrapper renders.
+# The tags are part of the match: the page also carries Drupal's data as
+# JSON, which has the words but not the markup a wrapper renders.
+rendered='>[[:space:]]*Registering a birth[[:space:]]*</a>'
 deadline=$((SECONDS + timeout))
 while ((SECONDS < deadline)); do
   # A transfer that breaks off fails, even after the title has arrived.
   if body="$(curl -sL --max-time 10 -w '\n%{http_code}' "$url")" \
-    && [[ "${body##*$'\n'}" == 200 && "$body" == *'Registering a birth'* ]]; then
+    && [[ "${body##*$'\n'}" == 200 && "$body" =~ $rendered ]]; then
     echo "The page served after ${SECONDS}s."
     exit 0
   fi

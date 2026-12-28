@@ -25,20 +25,24 @@ That also enables the committed hooks in `.githooks/`, unless git already runs
 hooks from another directory. The tools need Node 22, which `.mise.toml` pins.
 The site itself runs on Node 18 and later.
 
-Install both before you commit. The pre-commit hook runs knip, which reads the
-site's installed packages to tell a dependency from a file, and reports the
-mock's command as unlisted when the site is not installed.
+Playwright is a third package, in `test/`, beside the smoke spec:
+
+```sh
+npm run test:smoke:install
+```
+
+Install all three before you commit. The pre-commit hook runs knip, which reads
+what is installed to tell a dependency from a file, and the unit tests, which
+load Druxt from the site's own packages.
 
 Never add a development tool to the root `package.json`. Add it to
 `tools/package.json`, with a script there, and a root script that runs it
 through `node tools/run.mjs`. A root script whose tools are not installed says
 so, and so do the hooks.
 
-Playwright is a third package, in `test/`, beside the smoke spec. Only the
-smoke spec needs it:
+Only the smoke spec needs a browser:
 
 ```sh
-npm run test:smoke:install
 npx --prefix test playwright install chromium
 ```
 
@@ -78,7 +82,7 @@ measured from this repository's own tests. The floor goes up, never down. If a
 change drops coverage, the change needs a test.
 
 The tests cover the guide's steps, the site's own modules and the tools. They
-need only the tools installed, not the site. The bar, what it opens
+need the tools and the site installed, and no browser. The bar, what it opens
 and the scripts that start the site are `@druxt/example-tools`, in `vendor/`, which
 is tested in its own repository.
 

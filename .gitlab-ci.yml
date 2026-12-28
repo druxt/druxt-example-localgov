@@ -155,6 +155,9 @@ lint:commit:
   script:
     - section_start "commitlint" "Validating commit messages"
     - npm run lint:commit -- --from "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --to HEAD --verbose
+    # GitLab marks a draft in the title, and takes the mark off before a merge.
+    - |
+      printf '%s\n' "${CI_MERGE_REQUEST_TITLE#Draft: }" | npm run --silent lint:commit -- --verbose
     - section_end "commitlint"
 
 # The work is the author's. No commit, merge request description or tracked

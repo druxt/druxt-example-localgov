@@ -84,7 +84,10 @@ if [ "$files_only" -eq 0 ]; then
       echo "[ERROR] base ${base} is not a commit in this repository." >&2
       exit 2
     fi
-    shas="$(git rev-list "${base}..HEAD")"
+    if ! shas="$(git rev-list "${base}..HEAD")"; then
+      echo "[ERROR] git cannot list the commits since ${base}." >&2
+      exit 2
+    fi
   else
     shas="$(git rev-parse HEAD)"
   fi
@@ -92,9 +95,13 @@ if [ "$files_only" -eq 0 ]; then
   for sha in $shas; do
     commits_checked=$((commits_checked + 1))
     short="$(git rev-parse --short "$sha")"
+    if ! message="$(git log -1 --format=%B "$sha")"; then
+      echo "[ERROR] git cannot read commit ${short}." >&2
+      exit 2
+    fi
     while IFS= read -r line; do
       [ -n "$line" ] && report "commit ${short}: ${line}"
-    done < <(git log -1 --format=%B "$sha" | unfold | grep -iE "$pattern" || true)
+    done < <(printf '%s\n' "$message" | unfold | grep -iE "$pattern" || true)
   done
 fi
 
@@ -137,10 +144,39 @@ if ! files="$(git ls-files)"; then
   exit 2
 fi
 files_checked="$(printf '%s' "$files" | grep -c '')"
-found="$(git grep -nIiE "$pattern" -- .)"
-# 1 is no match. Anything above it is a search that did not finish.
-if [ "$?" -gt 1 ]; then
+
+# What is staged as well as what is on disk: a commit takes the first, and the
+# two differ when only part of a change is staged.
+errors="$(mktemp)"
+trap 'rm -f "$errors"' EXIT
+search() { git grep "$@" 2>>"$errors"; git grep --cached "$@" 2>>"$errors"; }
+found="$(search -nIiE "$pattern" -- .)"
+
+# A trailer that goes on over the next line is two lines to git grep, so the
+# files that have one are read again with those joined.
+key='co-authored'"-by:"
+folded() {
+  awk -v file="$1" -v key="$key" '
+    function done() { if (parts > 1) printf "%s:%d:%s\n", file, start, text; parts = 0 }
+    parts && /^[[:blank:]]/ { text = text $0; parts++; next }
+    { done() }
+    index(tolower($0), key) { text = $0; start = NR; parts = 1 }
+    END { done() }' | grep -iE "$pattern"
+}
+while IFS= read -r file; do
+  [ -n "$file" ] || continue
+  # shellcheck disable=SC2094 # The first is only its name, for the report.
+  found="${found}
+$([ -f "$file" ] && folded "$file" < "$file" 2>>"$errors")
+$(git show ":$file" 2>>"$errors" | folded "$file")"
+done <<< "$(search -lIiF "$key" -- . | sort -u)"
+found="$(printf '%s\n' "$found" | sort -u)"
+
+# git grep answers "no match" for a file it could not open, and says so only
+# here. A file it did not read is not one that passes.
+if [ -s "$errors" ]; then
   echo "[ERROR] git cannot search the tracked files." >&2
+  cat "$errors" >&2
   exit 2
 fi
 while IFS= read -r line; do

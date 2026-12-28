@@ -4,8 +4,11 @@ name: Attribution
 # The work is the author's. No commit, pull request description or tracked
 # file may credit an AI tool as author, co-author or generator.
 #
-# Apart from ci.yml, because an edited description has to be checked again and
-# the rest of the checks have nothing new to say about it.
+# The title is checked here too: this repository squash-merges, so it becomes
+# the commit's subject.
+#
+# Apart from ci.yml, because an edited title or description has to be checked
+# again and the rest of the checks have nothing new to say about it.
 
 on:
   push:
@@ -33,3 +36,25 @@ jobs:
           ATTRIBUTION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           MERGE_REQUEST_DESCRIPTION: ${{ github.event.pull_request.body }}
         run: bash .gitlab/scripts/check-attribution.sh
+
+  title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+
+      - run: corepack enable npm && corepack prepare --activate
+
+      - run: npm ci --prefix tools
+
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITLE" | npm run --silent lint:commit -- --verbose

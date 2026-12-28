@@ -102,7 +102,7 @@ describe('run', () => {
   })
 
   test('fails when a signal ends the script', () => {
-    command('checker', 'kill -TERM $PPID; sleep 1')
+    command('checker', 'kill -TERM $$')
     expect(run('check', [], tools)).toBeGreaterThan(0)
   })
 })
@@ -149,7 +149,7 @@ describe('the hooks installer', () => {
   const install = (cwd) => spawnSync(process.execPath, [installer], { cwd, env, encoding: 'utf8' })
 
   test('points a clone at the committed hooks', () => {
-    execFileSync('git', ['-C', root, 'init', '--quiet'])
+    execFileSync('git', ['-C', root, 'init', '--quiet'], { env })
     const result = install(tools)
     expect(result).toMatchObject({ status: 0, stdout: 'Git hooks enabled from .githooks/\n' })
     expect(
@@ -158,7 +158,7 @@ describe('the hooks installer', () => {
   })
 
   test('leaves the hooks a clone already runs', () => {
-    execFileSync('git', ['-C', root, 'init', '--quiet'])
+    execFileSync('git', ['-C', root, 'init', '--quiet'], { env })
     execFileSync('git', ['-C', root, 'config', 'core.hooksPath', '../hooks'])
     const result = install(tools)
     expect(result).toMatchObject({ status: 0, stdout: '' })
@@ -169,11 +169,18 @@ describe('the hooks installer', () => {
   })
 
   test("leaves the hooks in git's own directory", () => {
-    execFileSync('git', ['-C', root, 'init', '--quiet'])
+    execFileSync('git', ['-C', root, 'init', '--quiet'], { env })
     mkdirSync(join(root, '.git/hooks'), { recursive: true })
     writeFileSync(join(root, '.git/hooks/pre-commit'), '#!/bin/sh\n')
     expect(install(root).stderr).toContain('Git already runs hooks from .git/hooks')
     expect(spawnSync('git', ['-C', root, 'config', '--local', 'core.hooksPath']).status).toBe(1)
+  })
+
+  test('does not take another file in that directory for a hook', () => {
+    execFileSync('git', ['-C', root, 'init', '--quiet'], { env })
+    mkdirSync(join(root, '.git/hooks'), { recursive: true })
+    writeFileSync(join(root, '.git/hooks/README'), 'About hooks.\n')
+    expect(install(root).stdout).toBe('Git hooks enabled from .githooks/\n')
   })
 
   test('does nothing, quietly, outside a git checkout', () => {

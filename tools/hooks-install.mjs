@@ -12,6 +12,15 @@
 import { execFileSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 
+/** The names git runs a file by. Anything else in its directory is not a hook. */
+const HOOKS = new Set(
+  `applypatch-msg pre-applypatch post-applypatch pre-commit pre-merge-commit prepare-commit-msg
+   commit-msg post-commit pre-rebase post-checkout post-merge pre-push pre-receive update
+   proc-receive post-receive post-update reference-transaction push-to-checkout pre-auto-gc
+   post-rewrite sendemail-validate fsmonitor-watchman p4-changelist p4-prepare-changelist
+   p4-post-changelist p4-pre-submit post-index-change`.split(/\s+/)
+)
+
 const git = (...args) => execFileSync('git', args, { stdio: ['ignore', 'pipe', 'ignore'] })
 
 try {
@@ -28,7 +37,7 @@ try {
   // then the one in use, where the samples it comes with do nothing.
   try {
     const own = String(git('rev-parse', '--git-path', 'hooks')).trim()
-    if (readdirSync(own).some((file) => !file.endsWith('.sample'))) current = own
+    if (readdirSync(own).some((file) => HOOKS.has(file))) current = own
   } catch {
     // No directory, so no hooks.
   }

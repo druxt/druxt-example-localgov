@@ -361,7 +361,7 @@ test.describe('smoke: the choice of design', () => {
 
   test('works by keyboard, and keeps its place', async ({ page }) => {
     await page.goto('/news?design=civictheme')
-    await page.waitForFunction(() => window.$nuxt)
+    await page.waitForLoadState('networkidle')
     await choice(page, 'Netherlands').focus()
     await page.keyboard.press('Enter')
     await expect(design(page)).toContainText('NL Design System')
@@ -388,7 +388,7 @@ test('a page from before a deploy loads again when a script is gone', async ({ p
   await page.goto('/')
   await page.waitForLoadState('networkidle')
   let gone = 0
-  await page.route(/\/_nuxt\/[0-9a-f]+\.js$/, (route) =>
+  await page.route(/\/_nuxt\/.*\.js$/, (route) =>
     gone++ ? route.continue() : route.fulfill({ status: 404 })
   )
   await page.locator('a[href="/news"]').first().click()

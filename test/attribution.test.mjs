@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -44,6 +44,12 @@ describe('the commit message rule', () => {
 
   test.each(people)('accepts %s', (trailer) => {
     expect(allowed(`fix: a thing\n\n${trailer}\n`)).toBe(true)
+  })
+
+  test('rejects a trailer that goes on over the next line', () => {
+    const folded = `${KEY}\n ${assistants[5].slice(KEY.length + 1)}`
+    expect(allowed(`fix: a thing\n\n${folded}\n`)).toBe(false)
+    expect(ignored(`Merge branch feature into 0.x\n\n${folded}\n`)).toBe(false)
   })
 
   test('leaves a merge, a revert and a fixup unchecked for their format', () => {
@@ -105,6 +111,67 @@ describe('the script the pipeline runs', () => {
     expect(check({ MERGE_REQUEST_DESCRIPTION: `A change.\n\n${folded}` }).status).toBe(1)
     const person = people[0].replace(`${KEY} `, `${KEY}\n `)
     expect(check({ MERGE_REQUEST_DESCRIPTION: `A change.\n\n${person}` }).status).toBe(0)
+  })
+
+  /** Runs the script with a file in the repository, then takes it out again. */
+  const withFile = (text, then) => {
+    const file = join(repo, 'notes.txt')
+    const git = (...args) => spawnSync('git', args, { cwd: repo })
+    writeFileSync(file, text)
+    git('add', 'notes.txt')
+    try {
+      return then(file)
+    } finally {
+      git('rm', '--quiet', '--force', '--cached', 'notes.txt')
+      rmSync(file, { force: true })
+    }
+  }
+
+  test('rejects a tracked file with a trailer over two lines, and says where', () => {
+    const folded = `One.\n${KEY}\n ${assistants[5].slice(KEY.length + 1)}\n`
+    const result = withFile(folded, () => check({}))
+    expect(result.status).toBe(1)
+    expect(result.stdout).toContain('[FAIL] notes.txt:2:')
+    expect(withFile(`${KEY}\n Alice Jones <alice@example.org>\n`, () => check({})).status).toBe(0)
+  })
+
+  test('reads what is staged, when the file on disk has changed since', () => {
+    const result = withFile(`${assistants[5]}\n`, (file) => {
+      writeFileSync(file, 'Nothing.\n')
+      return check({})
+    })
+    expect(result.status).toBe(1)
+  })
+
+  // The superuser can read a file nobody has leave to.
+  const unlessRoot = process.getuid() === 0 ? test.skip : test
+  unlessRoot('does not pass a file it has no leave to read', () => {
+    const result = withFile('text\n', (file) => {
+      chmodSync(file, 0)
+      return check({})
+    })
+    expect(result.status).toBe(2)
+    expect(result.stderr).toMatch(/cannot search the tracked files/)
+  })
+
+  test('does not pass a commit git cannot read', () => {
+    const git = (...args) => spawnSync('git', args, { cwd: repo, encoding: 'utf8' }).stdout.trim()
+    const base = git('rev-parse', 'HEAD')
+    for (const name of ['two', 'three'])
+      git('commit', '-q', '--allow-empty', '-m', `chore: ${name}`)
+    const lost = git('rev-parse', 'HEAD~1')
+    const objects = join(repo, '.git/objects', lost.slice(0, 2))
+    rmSync(
+      join(
+        objects,
+        readdirSync(objects).find((name) => name === lost.slice(2))
+      ),
+      { force: true }
+    )
+    const result = check({ ATTRIBUTION_BASE_SHA: base })
+    git('update-ref', 'HEAD', base)
+    expect(result.status).toBe(2)
+    expect(result.stderr).toMatch(/cannot list the commits/)
   })
 
   test('does not pass files git cannot read', () => {

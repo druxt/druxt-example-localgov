@@ -48,6 +48,11 @@ describe('findPrivateRefs', () => {
     ['http://127.cms.internal/', '127.cms.internal'],
     ['1http://forge.local/', 'forge.local'],
     ['http://forge.local#user@example.org', 'forge.local'],
+    ['[Build](//forge.local/job)', 'forge.local'],
+    ['<img src="//10.0.0.12/a.png">', '10.0.0.12'],
+    ['//nas.lan/share', 'nas.lan'],
+    ['http://forge.local\u2014see there', 'forge.local'],
+    ['http://forge.local,then', 'forge.local'],
   ])('finds the private host in %s', (text, host) => {
     expect(hosts(text)).toContain(host)
   })
@@ -88,6 +93,10 @@ describe('findPrivateRefs', () => {
     'https://druxtjs.org',
     'http://172.32.0.1/',
     'http://11.0.0.1/',
+    'https://user@forge.local@example.org/',
+    'https://forge.local\u3002example.org/',
+    '//localhost:3000/ and //example.org/',
+    'https://example.org/a//forge.local/b',
     'A sentence about forge.local with no address.',
     'node:path and data:image/svg+xml;base64,AAAA',
   ])('lets %s through', (text) => {
@@ -143,9 +152,11 @@ describe('in a repository', () => {
 
   test('passes over files that are not tracked, not text or not there', () => {
     writeFileSync(join(root, 'untracked.md'), 'http://forge.local\n')
-    writeFileSync(join(root, 'gone.md'), 'http://forge.local\n')
+    writeFileSync(join(root, 'gone.md'), 'Nothing private.\n')
     git('add', 'gone.md')
     rmSync(join(root, 'gone.md'))
+    // A submodule nobody has fetched: a commit in the index, and no text.
+    git('update-index', '--add', '--cacheinfo', `160000,${'1'.repeat(40)},module`)
     expect(lintPrivateRefs(root)).toEqual([])
   })
 
@@ -158,6 +169,15 @@ describe('in a repository', () => {
     const message = logged()
     expect(message).toContain('  notes.md:2: forge.local')
     expect(message).toContain('This repository is public.')
+  })
+
+  test('reads what is staged, when the file on disk has changed since', () => {
+    writeFileSync(join(root, 'notes.md'), 'http://forge.local\n')
+    git('add', 'notes.md')
+    writeFileSync(join(root, 'notes.md'), 'Nothing private.\n')
+    expect(lintPrivateRefs(root)).toEqual(['notes.md:1: forge.local'])
+    rmSync(join(root, 'notes.md'))
+    expect(lintPrivateRefs(root)).toEqual(['notes.md:1: forge.local'])
   })
 
   test("exempts only the rule's own source and test", () => {
