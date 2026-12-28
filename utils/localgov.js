@@ -141,7 +141,7 @@ export const contactOf = (attributes) => {
     ].filter(Boolean),
     phone: attributes.localgov_phone || '',
     email: attributes.localgov_email_address || '',
-    hours: plain((attributes.localgov_opening_hours || {}).processed),
+    hours: plain((attributes.localgov_opening_hours || {}).processed, Infinity),
     more: [
       online && { label: 'Online', to: online, text: 'Contact us online' },
       map && { label: 'Map', to: map.to, text: 'See it on a map' },

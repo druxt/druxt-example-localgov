@@ -5,6 +5,7 @@
         <UiButton
           :to="item.to"
           :text="item.text"
+          :new-window="item.newWindow"
           theme="dark"
           :kind="index ? 'secondary' : 'primary'"
         />
