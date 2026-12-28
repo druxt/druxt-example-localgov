@@ -79,6 +79,43 @@ test.describe('smoke: the example tools', () => {
     )
   })
 
+  test('a note shows its own page again, after another page', async ({ page }) => {
+    const raw = note(page).getByRole('button', { name: 'Raw JSON:API' })
+    // The page asked for. A page on its way out can take its open note with it,
+    // so each try is short.
+    const asked = async () => {
+      if ((await raw.getAttribute('aria-expanded')) !== 'true') await raw.click({ timeout: 1000 })
+      await expect(note(page)).toContainText('200 OK', { timeout: 1000 })
+      return (await note(page).innerText()).match(/localgov_services_landing\/[\w-]+/)[0]
+    }
+    const go = (path) => page.evaluate((to) => window.$nuxt.$router.push(to), path)
+    let own
+    await page.goto('/adult-health-and-social-care')
+    await expect(async () => {
+      own = await asked()
+    }).toPass({ timeout: 6000 })
+    await go('/births-deaths-marriages-and-citizenship')
+    await expect(async () => expect(await asked()).not.toBe(own)).toPass({ timeout: 6000 })
+    await page.goBack()
+    await expect(page).toHaveURL(/adult-health-and-social-care$/)
+    await expect(async () => expect(await asked()).toBe(own)).toPass({ timeout: 6000 })
+  })
+
+  for (const design of ['govuk', 'nldesign', 'civictheme']) {
+    test(`the bar does not cover the link to the content: ${design}`, async ({ page }) => {
+      await page.goto(`/news?design=${design}`)
+      const skip = page.getByRole('link', { name: 'Skip to main content' })
+      await skip.focus()
+      await expect(async () => {
+        const { x, y, width, height } = await skip.boundingBox()
+        const top = ([left, down]) => document.elementFromPoint(left, down).textContent.trim()
+        expect(await page.evaluate(top, [x + width / 2, y + height / 2])).toBe(
+          'Skip to main content'
+        )
+      }).toPass({ timeout: 3000 })
+    })
+  }
+
   test('the components have names, and show the code that drew them', async ({ page }) => {
     await page.goto('/news')
     await press(bar(page).getByRole('button', { name: 'Components' }), 'aria-pressed', 'true')
