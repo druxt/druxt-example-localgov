@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@civictheme/sdc": "1.14.0",
-    "@druxt/example-tools": "file:vendor/druxt-example-tools",
+    "@druxt/example-tools": "1.0.0-dev.20261228014456",
     "@fontsource/lexend": "5.2.11",
     "@fontsource/noto-sans": "6.0.0",
     "@nl-design-system-unstable/voorbeeld-design-tokens": "17.0.0",

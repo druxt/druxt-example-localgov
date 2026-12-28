@@ -1,8 +1,6 @@
 node_modules
 .nuxt
 dist
-# The tools are installed from a built copy.
-!vendor/*/dist
 .output
 *.log
 .DS_Store
