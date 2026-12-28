@@ -14,10 +14,12 @@
 </template>
 
 <script>
+import { DruxtMenuMixin } from 'druxt-menu'
+
 export default {
+  mixins: [DruxtMenuMixin],
   inheritAttrs: false,
   props: {
-    items: { type: Array, default: () => [] },
     label: { type: String, default: 'Links' },
     heading: { type: String, default: '' },
     kind: { type: String, default: 'none' },
