@@ -81,7 +81,6 @@ browser.
 | `DEMO.md`          | The first-visit guide, in the file list                                |
 | `guide.json`       | The same steps, for "Try it" in the site                               |
 | `scripts/`         | What `npm run dev` runs: `@druxt/example-tools` with this preset       |
-| `vendor/`          | `@druxt/example-tools`, built. Change it in its repository, not here   |
 | `test/`            | Jest tests for the guide, `modules/` and `tools/`, and the smoke spec  |
 | `tools/`           | The lint and test tools, their configuration and the repository checks |
 | `.githooks/`       | Committed hooks, enabled by `npm run tools:install`                    |

@@ -15,7 +15,6 @@
     "dist/",
     "coverage/",
     "reports/",
-    "vendor/",
     "package-lock.json",
     "tools/package-lock.json",
     "test/package-lock.json",

@@ -83,8 +83,8 @@ change drops coverage, the change needs a test.
 
 The tests cover the guide's steps, the site's own modules and the tools. They
 need the tools and the site installed, and no browser. The bar, what it opens
-and the scripts that start the site are `@druxt/example-tools`, in `vendor/`, which
-is tested in its own repository.
+and the scripts that start the site are `@druxt/example-tools`, which is tested in
+its own repository.
 
 The site itself is checked in a browser: `npm run test:smoke` runs
 `test/smoke.spec.mjs` with Playwright, which starts the site on the mock and
