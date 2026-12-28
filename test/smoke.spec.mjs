@@ -1,0 +1,472 @@
+import { expect, test } from '@playwright/test'
+
+// The smoke spec: what a visitor to the site sees and does, and nothing about
+// how the site is built. It names pages by their headings and links by their
+// words, so it reads the same site whether Nuxt 2 or a later Nuxt renders it.
+// A port of the site to another Druxt line is done when this file, unchanged,
+// passes on it.
+//
+// A paragraph the site has no wrapper for is not an error: it shows its bare
+// fields, and the build stays green. So each test asks for what only a
+// rendered component has: its button, its link or its place on the page.
+
+// One width for every run: the menu is a row at this width.
+test.use({ viewport: { width: 1280, height: 900 } })
+
+let errors
+
+test.beforeEach(async ({ page }) => {
+  errors = []
+  page.on('pageerror', (error) => errors.push(String(error)))
+})
+
+// A page that throws still paints what the server sent, and then does nothing.
+test.afterEach(() => {
+  expect(errors).toEqual([])
+})
+
+/** The site's own menu, among the page's other navigation. */
+const menu = (page) => page.getByRole('navigation', { name: 'Main' })
+
+/** The page itself, without the header and footer around it. */
+const content = (page) => page.getByRole('main')
+
+/** A heading on the page, by its words. */
+const heading = (page, name, level = 1) =>
+  content(page).getByRole('heading', { level, name, exact: true })
+
+// The port answers with the loading page, then with Nuxt's build progress, long
+// before it answers with the site.
+test.beforeAll('the site is up', async ({ request }) => {
+  test.setTimeout(300000)
+  await expect
+    .poll(async () => (await request.get('/')).text(), { timeout: 290000 })
+    .toMatch(/<title[^>]*>Localgov Drupal Demo \| LocalGov Drupal/)
+})
+
+// What the Druxt examples share: the bar over the site, the notes in its pages,
+// the code behind each part, and "Try it".
+test.describe('smoke: the example tools', () => {
+  const bar = (page) => page.getByRole('navigation', { name: 'About this example' })
+  const panel = (page, name) => page.getByRole('complementary', { name, exact: true })
+  const note = (page) => panel(page, 'How this page works')
+
+  // The buttons are there before Nuxt is ready to hear them.
+  const press = (button, name, value) =>
+    expect(async () => {
+      if ((await button.getAttribute(name)) !== value) await button.click()
+      await expect(button).toHaveAttribute(name, value, { timeout: 500 })
+    }).toPass()
+
+  test('one button hides the notes on every page', async ({ page }) => {
+    await page.goto('/news')
+    await expect(note(page)).toBeVisible()
+    await press(bar(page).getByRole('button', { name: 'Notes' }), 'aria-pressed', 'false')
+    await expect(note(page)).toBeHidden()
+    await page.goto('/events')
+    await expect(heading(page, 'Events')).toBeVisible()
+    await expect(note(page)).toBeHidden()
+  })
+
+  test('a note folds out what Drupal answers', async ({ page }) => {
+    await page.goto('/news')
+    const raw = note(page).getByRole('button', { name: 'Raw JSON:API' })
+    await press(raw, 'aria-expanded', 'true')
+    await expect(note(page)).toContainText('/jsonapi/node/localgov_news_article')
+    await expect(note(page)).toContainText('200 OK')
+    await expect(note(page).getByRole('region', { name: 'The answer, as JSON' })).toContainText(
+      '"node--localgov_news_article"'
+    )
+  })
+
+  test('a note shows its own page again, after another page', async ({ page }) => {
+    const raw = note(page).getByRole('button', { name: 'Raw JSON:API' })
+    // The page asked for. A page on its way out can take its open note with it,
+    // so each try is short.
+    const asked = async () => {
+      if ((await raw.getAttribute('aria-expanded')) !== 'true') await raw.click({ timeout: 1000 })
+      await expect(note(page)).toContainText('200 OK', { timeout: 1000 })
+      return (await note(page).innerText()).match(/localgov_services_landing\/[\w-]+/)[0]
+    }
+    let own
+    await page.goto('/adult-health-and-social-care')
+    await expect(async () => {
+      own = await asked()
+    }).toPass({ timeout: 6000 })
+    const menu = page.getByRole('navigation', { name: 'Main' })
+    await press(menu.getByRole('button', { name: 'Services' }), 'aria-expanded', 'true')
+    await menu.getByRole('link', { name: 'Births, deaths, marriages and citizenship' }).click()
+    await expect(page).toHaveURL(/births-deaths-marriages-and-citizenship$/)
+    await expect(async () => expect(await asked()).not.toBe(own)).toPass({ timeout: 6000 })
+    await page.goBack()
+    await expect(page).toHaveURL(/adult-health-and-social-care$/)
+    await expect(async () => expect(await asked()).toBe(own)).toPass({ timeout: 6000 })
+  })
+
+  for (const design of ['govuk', 'nldesign', 'civictheme']) {
+    test(`the bar does not cover the link to the content: ${design}`, async ({ page }) => {
+      await page.goto(`/news?design=${design}`)
+      const skip = page.getByRole('link', { name: 'Skip to main content' })
+      await skip.focus()
+      await expect(async () => {
+        const { x, y, width, height } = await skip.boundingBox()
+        const top = ([left, down]) => document.elementFromPoint(left, down).textContent.trim()
+        expect(await page.evaluate(top, [x + width / 2, y + height / 2])).toBe(
+          'Skip to main content'
+        )
+      }).toPass({ timeout: 3000 })
+    })
+  }
+
+  test('the components have names, and show the code that drew them', async ({ page }) => {
+    await page.goto('/news')
+    await press(bar(page).getByRole('button', { name: 'Components' }), 'aria-pressed', 'true')
+    const part = page
+      .getByRole('navigation', { name: 'Components on this page' })
+      .getByRole('button', { name: 'Show the code of DruxtBreadcrumb' })
+      .first()
+    await part.focus()
+    await page.keyboard.press('Enter')
+    const code = panel(page, 'DruxtBreadcrumb')
+    await expect(code).toContainText('components/druxt/breadcrumb/Default.vue')
+    await expect(code).toContainText('<template>')
+    await page.keyboard.press('Escape')
+    await expect(code).toHaveCount(0)
+    await expect(part).toBeFocused()
+  })
+
+  test('"Try it" opens a step, and shows its file', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await page.goto('/')
+    const steps = panel(page, 'Try it')
+    await expect(steps).toBeHidden()
+    await press(bar(page).getByRole('button', { name: 'Try it' }), 'aria-expanded', 'true')
+    await steps.getByRole('button', { name: 'See what Drupal sends' }).click()
+    await expect(steps.getByRole('link', { name: 'Open the services as JSON' })).toBeVisible()
+    await steps.getByRole('button', { name: 'Show the code' }).click()
+    await expect(panel(page, 'nuxt.config.js')).toContainText('baseUrl: backend')
+  })
+
+  test('the name in the bar goes to the other examples', async ({ page }) => {
+    await page.goto('/news')
+    await bar(page).getByLabel('LocalGov: go to another example').click()
+    await expect(bar(page).getByRole('link', { name: /^Umami/ })).toBeVisible()
+    await expect(bar(page).getByRole('link', { name: /^Commerce/ })).toBeVisible()
+    await expect(bar(page).getByRole('link', { name: 'All examples' })).toBeVisible()
+  })
+
+  test('a phone chooses the design in the menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 })
+    await page.goto('/news')
+    const australia = bar(page).getByRole('button', { name: /^Australia/ })
+    await expect(async () => {
+      if (!(await australia.isVisible())) await bar(page).getByLabel('Menu').click()
+      await expect(australia).toBeVisible({ timeout: 500 })
+    }).toPass()
+    await australia.click()
+    await expect(page.getByRole('contentinfo')).toContainText('in the design of CivicTheme')
+  })
+})
+
+// Each design's design is another set of components over the same Drupal, so
+// a visitor sees and does the same in all of them.
+for (const [id, design] of [
+  ['govuk', 'GOV.UK Frontend'],
+  ['nldesign', 'NL Design System'],
+  ['civictheme', 'CivicTheme'],
+])
+  test.describe(`smoke: ${id}`, () => {
+    test.beforeEach(async ({ baseURL, context }) => {
+      await context.addCookies([{ name: 'localgov-design', value: id, url: baseURL }])
+    })
+
+    test('the design is the one chosen', async ({ page }) => {
+      await page.goto('/news')
+      await expect(page.getByRole('contentinfo')).toContainText(`in the design of ${design}`)
+    })
+
+    test('the front page is the subsite Drupal names as its home', async ({ page }) => {
+      await page.goto('/')
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+      await expect(heading(page, 'Welcome to the LocalGov Drupal demo site')).toBeVisible()
+      await expect(content(page).getByRole('img', { name: 'Cumbria landscape' })).toBeVisible()
+      // A list an editor built: a heading with links to services below it.
+      await expect(heading(page, 'Births, deaths and marriages', 3)).toBeVisible()
+      await expect(
+        content(page).getByRole('link', { name: 'Registering a birth (service page)' })
+      ).toBeVisible()
+    })
+
+    test('the server sends a page with its components in it', async ({ page }) => {
+      // The markup as the server sent it: what a crawler and a reader with
+      // scripts off both get.
+      const response = await page.request.get('/births-deaths-marriages-and-citizenship')
+      expect(response.status()).toBe(200)
+      const html = await response.text()
+      expect(html).toMatch(/<html[^>]*\slang="en"/)
+      expect(html).toMatch(/<h1[^>]*>\s*Births, deaths, marriages and citizenship\s*</)
+      expect(html).toMatch(/<a[^>]*href="\/order-copy-certificate"[^>]*>\s*Order a copy/)
+    })
+
+    test('the menu opens, and leads to a service', async ({ page }) => {
+      await page.goto('/')
+      const link = menu(page).getByRole('link', {
+        name: 'Births, deaths, marriages and citizenship',
+        exact: true,
+      })
+      await expect(link).toBeHidden()
+      // The button is on the page before the site's script has taken it over,
+      // and a click before that opens nothing: try until it does.
+      await expect(async () => {
+        await menu(page).getByRole('button', { name: 'Services', exact: true }).click()
+        await expect(link).toBeVisible({ timeout: 1000 })
+      }).toPass()
+      await link.click()
+      await expect(page).toHaveURL(/\/births-deaths-marriages-and-citizenship$/)
+      await expect(heading(page, 'Births, deaths, marriages and citizenship')).toBeVisible()
+      await expect(heading(page, 'Service updates', 2)).toBeVisible()
+
+      await content(page).getByRole('link', { name: 'Registering a birth', exact: true }).click()
+      await expect(page).toHaveURL(/\/registering-birth$/)
+      await expect(heading(page, 'Registering a birth')).toBeVisible()
+      // The trail to the page, which leads back.
+      await content(page)
+        .getByRole('navigation', { name: 'Breadcrumb' })
+        .getByRole('link', { name: 'Births, deaths, marriages and citizenship' })
+        .click()
+      await expect(page).toHaveURL(/\/births-deaths-marriages-and-citizenship$/)
+    })
+
+    test('the news leads to an article', async ({ page }) => {
+      await page.goto('/')
+      await menu(page).getByRole('link', { name: 'News', exact: true }).click()
+      await expect(page).toHaveTitle(/^News \| LocalGov Drupal/)
+      await expect(content(page).getByText('10 September 2021').first()).toBeVisible()
+      await content(page).getByRole('link', { name: 'Town hall to host wedding services' }).click()
+      await expect(page).toHaveURL(/\/news\/2021\/town-hall-host-wedding-services$/)
+      await expect(heading(page, 'Town hall to host wedding services')).toBeVisible()
+    })
+
+    test('the events have their dates, and one opens', async ({ page }) => {
+      await page.goto('/events')
+      await expect(content(page).getByText('31 December 2021 to 1 January 2022')).toBeVisible()
+      // A title is a heading, right below the page's own.
+      await expect(heading(page, 'Hogmanay 2021', 2)).toBeVisible()
+      // A year leaves out the events of the others.
+      await content(page).getByRole('link', { name: '2021', exact: true }).click()
+      await expect(page).toHaveURL(/year=2021/)
+      await expect(content(page).getByRole('link', { name: "St Patrick's Festival" })).toHaveCount(
+        0
+      )
+      await content(page).getByRole('link', { name: 'Hogmanay 2021' }).click()
+      await expect(heading(page, 'Hogmanay 2021')).toBeVisible()
+    })
+
+    test('a directory narrows to what a filter asks for', async ({ page }) => {
+      await page.goto('/national-parks-uk')
+      await expect(heading(page, 'National Parks in the UK')).toBeVisible()
+      const forest = content(page).getByRole('link', { name: 'New Forest', exact: true })
+      await expect(forest).toBeVisible()
+      await content(page).getByRole('link', { name: 'Wales', exact: true }).click()
+      await expect(forest).toHaveCount(0)
+      await expect(
+        content(page).getByRole('link', { name: 'Snowdonia', exact: true })
+      ).toBeVisible()
+    })
+
+    test('a guide goes to its next page', async ({ page }) => {
+      await page.goto('/order-copy-certificate')
+      await expect(heading(page, 'Information to provide', 2)).toBeVisible()
+      await content(page)
+        .getByRole('link', { name: /^Next ?: Order a copy of a certificate$/ })
+        .click()
+      await expect(page).toHaveURL(/\/order-copy-certificate\/order-copy-certificate$/)
+      await expect(heading(page, 'Information to provide', 2)).toHaveCount(0)
+      await expect(
+        content(page).getByRole('link', { name: /^Next ?: Other certificates$/ })
+      ).toBeVisible()
+    })
+
+    test('an accordion opens', async ({ page }) => {
+      await page.goto('/fostering/types-fostering')
+      const button = content(page).getByRole('button', { name: 'Short-term foster care' })
+      await expect(button).toHaveAttribute('aria-expanded', 'false')
+      await expect(async () => {
+        await button.click()
+        await expect(button).toHaveAttribute('aria-expanded', 'true', { timeout: 1000 })
+      }).toPass()
+    })
+
+    test('tabs show one panel at a time', async ({ page }) => {
+      await page.goto('/test-subsite-demo-all-components/example-page-tables-and-tabs')
+      const tabs = content(page).getByRole('tab')
+      const [first, second] = [tabs.nth(0), tabs.nth(1)]
+      await expect(first).toHaveAttribute('aria-selected', 'true')
+      // In a row, and not a list of links down the page.
+      const [left, right] = [await first.boundingBox(), await second.boundingBox()]
+      expect(right.x).toBeGreaterThan(left.x + left.width / 2)
+      await expect(async () => {
+        await second.click()
+        await expect(second).toHaveAttribute('aria-selected', 'true', { timeout: 1000 })
+      }).toPass()
+      await expect(content(page).getByRole('tabpanel')).toHaveCount(1)
+    })
+
+    test('panels can be read with no JavaScript', async ({ baseURL, browser }) => {
+      const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+      const page = await context.newPage()
+      await page.goto(`/fostering/types-fostering?design=${id}`)
+      await expect(
+        content(page).getByRole('button', { name: 'Short-term foster care' })
+      ).toHaveAttribute('aria-expanded', 'true')
+      const panel = await content(page)
+        .locator('[aria-controls]')
+        .first()
+        .getAttribute('aria-controls')
+      await expect(page.locator(`[id="${panel}"]`)).toBeVisible()
+      await page.goto(`/test-subsite-demo-all-components/example-page-tables-and-tabs?design=${id}`)
+      const tabs = await content(page).getByRole('tab').count()
+      expect(tabs).toBeGreaterThan(1)
+      await expect(content(page).getByRole('tabpanel')).toHaveCount(tabs)
+      await context.close()
+    })
+
+    test('Escape closes the menu, and goes back to its button', async ({ page }) => {
+      await page.goto('/')
+      const services = menu(page).getByRole('button', { name: 'Services', exact: true })
+      const link = menu(page).getByRole('link', { name: 'Adult health and social care' })
+      await expect(async () => {
+        await services.click()
+        await expect(link).toBeVisible({ timeout: 1000 })
+      }).toPass()
+      await link.focus()
+      await page.keyboard.press('Escape')
+      await expect(link).toBeHidden()
+      await expect(services).toBeFocused()
+    })
+
+    test('an alert is on its page, and stays closed once closed', async ({ page }) => {
+      const alert = page.getByRole('region', { name: "This is a 'newsroom'" })
+      await page.goto('/news')
+      await expect(alert).toBeVisible()
+      await expect(async () => {
+        await page.getByRole('button', { name: "Hide: This is a 'newsroom'" }).click()
+        await expect(alert).toBeHidden({ timeout: 1000 })
+      }).toPass()
+      await page.reload()
+      await expect(heading(page, 'News')).toBeVisible()
+      await expect(alert).toBeHidden()
+      // Drupal names the pages it is for, and the front page is not one.
+      await page.goto('/')
+      await expect(alert).toHaveCount(0)
+    })
+
+    test('a path Drupal does not know is a page that says so', async ({ page }) => {
+      const response = await page.goto('/no-such-page')
+      expect(response.status()).toBe(404)
+      await expect(page).toHaveTitle(/Page not found/)
+      await expect(heading(page, 'Page not found')).toBeVisible()
+      await content(page).getByRole('link', { name: 'Go to the front page' }).click()
+      await expect(heading(page, 'Welcome to the LocalGov Drupal demo site')).toBeVisible()
+    })
+  })
+
+test.describe('smoke: the choice of design', () => {
+  const design = (page) => page.getByRole('contentinfo')
+  const choice = (page, name) =>
+    page.getByRole('group', { name: 'Design' }).getByRole('button', { name })
+
+  test('redraws the page where it is, and stays', async ({ page }) => {
+    await page.goto('/national-parks-uk')
+    await expect(design(page)).toContainText('GOV.UK Frontend')
+    await expect(async () => {
+      await choice(page, 'Netherlands').click()
+      await expect(design(page)).toContainText('NL Design System', { timeout: 1000 })
+    }).toPass()
+    // A click before the page is ready loads it again, with the choice in the address.
+    await expect(page).toHaveURL(/\/national-parks-uk(\?design=nldesign)?$/)
+    await expect(heading(page, 'National Parks in the UK')).toBeVisible()
+    await page.goto('/news')
+    await expect(design(page)).toContainText('NL Design System')
+    await expect(choice(page, 'Netherlands')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('can be in the address, and the server draws it', async ({ page }) => {
+    const html = await (await page.request.get('/news?design=civictheme')).text()
+    expect(html).toMatch(/in the design of CivicTheme/)
+    expect(html).toMatch(/_designs\/civictheme\.css/)
+    expect(html).not.toMatch(/_designs\/govuk\.css/)
+  })
+
+  test('works by keyboard, and keeps its place', async ({ page }) => {
+    await page.goto('/news?design=civictheme')
+    await page.waitForLoadState('networkidle')
+    await choice(page, 'Netherlands').focus()
+    await page.keyboard.press('Enter')
+    await expect(design(page)).toContainText('NL Design System')
+    await expect(choice(page, 'Netherlands')).toBeFocused()
+    await expect(page).toHaveURL(/\/news$/)
+    await page.reload()
+    await expect(design(page)).toContainText('NL Design System')
+  })
+
+  test('works with no JavaScript', async ({ baseURL, browser }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+    const page = await context.newPage()
+    await page.goto('/national-parks-uk')
+    await choice(page, 'Australia').click()
+    await expect(design(page)).toContainText('CivicTheme')
+    await expect(heading(page, 'National Parks in the UK')).toBeVisible()
+    await page.goto('/news')
+    await expect(design(page)).toContainText('CivicTheme')
+    await context.close()
+  })
+})
+
+test('a page from before a deploy loads again when a script is gone', async ({ page }) => {
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  let gone = 0
+  await page.route(/\/_nuxt\/.*\.js$/, (route) =>
+    gone++ ? route.continue() : route.fulfill({ status: 404 })
+  )
+  await page.locator('a[href="/news"]').first().click()
+  await expect(page.locator('main h1')).toHaveText('News')
+  expect(gone).toBeGreaterThan(1)
+  expect(new URL(page.url()).pathname).toBe('/news')
+})
+
+test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/news?design=civictheme')
+  await page.waitForLoadState('networkidle')
+  const open = page.getByRole('banner').getByRole('button', { name: 'Menu' })
+  await open.click()
+  const close = page.getByRole('button', { name: 'Close', exact: true })
+  const links = page.getByRole('navigation', { name: 'Menu', exact: true }).getByRole('link')
+  await close.focus()
+  await page.keyboard.press('Shift+Tab')
+  await expect(links.last()).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(close).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(open).toBeFocused()
+})
+
+for (const id of ['govuk', 'nldesign', 'civictheme'])
+  test(`the menu stays in reach down the page: ${id}`, async ({ page }) => {
+    await page.goto(`/libraries-leisure-and-culture?design=${id}`)
+    await page.waitForLoadState('networkidle')
+    const services = menu(page).getByRole('button', { name: 'Services' })
+    await expect(services).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, 700))
+    await expect(services).toBeInViewport()
+    const before = await page.evaluate(() => window.scrollY)
+    // With the keyboard, as a browser moves the page to what it goes to.
+    await services.focus()
+    await services.press('Enter')
+    await expect(
+      menu(page).getByRole('link', { name: 'Adult health and social care' })
+    ).toBeInViewport()
+    expect(await page.evaluate(() => window.scrollY)).toBe(before)
+  })

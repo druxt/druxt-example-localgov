@@ -1,0 +1,54 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/dev.mjs",
+        "nuxt.config.js",
+        "modules/*.js",
+        "plugins/*.js",
+        "layouts/*.vue",
+        "test/**/*.test.mjs",
+      ],
+      "project": [
+        "scripts/**/*.mjs",
+        "test/**/*.test.mjs",
+        "components/**/*.vue",
+        "layouts/**/*.vue",
+        "mixins/**/*.js",
+        "designs/*.js",
+        "utils/**/*.js",
+        "modules/**/*.js",
+        "plugins/**/*.js",
+      ],
+      // None of these is imported by the site's own files. The mock's command
+      // loads the preset's package by the preset's name. axios and webpack are
+      // named so that the version installed at the root, which Druxt and
+      // Nuxt 2 load, is the one chosen here. @druxt/example-tools runs nuxt as
+      // a command. modules/designs.js names each design's kit and font by the
+      // paths of their files.
+      "ignoreDependencies": [
+        "axios",
+        "decoupled-drupal-mock-*",
+        "nuxt",
+        "@fontsource/*",
+        "@nl-design-system-unstable/voorbeeld-design-tokens",
+        "@utrecht/component-library-css",
+        "govuk-frontend",
+        "webpack",
+      ],
+    },
+    // The smoke spec and Playwright, a package of their own for the same
+    // reason the tools are.
+    "test": {
+      "entry": ["playwright.config.mjs", "smoke.spec.mjs"],
+      "project": ["playwright.config.mjs", "smoke.spec.mjs"],
+    },
+    // Not an npm workspace, on purpose: the root's install must not bring the
+    // tools with it. Named here so their dependencies are checked all the same.
+    "tools": {
+      "entry": ["*.{mjs,cjs}"],
+      "project": ["*.{mjs,cjs}"],
+    },
+  },
+}

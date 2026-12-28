@@ -575,3 +575,8 @@
 .localgov-nldesign-table--striped tbody tr:nth-child(odd) {
   background: var(--basis-color-accent-1-bg-subtle);
 }
+
+/* Its place is the top of the window, where the bar is. */
+.utrecht-skip-link--visible-on-focus:focus {
+  top: var(--druxt-example-bar-height, 0px);
+}

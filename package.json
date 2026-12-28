@@ -27,13 +27,14 @@
   },
   "dependencies": {
     "@civictheme/sdc": "1.14.0",
-    "@druxt/example-tools": "1.0.0-dev.20261228014456",
+    "@druxt/example-tools": "1.0.0-alpha.0",
     "@fontsource/lexend": "5.2.11",
     "@fontsource/noto-sans": "6.0.0",
     "@nl-design-system-unstable/voorbeeld-design-tokens": "17.0.0",
     "@utrecht/component-library-css": "9.0.17",
     "axios": "0.35.0",
-    "decoupled-drupal-mock": "1.0.0-alpha.6",
+    "decoupled-drupal-mock": "1.0.0-alpha.7",
+    "decoupled-drupal-mock-localgov": "1.0.0-alpha.7",
     "druxt-site": "0.16.0",
     "govuk-frontend": "6.6.0",
     "nuxt": "2.18.1",
@@ -41,6 +42,9 @@
     "webpack": "4.47.0"
   },
   "overrides": {
+    "@nuxt/webpack": {
+      "watchpack": "2.6.4"
+    },
     "http-proxy-middleware": "2.0.12"
   },
   "engines": {

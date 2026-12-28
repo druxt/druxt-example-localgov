@@ -13,7 +13,7 @@
     </template>
 
     <DruxtExampleNote
-      match="/jsonapi/node/localgov_services_landing"
+      :match="`/jsonapi/node/localgov_services_landing/${entity.id}`"
       file="components/druxt/entity/node/LocalgovServicesLanding.vue"
       body="One request to Drupal brought this page, its buttons and its links. Choose another design in the bar: the page is drawn again from the same answer."
     />
