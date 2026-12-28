@@ -252,6 +252,13 @@ describe('how to reach a service', () => {
     expect(lg.contactOf(attributes)).toMatchObject(contact)
   })
 
+  test('keeps every day of long opening hours', () => {
+    const day = (name) => `<p>${name}: reception 9am to 5pm, telephone lines 8am to 6pm</p>`
+    const processed = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(day).join('')
+    const { hours } = lg.contactOf({ localgov_opening_hours: { processed } })
+    expect(hours).toContain('Friday: reception 9am to 5pm, telephone lines 8am to 6pm')
+  })
+
   test('is nothing when an editor gave nothing', () => {
     expect(lg.contactOf({ localgov_phone: null })).toBeNull()
   })
