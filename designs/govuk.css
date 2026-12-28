@@ -1,0 +1,394 @@
+/* What GOV.UK Frontend leaves to each service: the council's own colour and
+   header, and its look for the plain tags in an editor's HTML. */
+
+.govuk-template__body {
+  --council: #00625a;
+
+  background: #fff;
+}
+
+.localgov-text,
+.localgov-quote {
+  color: #0b0c0c;
+  font:
+    400 1.1875rem/1.32 'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+
+.localgov-text > * {
+  margin: 0 0 1.25rem;
+}
+
+.localgov-text > :last-child {
+  margin-bottom: 0;
+}
+
+.localgov-text :is(h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.localgov-text h2 {
+  font-size: 1.75rem;
+}
+
+.localgov-text h3 {
+  font-size: 1.5rem;
+}
+
+.localgov-text :is(h4, h5, h6) {
+  font-size: 1.1875rem;
+}
+
+.localgov-text a {
+  color: #1a65a6;
+  text-underline-offset: 0.1em;
+}
+
+.localgov-text a:hover {
+  color: #0f385c;
+  text-decoration-thickness: 3px;
+}
+
+.localgov-text a:focus {
+  outline: 3px solid transparent;
+  background: #fd0;
+  box-shadow:
+    0 -2px #fd0,
+    0 4px #0b0c0c;
+  color: #0b0c0c;
+  text-decoration: none;
+}
+
+.localgov-text :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.localgov-quote blockquote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 10px solid var(--council);
+  font-size: 1.5rem;
+}
+
+.localgov-quote cite {
+  font-size: 1.1875rem;
+  font-style: normal;
+}
+
+.localgov-govuk-header__top {
+  background: var(--council);
+}
+
+.localgov-govuk-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1rem 0;
+}
+
+.localgov-govuk-header__top :is(a, a:visited) {
+  color: #fff;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.localgov-govuk-header__top a:focus {
+  color: #0b0c0c;
+}
+
+.localgov-govuk-links--inline .govuk-list {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.localgov-govuk-header .govuk-service-navigation__item {
+  position: relative;
+}
+
+.localgov-govuk-header__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1a65a6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.localgov-govuk-header__open::after {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0 0.2em 0.5em;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.localgov-govuk-header__open:focus-visible {
+  outline: 3px solid transparent;
+  background: #fd0;
+  box-shadow:
+    0 -2px #fd0,
+    0 4px #0b0c0c;
+  color: #0b0c0c;
+}
+
+.localgov-govuk-header__panel {
+  margin: 0;
+  padding: 1rem;
+  background: #fff;
+}
+
+.localgov-govuk-header__panel li + li {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .localgov-govuk-header__list--closed {
+    display: none;
+  }
+}
+
+@media (min-width: 640.02px) {
+  .localgov-govuk-header__menu {
+    display: none;
+  }
+
+  .localgov-govuk-header__panel {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: -1rem;
+    width: 20rem;
+    border: 1px solid #b1b4b6;
+    box-shadow: 0 4px 12px #0003;
+  }
+}
+
+.localgov-govuk-banner {
+  padding-top: 0.25rem;
+}
+
+.localgov-govuk-banner__inner {
+  max-width: 47rem;
+  padding-top: 1.875rem;
+}
+
+.localgov-govuk-banner__inner--image {
+  display: grid;
+  gap: 1.5rem;
+  max-width: none;
+  padding-bottom: 1.875rem;
+}
+
+.localgov-govuk-banner .govuk-heading-xl {
+  margin-bottom: 1.875rem;
+}
+
+.localgov-govuk-layout {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 0.625rem;
+}
+
+.localgov-govuk-layout > * {
+  min-width: 0;
+}
+
+.localgov-govuk-layout > div > .localgov-text {
+  max-width: 41rem;
+}
+
+@media (min-width: 900px) {
+  .localgov-govuk-banner__inner--image,
+  .localgov-govuk-layout--sidebar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.localgov-govuk-card {
+  padding-top: 1rem;
+  border-top: 1px solid #b1b4b6;
+}
+
+.localgov-govuk-card > * {
+  margin-bottom: 0.5rem;
+}
+
+.localgov-govuk-card--image {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.localgov-govuk-card > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.localgov-govuk-fact {
+  padding: 1.25rem;
+  background: #f3f2f1;
+}
+
+.localgov-govuk-fact > .govuk-heading-xl {
+  margin-bottom: 0.25rem;
+  color: var(--council);
+}
+
+.localgov-govuk-fact--dark {
+  background: var(--council);
+}
+
+.localgov-govuk-fact--dark :is(p, div) {
+  color: #fff !important;
+}
+
+.localgov-govuk-campaign .localgov-row {
+  margin-top: 1.25rem;
+}
+
+.localgov-govuk-campaign {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .localgov-govuk-campaign {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .localgov-govuk-campaign--left > :first-child {
+    order: 2;
+  }
+}
+
+.localgov-govuk-promo {
+  padding: 1.875rem;
+  background: var(--council) center / cover;
+}
+
+.localgov-govuk-promo :is(h2, h3, h4, p, div) {
+  color: #fff;
+}
+
+.localgov-govuk-promo .localgov-text {
+  margin-bottom: 1.5rem;
+}
+
+.localgov-govuk-promo > .govuk-button {
+  margin-bottom: 0;
+}
+
+.localgov-govuk-alert {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #fff6;
+  background: #1a65a6;
+}
+
+.localgov-govuk-alert--warning {
+  background: #8a4b00;
+}
+
+.localgov-govuk-alert--error {
+  background: #942514;
+}
+
+.localgov-govuk-alert--success {
+  background: #0b5c35;
+}
+
+.localgov-govuk-alert :is(h2, div, p, a, button) {
+  color: #fff;
+}
+
+.localgov-govuk-alert h2 {
+  margin-bottom: 0.5rem;
+}
+
+.localgov-govuk-alert__hide {
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font:
+    1.1875rem 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.localgov-govuk-alert :is(a, button):focus-visible {
+  outline: 3px solid #fd0;
+}
+
+.localgov-govuk-figure {
+  margin: 0;
+}
+
+.localgov-govuk-side {
+  padding-top: 0.625rem;
+  border-top: 2px solid var(--council);
+}
+
+.localgov-govuk-side li {
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  border-left: 4px solid transparent;
+}
+
+.localgov-govuk-side .localgov-govuk-side__current {
+  border-color: #1d70b8;
+  font-weight: 700;
+}
+
+.localgov-contact {
+  margin-top: 0;
+}
+
+.govuk-footer {
+  border-top: 10px solid var(--council);
+}
+
+/* The row with the menu stays under the tools' bar as the page scrolls, and the
+   rest of the header goes. GOV.UK Frontend has no sticky header of its own, so
+   this is CSS's. A short window, or one zoomed in, keeps the room to read. */
+@media (min-height: 30em) {
+  /* On what a link or the keyboard goes to, and not on the page: a menu in the
+     row would then count as hidden, and the page would jump to it. */
+  :is(main, footer) * {
+    scroll-margin-top: 5rem;
+  }
+
+  .localgov-govuk-header {
+    display: contents;
+  }
+
+  .localgov-govuk-header .govuk-service-navigation {
+    position: sticky;
+    z-index: 20;
+    top: var(--druxt-example-bar-height, 0px);
+    max-height: calc(100vh - var(--druxt-example-bar-height, 0px));
+  }
+}
+
+@media (min-height: 30em) and (max-width: 640px) {
+  .localgov-govuk-header .govuk-service-navigation {
+    overflow-y: auto;
+  }
+}
+
+/* GOV.UK Frontend has no striped table. */
+.localgov-govuk-table--striped tbody tr:nth-child(odd) {
+  background: #f3f2f1;
+}
+
+.localgov-govuk-table--striped :is(th, td):first-child {
+  padding-left: 10px;
+}

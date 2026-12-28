@@ -1,0 +1,26 @@
+{
+  "name": "localgov",
+  "title": "LocalGov Drupal",
+  "description": "LocalGov Drupal's demo council on Nuxt 2: services, guides, news, events and directories, drawn in the design systems of the UK, the Netherlands and Australia.",
+  "poster": "docs/poster.webp",
+  "posterWide": "docs/poster-wide.webp",
+  "druxt": "1.0.x",
+  "renderer": "nuxt",
+  "rendererVersion": "2",
+  "ui": "govuk-frontend",
+  "preset": "localgov",
+  "drupal": false,
+  "features": ["router", "entity", "menu", "breadcrumb", "views"],
+  "drupalOnly": [],
+  "license": "MIT AND GPL-2.0-or-later",
+  "links": {
+    "repository": "https://github.com/druxt/druxt-example-localgov",
+    "stackblitz": "https://stackblitz.com/github/druxt/druxt-example-localgov/tree/1.0.x"
+  },
+  "stackblitz": {
+    "repo": "druxt/druxt-example-localgov",
+    "branch": "1.0.x",
+    "file": "components/govuk/NavigationCard.vue",
+    "view": "both"
+  }
+}

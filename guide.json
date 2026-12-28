@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Change every card at once",
+    "body": "Drupal has the words, and one Vue file here draws every card like these. Swap the line marked - for the line marked +, and save. Every title grows as you save, with no reload. This is the United Kingdom's card, so have that design chosen in the bar.",
+    "file": "components/govuk/NavigationCard.vue",
+    "find": "<component :is=\"`h${level}`\" class=\"govuk-heading-s\">",
+    "change": "<component :is=\"`h${level}`\" class=\"govuk-heading-l\">",
+    "to": "/adult-health-and-social-care",
+    "go": "Go to a service",
+    "spotlight": ".localgov-govuk-card"
+  },
+  {
+    "title": "Change what an editor's box becomes",
+    "body": "This file draws LocalGov's fact box. Druxt finds it by the name of Drupal's paragraph type, and the design you chose has the card it uses. Swap the line marked - for the line marked + and save: the facts turn dark, in every design.",
+    "file": "components/druxt/entity/paragraph/LocalgovFactBox.vue",
+    "find": ":theme=\"attributes.localgov_background === 'fact-box-dark' ? 'dark' : 'light'\"",
+    "change": "theme=\"dark\"",
+    "to": "/test-subsite-demo-all-components/example-page-different-page-components",
+    "go": "Go to the components",
+    "spotlight": ".localgov-govuk-fact, .localgov-nldesign-fact, .ct-fast-fact-card"
+  },
+  {
+    "title": "See what Drupal sends",
+    "body": "There is no Drupal site here. A mock replays the answers a real LocalGov Drupal site gave, and Druxt cannot tell the difference. The link shows the services as Drupal's JSON:API sends them, the same for every design. The file shows how the site reaches the mock.",
+    "file": "nuxt.config.js",
+    "find": "baseUrl: backend",
+    "href": "/jsonapi/node/localgov_services_landing",
+    "go": "Open the services as JSON"
+  },
+  {
+    "title": "Start in another design",
+    "body": "The bar redraws the site in another government's design. This file has the list, and the one a new visitor sees. Swap the line marked - for the line marked + and save, then open the site in a private window.",
+    "file": "designs/index.js",
+    "find": "const FIRST = 'govuk'",
+    "change": "const FIRST = 'nldesign'",
+    "to": "/news",
+    "go": "Go to the news",
+    "spotlight": ".druxt-example-bar :is(.druxt-example-bar__control, .druxt-example-bar__pick, .druxt-example-bar__menu)"
+  }
+]

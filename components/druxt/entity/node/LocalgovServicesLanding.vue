@@ -1,0 +1,71 @@
+<template>
+  <LocalgovPage :title="title" :summary="attributes.body && attributes.body.summary">
+    <template v-if="tasks.length" #banner>
+      <UiItemList v-slot="{ item, index }" :items="tasks" size="small">
+        <UiButton
+          :to="item.to"
+          :text="item.text"
+          :new-window="item.newWindow"
+          theme="dark"
+          :kind="index ? 'secondary' : 'primary'"
+        />
+      </UiItemList>
+    </template>
+
+    <DruxtExampleNote
+      match="/jsonapi/node/localgov_services_landing"
+      file="components/druxt/entity/node/LocalgovServicesLanding.vue"
+      body="One request to Drupal brought this page, its buttons and its links. Choose another design in the bar: the page is drawn again from the same answer."
+    />
+    <UiBasicContent :html="body" />
+    <LocalgovList
+      v-slot="{ items }"
+      type="node--localgov_services_status"
+      :filter="{ 'localgov_services_parent.id': entity.id }"
+    >
+      <UiHeading>Service updates</UiHeading>
+      <UiMessage
+        v-for="item in items"
+        :key="item.id"
+        :title="item.attributes.title"
+        :to="pathOf(item)"
+        :type="status(item).type"
+        >{{ status(item).text }}</UiMessage
+      >
+    </LocalgovList>
+    <UiGrid v-slot="{ item }" :items="destinations" title="Services" :columns="contact ? 2 : 3">
+      <UiNavigationCard
+        :title="item.attributes.title"
+        :to="pathOf(item)"
+        :summary="summaryOf(item)"
+      />
+    </UiGrid>
+
+    <template v-if="contact" #sidebar><LocalgovContact v-bind="contact" /></template>
+  </LocalgovPage>
+</template>
+
+<script>
+import node from '~/mixins/node'
+import { contactOf, linkOf, pathOf, SERVICE_STATUS, summaryOf } from '~/utils/localgov'
+
+export default {
+  mixins: [node],
+  druxt: { query: { include: ['localgov_destinations'] } },
+  computed: {
+    /** An editor can name a service twice, and the demo does. */
+    destinations() {
+      return [...new Set(this.related('localgov_destinations'))]
+    },
+    tasks: ({ attributes }) =>
+      (attributes.localgov_common_tasks || []).map((link) => linkOf(link)).filter(Boolean),
+    contact: ({ attributes }) => contactOf(attributes),
+  },
+  methods: {
+    pathOf,
+    summaryOf,
+    status: ({ attributes }) =>
+      SERVICE_STATUS[attributes.localgov_service_status] || { text: '', type: 'information' },
+  },
+}
+</script>

@@ -1,0 +1,577 @@
+/* What the NL Design System leaves to each council: the frame of the page, and
+   the parts its kit has no component for, in the theme's own colours. */
+
+.voorbeeld-theme {
+  --basis-heading-font-family: var(--basis-text-font-family-primary);
+
+  min-height: 100vh;
+  background: #fff;
+  color: var(--basis-color-default-color-document);
+  font-family: 'Noto Sans', sans-serif;
+  line-height: 1.5;
+}
+
+.voorbeeld-theme :is(h1, h2, h3, h4) {
+  margin: 0;
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.voorbeeld-theme .utrecht-paragraph {
+  margin: 0;
+}
+
+/* The kit's styles for plain HTML leave no space between its parts. */
+.localgov-text.utrecht-html > * {
+  margin: 0 0 1rem;
+}
+
+.localgov-text.utrecht-html > :last-child {
+  margin-bottom: 0;
+}
+
+.localgov-text :is(h5, h6) {
+  font-size: 1rem;
+}
+
+.localgov-text > :is(h2, h3, h4, h5, h6):not(:first-child) {
+  margin-top: 1.75rem;
+}
+
+.localgov-stack .utrecht-heading-2,
+.localgov-sections .utrecht-heading-2 {
+  margin-bottom: 1rem;
+}
+
+.localgov-nldesign-width {
+  box-sizing: border-box;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.localgov-nldesign-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.localgov-nldesign-new {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.4em;
+}
+
+.localgov-quote blockquote {
+  margin: 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-left: 4px solid var(--basis-color-accent-1-border-default);
+  font-size: 1.375rem;
+}
+
+.localgov-quote cite {
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.localgov-nldesign-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.localgov-nldesign-links ul,
+.localgov-nldesign-nav ul,
+.localgov-nldesign-side ul,
+.localgov-nldesign-card ul:not(.localgov-row) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.localgov-nldesign-links--inline ul {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+.localgov-nldesign-links--none ul,
+.localgov-nldesign-card .utrecht-link-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.localgov-nldesign-nav {
+  background: var(--basis-color-accent-1-color-hover);
+}
+
+.localgov-nldesign-nav > ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.localgov-nldesign-nav > ul > li {
+  position: relative;
+}
+
+.localgov-nldesign-nav > ul > li > :is(a, button) {
+  display: block;
+  padding: 0.875rem 1rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font:
+    600 1rem/1.5 'Noto Sans',
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.localgov-nldesign-nav > ul > li:first-child > :is(a, button) {
+  margin-left: -1rem;
+}
+
+.localgov-nldesign-nav > ul > li > button::after {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0 0.2em 0.6em;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.localgov-nldesign-nav > ul > li > :is(a, button):hover,
+.localgov-nldesign-nav > ul > .localgov-nldesign-nav__active > :is(a, button) {
+  background: var(--basis-color-accent-1-color-document);
+  text-decoration: underline;
+}
+
+.voorbeeld-theme :is(a, button):focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.localgov-nldesign-nav .localgov-nldesign-nav__panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+}
+
+@media (max-width: 767.98px) {
+  .localgov-nldesign-header__inner .localgov-nldesign-links,
+  .localgov-nldesign-nav--closed {
+    display: none;
+  }
+
+  .localgov-nldesign-nav > ul {
+    display: block;
+  }
+
+  .localgov-nldesign-nav > ul > li:first-child > :is(a, button) {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .localgov-nldesign-header__menu {
+    display: none;
+  }
+
+  .localgov-nldesign-nav .localgov-nldesign-nav__panel {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    width: 20rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+    box-shadow: 0 8px 24px #0003;
+  }
+}
+
+.localgov-nldesign-trail {
+  padding-bottom: 1.5rem;
+}
+
+.localgov-nldesign-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.localgov-nldesign-trail li + li::before {
+  content: '›';
+  margin: 0 0.6rem;
+}
+
+.localgov-nldesign-banner {
+  padding: 1.5rem 0 2.5rem;
+  background: var(--basis-color-accent-1-bg-subtle);
+}
+
+.localgov-nldesign-banner__words {
+  max-width: 46rem;
+}
+
+.localgov-nldesign-banner__words > * + * {
+  margin-top: 1rem !important;
+}
+
+.localgov-nldesign-banner__section {
+  color: var(--basis-color-accent-1-color-default);
+  font-weight: 600;
+}
+
+.localgov-nldesign-banner__inner {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+
+.localgov-nldesign-banner__inner img {
+  border-radius: 0.75rem;
+}
+
+.localgov-nldesign-layout {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 2.5rem 4rem;
+}
+
+.localgov-nldesign-layout > * {
+  min-width: 0;
+}
+
+.localgov-nldesign-layout > div > .localgov-text {
+  max-width: 46rem;
+}
+
+@media (min-width: 900px) {
+  .localgov-nldesign-banner__inner--image {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .localgov-nldesign-layout--sidebar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.localgov-nldesign-card {
+  overflow: hidden;
+  border: 1px solid var(--basis-color-accent-1-border-subtle);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.localgov-nldesign-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.localgov-nldesign-card__words {
+  padding: 1.25rem;
+}
+
+.localgov-nldesign-card__words > * + * {
+  margin-top: 0.5rem !important;
+}
+
+.localgov-nldesign-fact,
+.localgov-nldesign-callout {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--basis-color-accent-1-bg-default);
+}
+
+.localgov-nldesign-fact > .utrecht-heading-1 {
+  margin: 0;
+  color: var(--basis-color-accent-1-color-hover);
+}
+
+.localgov-nldesign-fact--dark {
+  background: var(--basis-color-accent-1-color-hover);
+}
+
+.localgov-nldesign-fact--dark :is(p, div) {
+  color: #fff !important;
+}
+
+.localgov-nldesign-callout .localgov-row {
+  margin-top: 1rem;
+}
+
+.localgov-nldesign-campaign {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+
+.localgov-nldesign-campaign > div:first-child > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-nldesign-campaign img {
+  border-radius: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .localgov-nldesign-campaign {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .localgov-nldesign-campaign--left > :first-child {
+    order: 2;
+  }
+}
+
+.localgov-nldesign-promo {
+  padding: 2rem;
+  border-radius: 0.75rem;
+  background: var(--basis-color-accent-1-color-hover) center / cover;
+}
+
+.localgov-nldesign-promo > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-nldesign-promo :is(h2, h3, h4, p, div) {
+  color: #fff;
+}
+
+.localgov-nldesign-promo .utrecht-button-link {
+  background: #fff;
+}
+
+.localgov-nldesign-alert {
+  border-bottom: 1px solid var(--basis-color-info-border-subtle);
+  background: var(--basis-color-info-bg-default);
+}
+
+.localgov-nldesign-alert--warning {
+  border-color: var(--basis-color-warning-border-subtle);
+  background: var(--basis-color-warning-bg-default);
+}
+
+.localgov-nldesign-alert--error {
+  border-color: var(--basis-color-negative-border-subtle);
+  background: var(--basis-color-negative-bg-default);
+}
+
+.localgov-nldesign-alert--success {
+  border-color: var(--basis-color-positive-border-subtle);
+  background: var(--basis-color-positive-bg-default);
+}
+
+.localgov-nldesign-alert > .localgov-nldesign-width {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1rem;
+}
+
+.localgov-nldesign-alert button {
+  flex-shrink: 0;
+}
+
+.localgov-nldesign-alert h2 {
+  margin-bottom: 0.25rem;
+}
+
+.localgov-nldesign-figure {
+  margin: 0;
+}
+
+.localgov-nldesign-figure img {
+  border-radius: 0.75rem;
+}
+
+.localgov-nldesign-side {
+  overflow: hidden;
+  border: 1px solid var(--basis-color-accent-1-border-subtle);
+  border-radius: 0.75rem;
+}
+
+.localgov-nldesign-side h2 {
+  padding: 1rem 1.25rem;
+}
+
+.localgov-nldesign-side a {
+  display: block;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--basis-color-accent-1-border-subtle);
+  color: inherit;
+}
+
+.localgov-nldesign-side a[aria-current] {
+  background: var(--basis-color-accent-1-bg-default);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.localgov-nldesign-filter h2 {
+  margin-bottom: 0.75rem;
+}
+
+.localgov-nldesign-chip {
+  display: block;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--basis-color-accent-1-border-default);
+  border-radius: 2rem;
+  color: var(--basis-color-accent-1-color-hover);
+  text-decoration: none;
+}
+
+.localgov-nldesign-chip--on {
+  background: var(--basis-color-accent-1-color-hover);
+  color: #fff;
+}
+
+.localgov-nldesign-tag {
+  padding: 0.125rem 0.625rem;
+  border-radius: 0.25rem;
+  background: var(--basis-color-accent-1-bg-hover);
+  color: var(--basis-color-accent-1-color-document);
+  font-size: 0.875rem;
+}
+
+.localgov-nldesign-accordion {
+  border: 1px solid var(--basis-color-accent-1-border-subtle);
+  border-radius: 0.75rem;
+}
+
+.localgov-nldesign-accordion > div + div {
+  border-top: 1px solid var(--basis-color-accent-1-border-subtle);
+}
+
+.localgov-nldesign-accordion button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    600 1.125rem/1.4 'Noto Sans',
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.localgov-nldesign-accordion button::after {
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  margin: 0.25em 0.25em 0 1em;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.localgov-nldesign-accordion button[aria-expanded='true']::after {
+  margin-top: 0.6em;
+  transform: rotate(225deg);
+}
+
+.localgov-nldesign-accordion__content {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.localgov-nldesign-tabs > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 2px solid var(--basis-color-accent-1-border-subtle);
+  list-style: none;
+}
+
+.localgov-nldesign-tabs [role='tab'] {
+  display: block;
+  margin-bottom: -2px;
+  padding: 0.75rem 1rem;
+  border-bottom: 4px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.localgov-nldesign-tabs [aria-selected='true'] {
+  border-color: var(--basis-color-accent-1-border-default);
+  font-weight: 700;
+}
+
+.localgov-nldesign-tabs__panel {
+  padding-top: 1.25rem;
+}
+
+.localgov-nldesign-footer {
+  padding: 2.5rem 0;
+  background: var(--basis-color-accent-1-bg-default);
+}
+
+.localgov-nldesign-footer hr {
+  margin: 2rem 0 1.5rem;
+}
+
+/* The row with the menu stays under the tools' bar as the page scrolls, and the
+   rest of the header goes. NL Design System has no sticky header of its own, so
+   this is CSS's. A short window, or one zoomed in, keeps the room to read. */
+@media (min-height: 30em) {
+  /* On what a link or the keyboard goes to, and not on the page: a menu in the
+     row would then count as hidden, and the page would jump to it. */
+  :is(main, footer) * {
+    scroll-margin-top: 5rem;
+  }
+
+  .localgov-nldesign-header,
+  .localgov-nldesign-nav {
+    z-index: 20;
+    top: var(--druxt-example-bar-height, 0px);
+  }
+}
+
+@media (min-height: 30em) and (min-width: 768px) {
+  .localgov-nldesign-header {
+    display: contents;
+  }
+
+  .localgov-nldesign-nav {
+    position: sticky;
+  }
+}
+
+/* The menu opens below its button here, so they stay together. */
+@media (min-height: 30em) and (max-width: 767.98px) {
+  .localgov-nldesign-header {
+    position: sticky;
+    max-height: calc(100vh - var(--druxt-example-bar-height, 0px));
+    overflow-y: auto;
+    background: #fff;
+  }
+
+  .localgov-nldesign-header__inner {
+    padding-block: 0.75rem;
+  }
+}
+
+.localgov-nldesign-table--striped tbody tr:nth-child(odd) {
+  background: var(--basis-color-accent-1-bg-subtle);
+}
