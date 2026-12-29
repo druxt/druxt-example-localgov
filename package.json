@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@civictheme/sdc": "1.14.0",
-    "@druxt/example-tools": "1.0.0-alpha.0",
+    "@druxt/example-tools": "1.0.0-alpha.1",
     "@fontsource/inter": "6.0.1",
     "@fontsource/lexend": "5.2.11",
     "@govtechsg/sgds-web-component": "3.34.0",
