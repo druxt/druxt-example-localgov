@@ -130,6 +130,14 @@
   color: #fff;
 }
 
+.localgov-uswds .localgov-uswds-dark .localgov-text a:is(:visited, :hover) {
+  color: #fff;
+}
+
+.localgov-uswds .localgov-uswds-dark .localgov-text a:hover {
+  text-decoration-thickness: 3px;
+}
+
 /* The kit's icons, in the colour of the words beside them. */
 .localgov-uswds-icon {
   display: inline-block;

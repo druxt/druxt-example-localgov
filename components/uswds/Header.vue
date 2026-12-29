@@ -84,7 +84,18 @@ export default {
       this.shown = false
     },
   },
+  mounted() {
+    this.wide = window.matchMedia('(min-width: 64em)')
+    this.wide.addEventListener('change', this.reset)
+  },
+  beforeDestroy() {
+    this.wide.removeEventListener('change', this.reset)
+  },
   methods: {
+    /** On a wide screen the menu is part of the page, so it holds no keyboard. */
+    reset() {
+      this.shown = false
+    },
     async show() {
       this.shown = true
       await this.$nextTick()
