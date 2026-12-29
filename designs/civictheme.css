@@ -1,5 +1,118 @@
 /* What CivicTheme leaves to each site. */
 
+.ct-page {
+  --localgov-bar: var(--ct-color-light-brand1);
+  --localgov-brand: var(--ct-color-light-brand1);
+  --localgov-ink: var(--ct-color-light-heading);
+  --localgov-line: var(--ct-color-light-background-dark);
+  --localgov-tint: #eef4f5;
+
+  font-family: Lexend, sans-serif;
+}
+
+/* An alert on one line, where CivicTheme's has its words beside its title. */
+.ct-alert.ct-alert {
+  padding: 0.5rem 0;
+}
+
+.ct-alert .ct-alert__title,
+.ct-alert .ct-alert__icon {
+  margin: 0;
+  padding: 0;
+}
+
+.ct-alert .ct-alert__summary a {
+  color: inherit;
+}
+
+.ct-header__content-middle3 {
+  gap: 1rem;
+}
+
+.localgov-header-find.ct-button.ct-button {
+  padding: 0.5rem 1rem;
+}
+
+@media (max-width: 767px) {
+  .localgov-header-find.ct-button.ct-button {
+    padding: 0.5rem;
+    border-color: transparent;
+  }
+
+  .localgov-header-find span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The front page's banner: the kit's own picture, as tall as the banner, with
+   the popular tasks over its edge. */
+.localgov-banner--wide.ct-banner--decorative .ct-banner__inner {
+  clip-path: none;
+}
+
+.localgov-banner--wide .ct-banner__title {
+  text-wrap: balance;
+}
+
+.localgov-banner--wide.ct-theme-dark.ct-banner--decorative .ct-banner__featured-image__wrapper {
+  max-height: none;
+  padding: 0;
+  filter: none;
+}
+
+.localgov-banner--wide.ct-banner--decorative .ct-banner__featured-image {
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 767px) {
+  .localgov-banner--wide .ct-banner__featured-image__wrapper {
+    display: block;
+    width: 100%;
+    height: 14rem;
+  }
+
+  .localgov-banner--wide.ct-banner--decorative .ct-banner__featured-image {
+    clip-path: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .localgov-banner--wide.ct-banner--decorative .ct-banner__inner {
+    padding-bottom: 8rem;
+  }
+
+  .localgov-tasks {
+    position: relative;
+    margin-top: -8rem;
+  }
+
+  /* The cards say it by where they are. */
+  .localgov-tasks h2.ct-heading {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.localgov-civictheme-steps {
+  padding: 1.5rem;
+  border-radius: 0.25rem;
+  background: var(--ct-color-light-background-light);
+  box-shadow: 0 2px 10px #0029372e;
+}
+
+.localgov-civictheme-steps .localgov-steps__head h3 {
+  font-size: var(--ct-typography-heading-4-font-size);
+}
+
 /* The gaps between the parts of a page. CivicTheme gives a component none of
    its own, as each site sets them. */
 .ct-layout__main > * + * {

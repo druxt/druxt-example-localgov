@@ -1,32 +1,31 @@
 <template>
   <div :class="`localgov-govuk-alert localgov-govuk-alert--${type}`" role="region" :aria-label="title">
     <div class="govuk-width-container">
-      <h2 class="govuk-heading-m">{{ title }}</h2>
+      <div class="localgov-alert">
+        <LocalgovIcon name="information" />
+        <h2 class="govuk-body">{{ title }}</h2>
+        <button
+          type="button"
+          :aria-label="`${more}: ${title}`"
+          :aria-expanded="open ? 'true' : 'false'"
+          @click="$emit('toggle')"
+        >
+          {{ more }}
+        </button>
+        <button v-if="canClose" type="button" :aria-label="`${$words.alert.hide}: ${title}`" @click="$emit('close')">
+          {{ $words.alert.hide }}
+        </button>
+      </div>
       <!-- eslint-disable-next-line vue/no-v-html -- HTML that Drupal's text format has filtered -->
-      <div class="localgov-text" @click="$followLink" v-html="html" />
-      <button
-        v-if="canClose"
-        type="button"
-        class="localgov-govuk-alert__hide"
-        :aria-label="`Hide: ${title}`"
-        @click="$emit('close')"
-      >
-        Hide
-      </button>
+      <div v-show="open" class="localgov-text" @click="$followLink" v-html="html" />
     </div>
   </div>
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import alert from '~/mixins/alert'
 
 export default {
-  mixins: [theme],
-  props: {
-    title: { type: String, required: true },
-    html: { type: String, default: '' },
-    type: { type: String, default: 'information' },
-    canClose: { type: Boolean, default: true },
-  },
+  mixins: [alert],
 }
 </script>

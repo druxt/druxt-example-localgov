@@ -208,6 +208,12 @@ for (const [id, design] of [
       expect(html).toMatch(/<a[^>]*href="\/order-copy-certificate"[^>]*>\s*Order a copy/)
     })
 
+    test('the server sends a landing page with its contact details', async ({ page }) => {
+      const html = await (await page.request.get('/adult-health-and-social-care')).text()
+      expect(html).toMatch(/<dt[^>]*>\s*Phone\s*</)
+      expect(html).not.toContain('<slot')
+    })
+
     test('the menu opens, and leads to a service', async ({ page }) => {
       await page.goto('/')
       const link = menu(page).getByRole('link', {
@@ -361,6 +367,103 @@ for (const [id, design] of [
       await expect(alert).toHaveCount(0)
     })
 
+    test('an alert opens, and closes again', async ({ page }) => {
+      await page.goto('/news')
+      const alert = page.getByRole('region', { name: "This is a 'newsroom'" })
+      const words = alert.getByText('A site can have multiple newsrooms')
+      await expect(words).toBeHidden()
+      await expect(async () => {
+        await alert.getByRole('button', { name: /^More/ }).click({ timeout: 1000 })
+        await expect(words).toBeVisible({ timeout: 1000 })
+      }).toPass()
+      await alert.getByRole('button', { name: /^Less/ }).click()
+      await expect(words).toBeHidden()
+    })
+
+    test('"Find a service" finds one on any page, by keyboard', async ({ page }) => {
+      await page.goto('/news')
+      const button = page.getByRole('banner').getByRole('button', { name: 'Find a service' })
+      const field = page.getByRole('banner').getByRole('searchbox')
+      await expect(async () => {
+        if ((await button.getAttribute('aria-expanded')) !== 'true') await button.press('Enter')
+        await expect(field).toBeFocused({ timeout: 1000 })
+      }).toPass()
+      await page.keyboard.press('Escape')
+      await expect(field).toBeHidden()
+      await expect(button).toBeFocused()
+
+      await button.press('Enter')
+      await page.keyboard.type('zebra')
+      await expect(page.getByRole('banner')).toContainText('No service has that name.')
+      await field.fill('wheels meals')
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Tab')
+      await expect(
+        page.getByRole('banner').getByRole('link', { name: 'Meals on wheels' })
+      ).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(heading(page, 'Meals on wheels')).toBeVisible()
+      await expect(field).toBeHidden()
+    })
+
+    test('the front page has a search, and the tasks editors chose', async ({ page }) => {
+      await page.goto('/')
+      await expect(heading(page, 'Popular tasks', 2)).toBeAttached()
+      const field = content(page).getByRole('searchbox', { name: 'Find a service' })
+      const found = content(page).getByRole('link', { name: 'Skateboarding', exact: true })
+      await expect(async () => {
+        await field.fill('')
+        await field.fill('skate')
+        await expect(found).toBeVisible({ timeout: 1000 })
+      }).toPass()
+      await field.fill('')
+      await content(page).getByRole('link', { name: 'Request support for an adult' }).click()
+      await expect(page).toHaveURL(/request-support-adult-step-step$/)
+    })
+
+    test('a guide keeps its place, and follows a reader', async ({ page }) => {
+      const guide = '/adult-health-and-social-care/step-by-step/request-support-adult-step-step'
+      const steps = content(page).getByRole('navigation', { name: 'Step by step' })
+      const following = page.getByRole('region', { name: 'The guide you are following' })
+      await page.goto(`${guide}/find-out-what-support-we-offer`)
+      await expect(steps).toContainText('0 of 4 done')
+      await expect(async () => {
+        await content(page).getByRole('button', { name: 'Mark as done' }).click({ timeout: 1000 })
+        await expect(steps).toContainText('1 of 4 done', { timeout: 1000 })
+      }).toPass()
+      await expect(following).toHaveCount(0)
+      await content(page)
+        .getByRole('link', { name: /^Next: Apply for financial support/ })
+        .click()
+      await expect(heading(page, 'Apply for financial support')).toBeVisible()
+      await expect(steps).toContainText('1 of 4 done')
+
+      // On to another page, and there after a reload.
+      await menu(page).getByRole('link', { name: 'News', exact: true }).click()
+      await expect(following).toContainText('Next is step 2: Apply for financial support')
+      await page.reload()
+      await expect(following).toContainText('Next is step 2: Apply for financial support')
+      await following.getByRole('link', { name: 'Back to the guide' }).click()
+      await expect(heading(page, 'Apply for financial support')).toBeVisible()
+
+      await page.goto('/events')
+      await following.getByRole('button', { name: 'Stop following this guide' }).click()
+      await expect(following).toHaveCount(0)
+      await page.reload()
+      await expect(heading(page, 'Events')).toBeVisible()
+      await page.waitForLoadState('networkidle')
+      await expect(following).toHaveCount(0)
+    })
+
+    test('a service page has links to its parts', async ({ page }) => {
+      await page.goto('/adult-health-and-social-care/support-your-home/meals-wheels')
+      await page.waitForLoadState('networkidle')
+      const parts = content(page).getByRole('navigation', { name: 'On this page' })
+      await parts.getByRole('link', { name: 'Diets and menus' }).click()
+      await expect(page).toHaveURL(/#diets-and-menus$/)
+      await expect(heading(page, 'Diets and menus', 2)).toBeInViewport()
+    })
+
     test('a path Drupal does not know is a page that says so', async ({ page }) => {
       const response = await page.goto('/no-such-page')
       expect(response.status()).toBe(404)
@@ -422,6 +525,41 @@ test.describe('smoke: the choice of design', () => {
     await context.close()
   })
 })
+
+test('a page is where a reader left it, on the way back', async ({ page }) => {
+  await page.goto('/news')
+  await page.waitForLoadState('networkidle')
+  const article = content(page).getByRole('link', { name: 'Town hall to host wedding services' })
+  await article.scrollIntoViewIfNeeded()
+  const before = await page.evaluate(() => window.scrollY)
+  expect(before).toBeGreaterThan(0)
+  await article.click()
+  await expect(heading(page, 'Town hall to host wedding services')).toBeInViewport()
+  await page.goBack()
+  await expect(heading(page, 'News')).toBeAttached()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before)
+})
+
+for (const [motion, moves] of [
+  ['no-preference', 1],
+  ['reduce', 0],
+])
+  test(`a page fades into the next, with motion: ${motion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion })
+    await page.addInitScript(() => {
+      const start = document.startViewTransition.bind(document)
+      window.moves = 0
+      document.startViewTransition = (change) => {
+        window.moves++
+        return start(change)
+      }
+    })
+    await page.goto('/news')
+    await page.waitForLoadState('networkidle')
+    await menu(page).getByRole('link', { name: 'Events', exact: true }).click()
+    await expect(heading(page, 'Events')).toBeVisible()
+    expect(await page.evaluate(() => window.moves)).toBe(moves)
+  })
 
 test('a page from before a deploy loads again when a script is gone', async ({ page }) => {
   await page.goto('/')

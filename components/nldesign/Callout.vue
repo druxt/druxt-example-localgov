@@ -3,7 +3,7 @@
     <NldesignHeading v-if="title" :level="level">{{ title }}</NldesignHeading>
     <!-- eslint-disable-next-line vue/no-v-html -- HTML that Drupal's text format has filtered -->
     <div v-if="html" class="utrecht-html localgov-text" @click="$followLink" v-html="html" />
-    <div v-else class="utrecht-html localgov-text"><slot /></div>
+    <div v-if="!html" class="utrecht-html localgov-text"><slot /></div>
     <NldesignItemList v-slot="{ item, index }" :items="links">
       <NldesignButton
         :to="item.to"

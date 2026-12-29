@@ -1,5 +1,6 @@
 <!-- The frame around every page: LocalGov's alert banners, the header, the
-     page, and the footer. Every Ui component is the chosen design's own, from
+     page, the footer, and the guide a reader follows. It stays as the pages
+     change. Every Ui component is the chosen design's own, from
      its folder in components/. -->
 <template>
   <div :class="$design.page">
@@ -8,9 +9,7 @@
     <div><UiSkipLink /></div>
     <DruxtExampleBar />
     <LocalgovAlerts />
-    <UiHeader name="LocalGov Drupal" :menu="menu">
-      <DruxtMenu name="main" label="LocalGov Drupal" kind="inline" variant="secondary" />
-    </UiHeader>
+    <UiHeader name="LocalGov Drupal" :menu="menu" />
     <main id="main-content" tabindex="-1">
       <Nuxt />
     </main>
@@ -23,14 +22,29 @@
         Druxt.</UiParagraph
       >
     </UiFooter>
+    <LocalgovFollowedGuide />
   </div>
 </template>
 
 <script>
 import { nodeLink } from '~/utils/localgov'
 
+// The content types that are a service, the landing pages first.
+const SERVICES = [
+  'services_landing',
+  'services_sublanding',
+  'services_page',
+  'step_by_step_overview',
+  'guides_overview',
+]
+
 export default {
-  data: () => ({ services: [], directories: [] }),
+  // "Find a service" and the front page's tasks both use this list.
+  provide() {
+    return { services: () => this.pages }
+  },
+
+  data: () => ({ directories: [], pages: [], services: [] }),
 
   // Only the chosen design's stylesheet, as each one styles the whole page.
   head() {
@@ -40,13 +54,19 @@ export default {
   // LocalGov's main menu only links to its own project, so the header lists
   // the site's services and directories, as Drupal has them.
   async fetch() {
-    const [services, directories] = await Promise.all(
-      ['localgov_services_landing', 'localgov_directory'].map((type) =>
-        this.$druxt.getCollection(`node--${type}`, 'sort=title')
-      )
+    const [directories, services, ...others] = await Promise.all(
+      ['directory', ...SERVICES].map(async (name) => {
+        const type = `node--localgov_${name}`
+        // Only what a link needs, as this is on every page.
+        const fields = `fields[${type}]=title,path,drupal_internal__nid`
+        const { data } = await this.$druxt.getCollection(type, `${fields}&sort=title`)
+        return (data || []).map((node) => ({
+          ...nodeLink(node),
+          id: node.attributes.drupal_internal__nid,
+        }))
+      })
     )
-    this.services = (services.data || []).map(nodeLink)
-    this.directories = (directories.data || []).map(nodeLink)
+    Object.assign(this, { directories, pages: [...services, ...others.flat()], services })
   },
 
   computed: {

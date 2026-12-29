@@ -1,16 +1,7 @@
-<!-- The site's header: a line of small links, then the site's name beside its
-     main navigation. -->
+<!-- The site's header: its name beside its main navigation, and "Find a
+     service". -->
 <template>
   <header :class="['ct-header', themeClass]">
-    <div v-if="$slots.default" class="ct-header__top hide-xxs show-m">
-      <div class="container">
-        <div class="row">
-          <div class="col-xxs-12">
-            <div class="ct-header__content-top3"><slot /></div>
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="ct-header__middle">
       <div class="container">
         <div class="row row--no-wrap">
@@ -29,9 +20,24 @@
                 :theme="theme"
                 :items="menu"
               />
+              <button
+                type="button"
+                class="ct-button ct-theme-light ct-button--secondary ct-button--button ct-button--small localgov-header-find"
+                aria-controls="find-panel"
+                :aria-expanded="finding ? 'true' : 'false'"
+                @click="find"
+              >
+                <CivicthemeIcon symbol="magnifier" class="ct-button__icon" />
+                <span>{{ $words.find.button }}</span>
+              </button>
               <CivicthemeMobileNavigation class="hide-m" :theme="theme" :items="menu" />
             </div>
           </div>
+        </div>
+      </div>
+      <div v-show="finding" id="find-panel" class="localgov-panel" @keydown.esc="stopFinding">
+        <div class="container">
+          <LocalgovFindService id="find" :label="$words.find.question" />
         </div>
       </div>
     </div>
@@ -39,10 +45,11 @@
 </template>
 
 <script>
+import finder from '~/mixins/finder'
 import theme from '~/mixins/theme'
 
 export default {
-  mixins: [theme],
+  mixins: [finder, theme],
   props: {
     name: { type: String, required: true },
     menu: { type: Array, default: () => [] },

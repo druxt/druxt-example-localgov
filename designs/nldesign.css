@@ -4,6 +4,12 @@
 .voorbeeld-theme {
   --basis-heading-font-family: var(--basis-text-font-family-primary);
 
+  --localgov-bar: #1d0857;
+  --localgov-brand: var(--basis-color-accent-1-color-hover);
+  --localgov-ink: var(--basis-color-default-color-document);
+  --localgov-line: var(--basis-color-accent-1-border-subtle);
+  --localgov-tint: var(--basis-color-accent-1-bg-subtle);
+
   min-height: 100vh;
   background: #fff;
   color: var(--basis-color-default-color-document);
@@ -27,6 +33,15 @@
 
 .localgov-text.utrecht-html > :last-child {
   margin-bottom: 0;
+}
+
+/* The theme numbers every list. */
+.localgov-text.utrecht-html ul > li {
+  list-style-type: disc;
+}
+
+.localgov-text.utrecht-html ul > li::marker {
+  content: '• ';
 }
 
 .localgov-text :is(h5, h6) {
@@ -82,8 +97,17 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding-block: 1.25rem;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+
+.localgov-nldesign-header__inner .localgov-name {
+  flex: 1;
+}
+
+.localgov-nldesign-header__inner button {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .localgov-nldesign-links ul,
@@ -171,9 +195,31 @@
 }
 
 @media (max-width: 767.98px) {
-  .localgov-nldesign-header__inner .localgov-nldesign-links,
   .localgov-nldesign-nav--closed {
     display: none;
+  }
+
+  /* One bar: the name, and the icons with their words for a screen reader. */
+  .localgov-nldesign-header__inner {
+    background: var(--basis-color-accent-1-color-hover);
+    color: #fff;
+  }
+
+  .localgov-nldesign-header__inner .utrecht-button {
+    min-width: 0;
+    padding-inline: 0.5rem;
+    border-color: transparent;
+    background: none;
+    color: inherit;
+  }
+
+  .localgov-nldesign-header__inner button span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .localgov-nldesign-nav > ul {
@@ -186,7 +232,7 @@
 }
 
 @media (min-width: 768px) {
-  .localgov-nldesign-header__menu {
+  .localgov-nldesign-header__inner .localgov-nldesign-header__menu {
     display: none;
   }
 
@@ -243,6 +289,64 @@
 }
 
 .localgov-nldesign-banner__inner img {
+  border-radius: 0.75rem;
+}
+
+/* The front page's: the words on one half, and a picture on the other. */
+.localgov-nldesign-banner--wide h1 {
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .localgov-nldesign-banner--wide {
+    position: relative;
+  }
+
+  .localgov-nldesign-banner--wide .localgov-nldesign-banner__inner {
+    display: flex;
+    min-height: 20rem;
+  }
+
+  .localgov-nldesign-banner--wide .localgov-nldesign-banner__words {
+    box-sizing: border-box;
+    width: 50%;
+    padding-right: 2.5rem;
+  }
+
+  .localgov-nldesign-banner--wide img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+}
+
+.localgov-tasks .localgov-nldesign-card {
+  position: relative;
+  border: 0;
+  background: var(--basis-color-accent-1-color-hover);
+  color: #fff;
+}
+
+.localgov-tasks .localgov-nldesign-card:hover {
+  background: var(--basis-color-accent-1-color-document);
+}
+
+.localgov-tasks .localgov-nldesign-card :is(a, h3, p) {
+  color: inherit;
+}
+
+.localgov-tasks .localgov-nldesign-card a {
+  text-decoration: none;
+}
+
+.localgov-nldesign-steps {
+  padding: 1.25rem;
+  border: 1px solid var(--basis-color-accent-1-border-subtle);
   border-radius: 0.75rem;
 }
 
@@ -318,16 +422,24 @@
 
 .localgov-nldesign-campaign {
   display: grid;
-  align-items: center;
-  gap: 2rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--basis-color-accent-1-bg-subtle);
+}
+
+.localgov-nldesign-campaign > div:first-child {
+  align-self: center;
+  padding: 2rem;
 }
 
 .localgov-nldesign-campaign > div:first-child > * + * {
   margin-top: 1rem;
 }
 
-.localgov-nldesign-campaign img {
-  border-radius: 0.75rem;
+.localgov-nldesign-campaign > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (min-width: 768px) {
@@ -379,19 +491,7 @@
 }
 
 .localgov-nldesign-alert > .localgov-nldesign-width {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-block: 1rem;
-}
-
-.localgov-nldesign-alert button {
-  flex-shrink: 0;
-}
-
-.localgov-nldesign-alert h2 {
-  margin-bottom: 0.25rem;
+  padding-block: 0.5rem;
 }
 
 .localgov-nldesign-figure {
@@ -568,7 +668,7 @@
   }
 
   .localgov-nldesign-header__inner {
-    padding-block: 0.75rem;
+    padding-block: 0.25rem;
   }
 }
 

@@ -4,20 +4,28 @@
     <div class="localgov-govuk-header__top">
       <div class="govuk-width-container localgov-govuk-header__inner">
         <NuxtLink to="/" class="localgov-name">{{ name }}</NuxtLink>
-        <slot />
+        <button
+          type="button"
+          class="localgov-govuk-header__button"
+          aria-controls="find-panel"
+          :aria-expanded="finding ? 'true' : 'false'"
+          @click="find"
+        >
+          <LocalgovIcon name="search" /><span>{{ $words.find.button }}</span>
+        </button>
+        <button
+          type="button"
+          class="localgov-govuk-header__button localgov-govuk-header__menu"
+          :aria-expanded="shown ? 'true' : 'false'"
+          @click="shown = !shown"
+        >
+          <LocalgovIcon name="menu" /><span>{{ $words.menu }}</span>
+        </button>
       </div>
     </div>
     <div class="govuk-service-navigation">
       <div class="govuk-width-container">
         <nav aria-label="Main">
-          <button
-            type="button"
-            class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle localgov-govuk-header__menu"
-            :aria-expanded="shown ? 'true' : 'false'"
-            @click="shown = !shown"
-          >
-            Menu
-          </button>
           <ul
             :class="[
               'govuk-service-navigation__list',
@@ -57,14 +65,20 @@
         </nav>
       </div>
     </div>
+    <div v-show="finding" id="find-panel" class="localgov-panel" @keydown.esc="stopFinding">
+      <div class="govuk-width-container">
+        <LocalgovFindService id="find" :label="$words.find.question" />
+      </div>
+    </div>
   </header>
 </template>
 
 <script>
+import finder from '~/mixins/finder'
 import menu from '~/mixins/menu'
 
 export default {
-  mixins: [menu],
+  mixins: [finder, menu],
   props: {
     name: { type: String, required: true },
     menu: { type: Array, default: () => [] },
