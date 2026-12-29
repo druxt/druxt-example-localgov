@@ -1,24 +1,20 @@
 <template>
-  <nav v-if="items.length" class="localgov-sgds-side" :aria-label="title">
+  <nav v-if="items.length" :class="['localgov-sgds-side', { 'localgov-contents': contents }]" :aria-label="title">
     <h2>{{ title }}</h2>
     <ul>
       <li v-for="item in items" :key="item.to">
-        <NuxtLink :to="item.to" :aria-current="item.to === $route.path ? 'page' : null">{{
+        <LocalgovCurrentLink :to="item.to" :current="item.to === current ? currentKind : ''">{{
           item.text
-        }}</NuxtLink>
+        }}</LocalgovCurrentLink>
       </li>
     </ul>
   </nav>
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import contents from '~/mixins/contents'
 
 export default {
-  mixins: [theme],
-  props: {
-    title: { type: String, required: true },
-    items: { type: Array, default: () => [] },
-  },
+  mixins: [contents],
 }
 </script>

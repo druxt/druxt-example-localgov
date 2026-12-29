@@ -1,6 +1,6 @@
-<!-- The pages of a section, beside each of them. -->
+<!-- The pages of a section, beside each of them, or the parts of a page. -->
 <template>
-  <nav v-if="items.length" :class="['ct-side-navigation', themeClass]" :aria-label="title">
+  <nav v-if="items.length" :class="['ct-side-navigation', themeClass, { 'localgov-contents': contents }]" :aria-label="title">
     <CivicthemeHeading :theme="theme" class="ct-side-navigation__title">{{
       title
     }}</CivicthemeHeading>
@@ -14,30 +14,25 @@
           { 'ct-menu__item--active-trail': item.to === current },
         ]"
       >
-        <CivicthemeLink
+        <LocalgovCurrentLink
           :to="item.to"
-          :text="item.text"
-          :theme="theme"
-          :active="item.to === current"
-          :aria-current="item.to === current ? 'page' : null"
-          class="ct-menu__item__link"
-        />
+          :current="item.to === current ? currentKind : ''"
+          :class="[
+            'ct-menu__item__link ct-link',
+            themeClass,
+            { 'ct-link--active': item.to === current },
+          ]"
+          ><CivicthemeTextIcon :text="item.text"
+        /></LocalgovCurrentLink>
       </li>
     </ul>
   </nav>
 </template>
 
 <script>
-import theme from '~/mixins/theme'
+import contents from '~/mixins/contents'
 
 export default {
-  mixins: [theme],
-  props: {
-    title: { type: String, required: true },
-    items: { type: Array, default: () => [] },
-  },
-  computed: {
-    current: ({ $route }) => $route.path,
-  },
+  mixins: [contents],
 }
 </script>

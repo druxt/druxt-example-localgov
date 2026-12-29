@@ -9,6 +9,8 @@
 </template>
 
 <script>
+import { taskTitle } from '~/utils/localgov'
+
 export default {
   inject: ['services'],
   methods: {
@@ -17,8 +19,7 @@ export default {
         (attributes.localgov_common_tasks || [])
           .map(({ uri }) => this.services().find(({ id }) => uri === `entity:node/${id}`))
           .filter(Boolean)
-          // "Request support for an adult: step by step" is short on a card.
-          .map(({ text, to }) => ({ to, title: text.split(': ')[0], section: attributes.title }))
+          .map(({ text, to }) => ({ to, title: taskTitle(text), section: attributes.title }))
       )
     },
   },

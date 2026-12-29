@@ -59,8 +59,10 @@ export default {
         const type = `node--localgov_${name}`
         // Only what a link needs, as this is on every page.
         const fields = `fields[${type}]=title,path,drupal_internal__nid`
-        const { data } = await this.$druxt.getCollection(type, `${fields}&sort=title`)
-        return (data || []).map((node) => ({
+        // Drupal gives a long list a page at a time.
+        const pages = await this.$druxt.getCollectionAll(type, `${fields}&sort=title`)
+        const nodes = pages.flatMap((page) => (page || {}).data || [])
+        return nodes.map((node) => ({
           ...nodeLink(node),
           id: node.attributes.drupal_internal__nid,
         }))

@@ -89,6 +89,14 @@ export const headingsOf = (html) =>
   }))
 
 /**
+ * A guide's title without the words that say it is one, as a card is short.
+ *
+ * @param {string} title - Such as "Request support for an adult: step by step".
+ * @returns {string} The title.
+ */
+export const taskTitle = (title) => title.replace(/: step by step$/i, '')
+
+/**
  * A node's summary: the one an editor wrote, or the start of its body.
  *
  * @param {object} [resource] - The JSON:API resource.

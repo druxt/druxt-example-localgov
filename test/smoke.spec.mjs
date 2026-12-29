@@ -535,6 +535,64 @@ test.describe('smoke: the choice of design', () => {
   })
 })
 
+test("the arrow on the United Kingdom's tasks is part of the link", async ({ page }) => {
+  await page.goto('/?design=govuk')
+  const card = page.locator('.localgov-tasks .localgov-govuk-card').first()
+  await card.scrollIntoViewIfNeeded()
+  const { height, width } = await card.boundingBox()
+  await card.click({ position: { x: width - 24, y: height / 2 } })
+  await expect(page).not.toHaveURL(/design=govuk$|\/$/)
+})
+
+for (const id of ['civictheme', 'sgds', 'govuk', 'uswds']) {
+  test(`a filter leaves a reader at the list: ${id}`, async ({ page }) => {
+    await page.goto(`/events?design=${id}`)
+    const cards = page.locator('main h2 a')
+    const all = await cards.count()
+    const year = page.locator('main a[href*="year="]').first()
+    await year.evaluate((link) => window.scrollBy(0, link.getBoundingClientRect().top - 300))
+    const before = await page.evaluate(() => window.scrollY)
+    expect(before).toBeGreaterThan(0)
+    // A card that stays keeps its own picture, so nothing blinks.
+    await page.evaluate(() => {
+      for (const card of document.querySelectorAll('main h2 a')) card.was = card.textContent
+    })
+    await year.click()
+    await expect.poll(() => cards.count()).toBeLessThan(all)
+    expect(await cards.evaluateAll((links) => links.every((l) => l.was === l.textContent))).toBe(
+      true
+    )
+    // Long enough for a jump to the top to have happened.
+    await page.waitForTimeout(600)
+    expect(await page.evaluate(() => window.scrollY)).toBe(before)
+  })
+
+  test(`"On this page" goes to a part, below the menu: ${id}`, async ({ page }) => {
+    await page.goto(`/adult-health-and-social-care/support-your-home/meals-wheels?design=${id}`)
+    const contents = page.getByRole('navigation', { name: 'On this page' })
+    await contents.getByRole('link', { name: 'Diets and menus' }).click()
+    const heading = page.getByRole('heading', { name: 'Diets and menus' })
+    const top = () => heading.evaluate((h) => Math.round(h.getBoundingClientRect().top))
+    await expect.poll(top).toBeLessThan(200)
+    // What is at the heading's place is the heading, and not the header over it.
+    const isSeen = await heading.evaluate((h) => {
+      const { left, top } = h.getBoundingClientRect()
+      return h.contains(document.elementFromPoint(left + 5, top + 5))
+    })
+    expect(isSeen).toBe(true)
+    const link = (name) => contents.getByRole('link', { name })
+    await expect(link('Diets and menus')).toHaveAttribute('aria-current', 'location')
+    await expect(link('Diets and menus')).toBeInViewport()
+    // The list follows a reader who scrolls.
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page
+      .getByRole('heading', { name: 'Meal times' })
+      .evaluate((h) => window.scrollBy(0, h.getBoundingClientRect().top - 160))
+    await expect(link('Meal times')).toHaveAttribute('aria-current', 'location')
+    await expect(link('Diets and menus')).not.toHaveAttribute('aria-current', 'location')
+  })
+}
+
 test('a page is where a reader left it, on the way back', async ({ page }) => {
   await page.goto('/news')
   await page.waitForLoadState('networkidle')

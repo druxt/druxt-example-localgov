@@ -4,7 +4,7 @@
   <div v-if="items.length" class="ct-list">
     <CivicthemeHeading v-if="title" :level="level">{{ title }}</CivicthemeHeading>
     <div class="row row--equal-heights-content row--vertically-spaced">
-      <div v-for="(item, index) in items" :key="index" :class="column">
+      <div v-for="(item, index) in items" :key="item.id || index" :class="column">
         <slot :item="item" :index="index" />
       </div>
     </div>
