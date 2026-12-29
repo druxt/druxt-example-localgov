@@ -6,6 +6,8 @@
   --localgov-ink: var(--ct-color-light-heading);
   --localgov-line: var(--ct-color-light-background-dark);
   --localgov-tint: #eef4f5;
+  /* The kit's own is nearly the colour of the panel behind it. */
+  --ct-content-link-dark-hover-color: #fff;
 
   font-family: Lexend, sans-serif;
 }

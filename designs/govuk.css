@@ -294,6 +294,8 @@
   border: solid #1a65a6;
   border-width: 3px 3px 0 0;
   transform: rotate(45deg);
+  /* The link is under it. */
+  pointer-events: none;
 }
 
 .localgov-tasks .localgov-govuk-card:hover {

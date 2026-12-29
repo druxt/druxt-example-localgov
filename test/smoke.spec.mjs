@@ -535,6 +535,68 @@ test.describe('smoke: the choice of design', () => {
   })
 })
 
+test("the arrow on the United Kingdom's tasks is part of the link", async ({ page }) => {
+  await page.goto('/?design=govuk')
+  const link = content(page).getByRole('link', { name: 'Meals on wheels', exact: true })
+  // The card is what holds the link's heading.
+  const card = link.locator('xpath=../..')
+  await card.scrollIntoViewIfNeeded()
+  const { height, width } = await card.boundingBox()
+  await card.click({ position: { x: width - 24, y: height / 2 } })
+  await expect(page).toHaveURL(/\/meals-wheels$/)
+})
+
+for (const id of ['civictheme', 'sgds', 'govuk', 'uswds']) {
+  test(`a filter leaves a reader at the list: ${id}`, async ({ page }) => {
+    // A tall window, where a short list could end the page too soon.
+    await page.setViewportSize({ width: 1280, height: 1300 })
+    await page.goto(`/events?design=${id}`)
+    const cards = page.locator('main h2 a')
+    const all = await cards.count()
+    const year = page.locator('main a[href*="year="]').last()
+    await year.evaluate((link) => window.scrollBy(0, link.getBoundingClientRect().top - 300))
+    const before = await page.evaluate(() => window.scrollY)
+    expect(before).toBeGreaterThan(0)
+    // A card that stays keeps its own picture, so nothing blinks.
+    await page.evaluate(() => {
+      for (const card of document.querySelectorAll('main h2 a')) card.was = card.textContent
+    })
+    await year.click()
+    await expect.poll(() => cards.count()).toBeLessThan(all)
+    expect(await cards.evaluateAll((links) => links.every((l) => l.was === l.textContent))).toBe(
+      true
+    )
+    // Long enough for a jump to the top to have happened.
+    await page.waitForTimeout(600)
+    expect(await page.evaluate(() => window.scrollY)).toBe(before)
+  })
+
+  test(`"On this page" goes to a part, below the menu: ${id}`, async ({ page }) => {
+    await page.goto(`/adult-health-and-social-care/support-your-home/meals-wheels?design=${id}`)
+    const contents = page.getByRole('navigation', { name: 'On this page' })
+    await contents.getByRole('link', { name: 'Diets and menus' }).click()
+    const heading = page.getByRole('heading', { name: 'Diets and menus' })
+    const top = () => heading.evaluate((h) => Math.round(h.getBoundingClientRect().top))
+    await expect.poll(top).toBeLessThan(200)
+    // What is at the heading's place is the heading, and not the header over it.
+    const isSeen = await heading.evaluate((h) => {
+      const { left, top } = h.getBoundingClientRect()
+      return h.contains(document.elementFromPoint(left + 5, top + 5))
+    })
+    expect(isSeen).toBe(true)
+    const link = (name) => contents.getByRole('link', { name })
+    await expect(link('Diets and menus')).toHaveAttribute('aria-current', 'location')
+    await expect(link('Diets and menus')).toBeInViewport()
+    // The list follows a reader who scrolls.
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page
+      .getByRole('heading', { name: 'Meal times' })
+      .evaluate((h) => window.scrollBy(0, h.getBoundingClientRect().top - 160))
+    await expect(link('Meal times')).toHaveAttribute('aria-current', 'location')
+    await expect(link('Diets and menus')).not.toHaveAttribute('aria-current', 'location')
+  })
+}
+
 test('a page is where a reader left it, on the way back', async ({ page }) => {
   await page.goto('/news')
   await page.waitForLoadState('networkidle')
@@ -636,12 +698,19 @@ test("the United States' icons and fonts are served, and none of its banner's", 
   for (const file of files)
     expect((await page.request.get(`/_designs/${file}`)).status(), file).toBe(200)
   // Each popular task has an icon, which is one of them.
-  const icons = await content(page)
-    .locator('.localgov-tasks h3 a')
-    .evaluateAll((links) =>
-      links.map((link) => getComputedStyle(link, '::before').maskImage.match(/uswds\/[^")]+/)[0])
-    )
-  expect(icons).toHaveLength(6)
+  const icons = []
+  for (const name of [
+    'Meals on wheels',
+    'Request support for an adult',
+    'Occupational Therapy and equipment: helping you stay at home',
+    'Get married or form a civil partnership',
+    'Order a copy of a certificate',
+    'Re-register a child born to female parents',
+  ]) {
+    const link = content(page).getByRole('link', { name, exact: true })
+    const image = await link.evaluate((el) => getComputedStyle(el, '::before').maskImage)
+    icons.push(image.match(/uswds\/[^")]+/)[0])
+  }
   expect(icons.filter((icon) => !files.includes(icon))).toEqual([])
 })
 
@@ -661,6 +730,33 @@ test("the keyboard stays in the United States' menu on a phone", async ({ page }
   await page.keyboard.press('Escape')
   await expect(menu(page)).toBeHidden()
   await expect(open).toBeFocused()
+})
+
+for (const id of ['civictheme', 'sgds', 'govuk', 'uswds'])
+  test(`a link in a dark panel can be read under the pointer (${id})`, async ({ page }) => {
+    await page.goto(`/?design=${id}`)
+    await page.waitForLoadState('networkidle')
+    // The demo has no link there, and an editor can write one.
+    await content(page)
+      .getByText('This is where you will find documentation')
+      .evaluate((text) => text.insertAdjacentHTML('beforeend', '<a href="/news">Read more</a>'))
+    const link = content(page).getByRole('link', { name: 'Read more', exact: true })
+    await link.hover()
+    await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)')
+  })
+
+test("the United States' menu lets the keyboard go once the window is wide", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/news?design=uswds')
+  await page.waitForLoadState('networkidle')
+  await page.getByRole('banner').getByRole('button', { name: 'Menu' }).click()
+  await expect(menu(page).getByRole('button', { name: 'Close', exact: true })).toBeFocused()
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const last = menu(page).getByRole('button', { name: 'Search' })
+  await last.focus()
+  await page.keyboard.press('Tab')
+  await expect(last).not.toBeFocused()
+  await expect(menu(page).locator(':focus')).toHaveCount(0)
 })
 
 test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {

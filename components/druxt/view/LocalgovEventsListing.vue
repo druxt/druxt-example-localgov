@@ -10,6 +10,7 @@
     />
     <LocalgovList
       v-slot="{ items, media }"
+      class="localgov-filtered"
       type="node--localgov_event"
       :include="['localgov_event_image.field_media_image', 'localgov_event_categories']"
       sort="localgov_event_date.value"

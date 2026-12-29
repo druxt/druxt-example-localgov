@@ -294,3 +294,10 @@ test("a page's parts are its headings with an id", () => {
   ])
   expect(lg.headingsOf()).toEqual([])
 })
+
+test('a guide is short on a card, and other titles are whole', () => {
+  expect(lg.taskTitle('Request support for an adult: step by step')).toBe(
+    'Request support for an adult'
+  )
+  expect(lg.taskTitle('Council Tax: pay your bill')).toBe('Council Tax: pay your bill')
+})

@@ -456,3 +456,21 @@ main {
 ::view-transition-new(*) {
   animation-duration: 0.2s;
 }
+
+/* A column with the parts of the page stays in reach as the page scrolls, below
+   the menu. U.S. Web Design System's own list does so already. */
+@media (min-width: 64rem) and (min-height: 40em) {
+  aside:has(> .localgov-contents) {
+    position: sticky;
+    top: 9.5rem;
+    align-self: start;
+    max-height: calc(100vh - 10.5rem);
+    overflow-y: auto;
+  }
+}
+
+/* A list that a filter makes short keeps a screen's height. With less, the page
+   would end too soon, and the browser would move a reader up. */
+.localgov-filtered {
+  min-height: 100vh;
+}

@@ -2,7 +2,7 @@
   <div v-if="items.length">
     <SgdsHeading v-if="title" :level="level">{{ title }}</SgdsHeading>
     <div :class="`localgov-grid localgov-grid--${columns}`">
-      <div v-for="(item, index) in items" :key="index"><slot :item="item" :index="index" /></div>
+      <div v-for="(item, index) in items" :key="item.id || index"><slot :item="item" :index="index" /></div>
     </div>
   </div>
 </template>
