@@ -34,7 +34,7 @@ export default {
   async fetch() {
     const answers = await Promise.all(
       this.facetTypes.map((type) =>
-        this.$druxt.getCollectionAll(`localgov_directories_facets--${type}`)
+        this.$druxt.getCollectionAll(`localgov_directories_facets--${type}`, '', this.langcode)
       )
     )
     this.names = Object.fromEntries(

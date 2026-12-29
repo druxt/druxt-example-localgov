@@ -14,11 +14,10 @@
 </template>
 
 <script>
-import { DruxtMenuMixin } from 'druxt-menu'
+import { DruxtMenuMixin, getMenuLinkUrl } from 'druxt-menu'
 
 export default {
   mixins: [DruxtMenuMixin],
-  inheritAttrs: false,
   props: {
     label: { type: String, default: 'Links' },
     heading: { type: String, default: '' },
@@ -28,7 +27,10 @@ export default {
   },
   computed: {
     links: ({ items }) =>
-      items.map(({ entity }) => ({ to: entity.attributes.url, text: entity.attributes.title })),
+      items.map(({ entity: { attributes } }) => ({
+        to: getMenuLinkUrl(attributes),
+        text: attributes.title,
+      })),
   },
 }
 </script>

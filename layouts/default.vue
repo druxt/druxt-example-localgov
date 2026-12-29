@@ -57,10 +57,12 @@ export default {
     const [directories, services, ...others] = await Promise.all(
       ['directory', ...SERVICES].map(async (name) => {
         const type = `node--localgov_${name}`
-        // Only what a link needs, as this is on every page.
-        const fields = `fields[${type}]=title,path,drupal_internal__nid`
-        // Drupal gives a long list a page at a time.
-        const pages = await this.$druxt.getCollectionAll(type, `${fields}&sort=title`)
+        const pages = await this.$druxt.getCollectionAll(
+          type,
+          // Only what a link needs, as this is on every page.
+          { fields: { [type]: 'title,path,drupal_internal__nid' }, sort: 'title' },
+          this.$route.meta.langcode
+        )
         const nodes = pages.flatMap((page) => (page || {}).data || [])
         return nodes.map((node) => ({
           ...nodeLink(node),

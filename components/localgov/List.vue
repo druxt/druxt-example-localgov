@@ -1,5 +1,7 @@
 <!-- Content that Drupal lists for a page, such as the pages below it. It asks
-     Druxt for the collection, and the slot draws what came. -->
+     Druxt for the collection, and the slot draws what came. Drupal gives a long
+     list a page at a time. Druxt's client can ask for every page, and its store
+     only for one, so this uses the client. -->
 <template>
   <div class="localgov-stack"><slot v-if="items.length" :items="items" :media="media" /></div>
 </template>
@@ -19,17 +21,13 @@ export default {
   },
   data: () => ({ found: [], items: [] }),
   async fetch() {
-    const query = [
-      ...Object.entries(this.filter).map(
-        ([field, value]) => `filter[${field}]=${encodeURIComponent(value)}`
-      ),
-      this.include.length && `include=${this.include.join(',')}`,
-      `sort=${this.sort}`,
-    ].filter(Boolean)
+    const { filter, include, sort } = this
+    const query = { filter, sort, ...(include.length && { include: include.join(',') }) }
     const answers = await Promise.all(
-      [].concat(this.type).map((type) => this.$druxt.getCollectionAll(type, query.join('&')))
+      []
+        .concat(this.type)
+        .map((type) => this.$druxt.getCollectionAll(type, query, this.$route.meta.langcode))
     )
-    // Drupal gives a long list a page at a time.
     const pages = answers.flat().filter(Boolean)
     this.items = pages.flatMap(({ data }) => data || [])
     // Drupal sorts each type on its own, so several are put in order here.
