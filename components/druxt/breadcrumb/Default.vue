@@ -5,10 +5,10 @@
 </template>
 
 <script>
+import { DruxtBreadcrumbMixin } from 'druxt-breadcrumb'
+
 export default {
+  mixins: [DruxtBreadcrumbMixin],
   inheritAttrs: false,
-  props: {
-    crumbs: { type: Array, default: () => [] },
-  },
 }
 </script>
