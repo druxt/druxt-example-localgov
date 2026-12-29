@@ -5,7 +5,9 @@ export default {
   mixins: [theme],
   props: {
     title: { type: String, required: true },
-    /** Each a link, with whether it is `done`, and whether it is the `current` page. */
+    /** The guide's name. */
+    guide: { type: String, default: '' },
+    /** Each a link, with its `summary`, whether it is `done`, and whether it is the `current` page. */
     steps: { type: Array, default: () => [] },
   },
   computed: {

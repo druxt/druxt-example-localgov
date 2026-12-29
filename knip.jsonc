@@ -37,6 +37,7 @@
         "nuxt",
         "@fontsource/*",
         "@govtechsg/sgds-web-component",
+        "@uswds/uswds",
         "govuk-frontend",
         "webpack",
       ],

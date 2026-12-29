@@ -1,0 +1,941 @@
+/* What the site adds to the U.S. Web Design System. The kit is in a layer, so
+   these rules win. Its components are in components/uswds/, with the kit's own
+   class names.
+
+   The kit is @uswds/uswds 3.14.0. It is in the public domain, except for its
+   icons (Apache License 2.0) and its fonts (SIL Open Font License 1.1):
+   https://github.com/uswds/uswds/blob/develop/LICENSE.md
+
+   Its banner, its identifier and its flag are for U.S. government sites alone,
+   so none of them is here. */
+
+@font-face {
+  font-family: 'Public Sans Web';
+  font-weight: 400;
+  font-display: swap;
+  src: url(uswds/fonts/public-sans/PublicSans-Regular.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans Web';
+  font-weight: 700;
+  font-display: swap;
+  src: url(uswds/fonts/public-sans/PublicSans-Bold.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Merriweather Web';
+  font-weight: 400;
+  font-display: swap;
+  src: url(uswds/fonts/merriweather/Latin-Merriweather-Regular.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Merriweather Web';
+  font-weight: 700;
+  font-display: swap;
+  src: url(uswds/fonts/merriweather/Latin-Merriweather-Bold.woff2) format('woff2');
+}
+
+/* The kit's colours, by the names it gives them. */
+.localgov-uswds {
+  --ink: #1b1b1b;
+  --base-lighter: #dfe1e2;
+  --base-light: #a9aeb1;
+  --primary: #005ea2;
+  --primary-darker: #162e51;
+  --cyan: #00bde3;
+  --cyan-light: #97d4ea;
+  --info-lighter: #e1f3f8;
+
+  --localgov-bar: var(--primary-darker);
+  --localgov-brand: var(--primary);
+  --localgov-ink: var(--ink);
+  --localgov-line: var(--base-lighter);
+  --localgov-tint: #f0f0f0;
+
+  min-height: 100vh;
+  background: #fff;
+  color: var(--ink);
+  font:
+    1.06rem / 1.5 'Public Sans Web',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+
+.localgov-uswds :is(h1, h2, h3, h4, h5, h6):not(.usa-prose *) {
+  margin-block: 0;
+}
+
+.localgov-uswds .localgov-text > * + :is(h2, h3, h4) {
+  margin-top: 1.25em;
+}
+
+.localgov-uswds .localgov-text a {
+  color: var(--primary);
+}
+
+.localgov-uswds .localgov-text a:visited {
+  color: #54278f;
+}
+
+.localgov-uswds .localgov-text a:hover {
+  color: #1a4480;
+}
+
+.localgov-uswds p:not(.usa-prose *) {
+  margin-block: 0;
+}
+
+.localgov-uswds [class*='font-heading'] {
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.localgov-uswds .usa-intro {
+  line-height: 1.6;
+}
+
+.localgov-uswds .usa-button {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  margin: 0;
+  padding-block: 0.5rem;
+  line-height: 1.2;
+}
+
+.localgov-uswds .usa-button:is(a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.localgov-uswds .usa-button-group:not(.usa-button-group--segmented) {
+  margin-right: 0;
+  flex-wrap: wrap;
+}
+
+.localgov-uswds .localgov-row li {
+  max-width: none;
+  margin: 0;
+}
+
+.localgov-uswds-dark {
+  background-color: var(--primary-darker);
+}
+
+.localgov-uswds .localgov-uswds-dark :is(h2, h3, h4, p, li, a) {
+  color: #fff;
+}
+
+/* The kit's icons, in the colour of the words beside them. */
+.localgov-uswds-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.localgov-uswds-icon--close {
+  mask-image: url(uswds/img/usa-icons/close.svg);
+}
+
+.localgov-uswds-icon--search {
+  mask-image: url(uswds/img/usa-icons/search.svg);
+}
+
+.localgov-uswds-icon--done {
+  color: #008817;
+  mask-image: url(uswds/img/usa-icons/check_circle.svg);
+}
+
+/* Only for the keyboard. Its place is the top of the window, where the bar is. */
+.localgov-uswds .usa-skipnav {
+  position: fixed;
+  z-index: 30;
+  top: -10rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+}
+
+.localgov-uswds .usa-skipnav:focus {
+  top: calc(var(--druxt-example-bar-height, 0px) + 0.5rem);
+}
+
+/* An alert, on one line. */
+.localgov-uswds-alert {
+  display: flex;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+.localgov-uswds-alert h2 {
+  flex: 1;
+  font-size: 1.06rem;
+  line-height: 1.4;
+}
+
+.localgov-uswds .localgov-uswds-alert .usa-button {
+  width: auto;
+}
+
+.localgov-uswds .usa-site-alert .usa-alert__body {
+  padding-block: 0.5rem;
+}
+
+.localgov-uswds .usa-site-alert .usa-alert__body::before {
+  top: 1.125rem;
+}
+
+.localgov-uswds .usa-header {
+  position: relative;
+  z-index: 20;
+  background: #fff;
+}
+
+.localgov-uswds .usa-header--extended .usa-logo {
+  max-width: none;
+}
+
+.localgov-uswds .usa-nav__close {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: -0.75rem -0.75rem 0.5rem auto;
+  color: var(--ink);
+}
+
+.localgov-uswds .usa-nav__primary :is(.usa-nav-link, .usa-nav__link) {
+  color: #565c65;
+}
+
+.localgov-uswds .usa-search {
+  float: none;
+}
+
+.localgov-uswds .usa-search .usa-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-height: 0;
+  padding-block: 0;
+}
+
+.localgov-uswds .usa-search .usa-button::before {
+  content: none;
+}
+
+.localgov-uswds .usa-search .usa-input {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+}
+
+.localgov-uswds .usa-search .usa-input::placeholder {
+  color: #565c65;
+  opacity: 1;
+}
+
+.localgov-uswds .localgov-find {
+  width: 100%;
+  max-width: none;
+}
+
+.localgov-uswds .localgov-find li {
+  max-width: none;
+  margin: 0;
+}
+
+/* What a search finds is over what is below it. */
+.usa-nav__secondary .localgov-find__box--open {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  left: 0;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 24px #0003;
+}
+
+@media (max-width: 63.99em) {
+  .localgov-uswds .usa-nav {
+    top: var(--druxt-example-bar-height, 0px);
+    box-sizing: border-box;
+    width: min(20rem, 85vw);
+  }
+
+  .localgov-uswds .usa-nav__close {
+    display: grid;
+  }
+
+  .localgov-uswds .usa-nav :is(.usa-nav-link, .usa-nav__link, .usa-nav__submenu a) {
+    padding-block: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .localgov-uswds .usa-nav .usa-search :is(.usa-input, .usa-button) {
+    height: 2.75rem;
+  }
+
+  .usa-nav__secondary .localgov-find__box--open {
+    position: static;
+    padding: 0.75rem 0;
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 64em) {
+  .localgov-uswds .usa-nav__close {
+    display: none;
+  }
+
+  .localgov-uswds .usa-header--extended .usa-navbar {
+    box-sizing: border-box;
+    height: 5.75rem;
+  }
+
+  .localgov-uswds .usa-nav__secondary {
+    bottom: 4.25rem;
+    width: 20rem;
+  }
+
+  .localgov-uswds .usa-nav__submenu {
+    width: 20rem;
+  }
+
+  .localgov-uswds .usa-nav__link[aria-expanded='true'] {
+    color: #fff;
+  }
+}
+
+/* The header stays under the tools' bar as the page scrolls. On a wide screen
+   that is its menu alone: the name and the search go. */
+@media (min-height: 30em) {
+  /* On what a link or the keyboard goes to, and not on the page: a menu in the
+     row would then count as hidden, and the page would jump to it. */
+  .localgov-uswds :is(main, footer) * {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .localgov-uswds .usa-header {
+    position: sticky;
+    top: var(--druxt-example-bar-height, 0px);
+  }
+}
+
+@media (min-height: 30em) and (min-width: 64em) {
+  .localgov-uswds .usa-header {
+    top: calc(var(--druxt-example-bar-height, 0px) - 5.75rem);
+  }
+}
+
+/* The top of a page. */
+.localgov-uswds-banner {
+  padding-block: 0.5rem 0;
+}
+
+.localgov-uswds-banner__words {
+  max-width: 46rem;
+  padding-top: 1rem;
+}
+
+.localgov-uswds-banner__words > * + * {
+  margin-top: 1rem !important;
+}
+
+.localgov-uswds-banner__words > .text-base-dark + h1 {
+  margin-top: 0.25rem !important;
+}
+
+.localgov-uswds-banner:last-child {
+  padding-bottom: 4rem;
+}
+
+.localgov-uswds-banner__words > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.localgov-uswds-layout {
+  padding-block: 2rem 4rem;
+}
+
+.localgov-uswds-layout > * {
+  min-width: 0;
+}
+
+.localgov-uswds .localgov-stack h2:not(.localgov-text h2) + * {
+  margin-top: 1rem;
+}
+
+.localgov-uswds .localgov-quote blockquote {
+  margin: 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-left: 0.25rem solid var(--primary);
+  font-size: 1.34rem;
+}
+
+/* What is beside a page: its contact details on the right, and the pages near
+   it on the left, with the page's title over its words. */
+.localgov-uswds-layout--columns {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.localgov-uswds-side .usa-sidenav {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 64em) {
+  .localgov-uswds-layout--columns {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: 3rem;
+  }
+
+  div:has(> .localgov-uswds-layout--columns .localgov-uswds-side) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    box-sizing: border-box;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 0.5rem 2rem 4rem;
+  }
+
+  div:has(> .localgov-uswds-layout--columns .localgov-uswds-side)
+    :is(.localgov-uswds-banner, .localgov-uswds-layout, aside) {
+    display: contents;
+  }
+
+  .localgov-uswds-banner:has(+ .localgov-uswds-layout .localgov-uswds-side) > * {
+    grid-column: 1 / -1;
+  }
+
+  .localgov-uswds-banner:has(+ .localgov-uswds-layout .localgov-uswds-side)
+    .localgov-uswds-banner__words,
+  .localgov-uswds-layout:has(.localgov-uswds-side) > .localgov-stack:not(aside) {
+    grid-column: 2;
+  }
+
+  .localgov-uswds-layout:has(.localgov-uswds-side) > .localgov-stack:not(aside) {
+    grid-row: 3;
+    margin-top: 2rem;
+  }
+
+  .localgov-uswds-layout:has(.localgov-uswds-side) > aside > * {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    margin-top: 1.25rem;
+  }
+
+  .localgov-uswds-side {
+    width: 13.5rem;
+    margin-right: 2rem;
+  }
+
+  .localgov-uswds-layout:has(.localgov-uswds-side) > aside > .usa-in-page-nav {
+    grid-column: 3;
+    align-self: start;
+    top: 8rem;
+    width: 13rem;
+  }
+}
+
+/* The front page: a photo with the title and the search over it. */
+.localgov-uswds-hero {
+  position: relative;
+}
+
+.localgov-uswds-hero > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.localgov-uswds .localgov-uswds-hero > .grid-container {
+  padding-block: 11rem 0;
+}
+
+.localgov-uswds .localgov-uswds-hero .usa-hero__callout {
+  max-width: none;
+  margin-inline: -1rem;
+  padding: 2rem 1rem 0;
+}
+
+.localgov-uswds .localgov-uswds-hero .usa-hero__callout > p {
+  margin-top: 0.75rem;
+}
+
+.localgov-uswds-hero .localgov-find {
+  margin-top: 1.5rem;
+}
+
+.localgov-uswds .localgov-uswds-hero .usa-search .usa-input {
+  height: 3rem;
+}
+
+.localgov-uswds-hero .usa-search .usa-button {
+  width: auto;
+  height: 3rem;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 40em) {
+  .localgov-uswds .localgov-uswds-hero > .grid-container {
+    padding-block: 10rem 0;
+  }
+
+  .localgov-uswds .localgov-uswds-hero .usa-hero__callout {
+    max-width: 38rem;
+    margin-inline: -2rem 0;
+    padding: 2.5rem 2.5rem 0 2rem;
+  }
+
+  .localgov-uswds-hero .usa-hero__heading {
+    font-size: 2.44rem;
+  }
+}
+
+/* The front page's tasks, on the hero's blue, as wide as the window. */
+.localgov-uswds .localgov-tasks {
+  margin-top: -2rem;
+  padding: 2.5rem 0 3rem;
+  border-image: linear-gradient(var(--primary-darker) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+.localgov-tasks h2 {
+  color: var(--cyan);
+}
+
+.localgov-uswds .localgov-tasks .usa-card__container {
+  position: relative;
+  min-height: 3rem;
+  padding-left: 3.875rem;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+.localgov-uswds .localgov-tasks :is(.usa-card__header, .usa-card__body) {
+  padding: 0;
+}
+
+.localgov-uswds .localgov-tasks .usa-card__heading {
+  font-family: 'Merriweather Web', Georgia, serif;
+  font-size: 1.06rem;
+  line-height: 1.4;
+}
+
+.localgov-uswds .localgov-tasks a {
+  color: #fff;
+  text-underline-offset: 0.2em;
+}
+
+.localgov-tasks h3::before,
+.localgov-tasks h3 a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--cyan-light);
+}
+
+/* An icon for each task that the demo has, by its address, and one for any other. */
+.localgov-tasks h3 a::before {
+  border-radius: 0;
+  background: var(--primary-darker);
+  mask: url(uswds/img/usa-icons/bookmark.svg) center / 2rem no-repeat;
+}
+
+.localgov-tasks a[href*='meals']::before {
+  mask-image: url(uswds/img/usa-icons/restaurant.svg);
+}
+
+.localgov-tasks a[href*='request-support']::before {
+  mask-image: url(uswds/img/usa-icons/support_agent.svg);
+}
+
+.localgov-tasks a[href*='occupational']::before {
+  mask-image: url(uswds/img/usa-icons/accessibility_new.svg);
+}
+
+.localgov-tasks a[href*='get-married']::before {
+  mask-image: url(uswds/img/usa-icons/favorite.svg);
+}
+
+.localgov-tasks a[href*='certificate']::before {
+  mask-image: url(uswds/img/usa-icons/verified.svg);
+}
+
+.localgov-tasks a[href*='child']::before {
+  mask-image: url(uswds/img/usa-icons/contact_page.svg);
+}
+
+/* A group of links to services, each with a line below it. */
+.localgov-uswds-service :is(h2, h3, h4) {
+  padding-bottom: 0.75rem;
+  border-bottom: 0.25rem solid var(--primary);
+  font-size: 1.2rem;
+}
+
+.localgov-uswds .localgov-uswds-service li {
+  max-width: none;
+  margin: 0;
+  border-bottom: 1px solid var(--base-light);
+}
+
+.localgov-uswds .localgov-uswds-service ul {
+  margin: 0;
+}
+
+.localgov-uswds-service li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: 0.5rem;
+  line-height: 1.35;
+}
+
+.localgov-uswds-service li a::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: url(uswds/img/usa-icons/arrow_forward.svg) center / contain no-repeat;
+}
+
+/* Words beside a picture. */
+.localgov-uswds-campaign {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--info-lighter);
+}
+
+.localgov-uswds-campaign__words > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-uswds-campaign__words > .usa-button-group {
+  margin-top: 1.25rem;
+}
+
+.localgov-uswds-campaign > img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.localgov-uswds .localgov-uswds-campaign :is(h2, h3) {
+  font-size: 1.95rem;
+}
+
+/* One that is as wide as its page has its colour as wide as the window. */
+.localgov-columns__full > :only-child > .localgov-uswds-campaign {
+  margin-block: 6rem 3rem;
+  padding-inline: 0;
+  border-image: linear-gradient(var(--info-lighter) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+@media (max-width: 39.99em) {
+  .localgov-uswds-campaign > img {
+    order: -1;
+    height: 15rem;
+  }
+
+  .localgov-columns__full > :only-child > .localgov-uswds-campaign {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 40em) {
+  .localgov-uswds-campaign {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+
+  .localgov-uswds-campaign--left > :first-child {
+    order: 2;
+  }
+
+  /* The picture is over the top of the colour. */
+  .localgov-columns__full > :only-child > .localgov-uswds-campaign > img {
+    align-self: start;
+    height: 23rem;
+    margin-top: -5rem;
+  }
+}
+
+/* The kit's cards have a space around them, which the grid has already. */
+.localgov-uswds .usa-card {
+  height: 100%;
+  margin: 0;
+}
+
+.localgov-uswds .usa-card__container {
+  margin-inline: 0;
+}
+
+.localgov-uswds .usa-card__container:has(> .usa-card__media:last-child) {
+  padding-bottom: 1rem;
+}
+
+.localgov-uswds .usa-card__body > * + * {
+  margin-top: 0.5rem;
+}
+
+.localgov-uswds .usa-card__img img {
+  aspect-ratio: 16 / 9;
+}
+
+/* The kit's collection is a list, and not cards side by side. */
+.localgov-grid:has(.usa-collection__item) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.localgov-uswds .localgov-columns:has(> * > * > .usa-collection__item) {
+  row-gap: 1.25rem;
+}
+
+.localgov-uswds .localgov-columns > :has(> * > .usa-collection__item) {
+  grid-column: 1 / -1;
+}
+
+.localgov-uswds .usa-collection__item {
+  max-width: none;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top-color: var(--base-light);
+}
+
+.localgov-uswds .usa-collection__img {
+  width: 7rem;
+  height: 5rem;
+  object-fit: cover;
+}
+
+.localgov-uswds .usa-collection__body > * + * {
+  margin-top: 0.375rem;
+}
+
+@media (min-width: 40em) {
+  .localgov-uswds .usa-collection__img {
+    width: 13rem;
+    height: 8.5rem;
+    margin-right: 1.5rem;
+  }
+}
+
+/* Its title is beside it. */
+@media (min-width: 64em) {
+  .localgov-uswds .localgov-columns > :has(> * > .usa-collection__item) {
+    grid-column: 3 / -1;
+  }
+
+  .localgov-uswds
+    .localgov-columns:has(> * > * > .usa-collection__item)
+    > .localgov-columns__full:first-child {
+    grid-column: span 2;
+    grid-row: span 3;
+  }
+
+  .localgov-uswds-grid:has(> h2 + div .usa-collection__item) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .localgov-uswds .localgov-uswds-grid:has(> h2 + div .usa-collection__item) > * {
+    margin-top: 0;
+  }
+}
+
+.localgov-uswds-fact > * + * {
+  margin-top: 0.25rem;
+}
+
+.localgov-uswds .localgov-uswds-fact:not(.localgov-uswds-dark) > p:first-child {
+  color: var(--primary);
+}
+
+.localgov-uswds .usa-alert__heading {
+  line-height: 1.3;
+}
+
+.localgov-uswds .usa-summary-box__body > .usa-button-group {
+  margin-top: 1rem;
+}
+
+.localgov-uswds-promo {
+  box-sizing: border-box;
+  padding: 2rem;
+  background-position: center;
+  background-size: cover;
+}
+
+.localgov-uswds-promo > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-uswds .localgov-uswds-promo > .usa-button {
+  margin-top: 1.5rem;
+}
+
+.localgov-uswds-figure {
+  margin: 0;
+}
+
+.localgov-uswds figcaption {
+  margin-top: 0.5rem;
+}
+
+.localgov-uswds .usa-table {
+  width: 100%;
+}
+
+.localgov-uswds .usa-table td {
+  white-space: normal;
+}
+
+.localgov-uswds-panel {
+  padding-top: 1.25rem;
+}
+
+/* A guide: its name and how far a reader is, beside its steps. */
+.localgov-uswds-guide {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.localgov-uswds-guide .font-heading-2xl {
+  line-height: 1.2;
+}
+
+.localgov-uswds-guide .usa-step-indicator {
+  margin: 2rem 0 0.75rem;
+}
+
+.localgov-uswds .localgov-uswds-guide .usa-step-indicator__heading {
+  margin-top: 1rem;
+}
+
+.localgov-uswds-guide .usa-process-list {
+  padding-top: 0.25rem;
+}
+
+.localgov-uswds .localgov-uswds-guide .usa-process-list__item {
+  max-width: none;
+}
+
+.localgov-uswds .localgov-uswds-guide .usa-process-list__heading {
+  line-height: 1.3;
+}
+
+.localgov-uswds-guide .is-here::before {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.localgov-uswds-guide .is-done:not(.is-here)::before {
+  border-color: var(--primary-darker);
+  background-color: var(--primary-darker);
+  color: #fff;
+}
+
+.localgov-uswds-guide .localgov-uswds-state {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block: 0.35rem;
+  font-size: 1rem;
+}
+
+.localgov-uswds-guide .is-here > .localgov-stack {
+  margin-top: 1rem;
+}
+
+@media (min-width: 64em) {
+  .localgov-uswds-guide {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .localgov-uswds-guide__title {
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+  }
+
+  .localgov-uswds-guide .usa-step-indicator__heading-text {
+    display: block;
+    margin-top: 0.75rem;
+  }
+}
+
+/* The guide a reader follows, at the bottom of the window. */
+.localgov-uswds .localgov-follow__inner {
+  max-width: 60rem;
+}
+
+.localgov-uswds .localgov-follow .localgov-follow__inner > a[class] {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--base-lighter);
+  color: #fff;
+}
+
+.localgov-uswds .localgov-follow__dashes {
+  gap: 2px;
+}
+
+.localgov-uswds .localgov-follow__dashes span {
+  height: 0.5rem;
+  border-radius: 0;
+}
+
+.localgov-uswds .usa-footer .localgov-grid {
+  gap: 0 1.5rem;
+  padding-block: 1rem 1.5rem;
+}
+
+.localgov-uswds .usa-footer__primary-link {
+  padding-block: 1rem 0.75rem;
+}
+
+.localgov-uswds .usa-footer__secondary-section p {
+  max-width: none;
+}
+
+.localgov-uswds .usa-footer .usa-footer__logo-heading + p {
+  margin-top: 0.375rem;
+}
+
+@media (max-width: 39.99em) {
+  .localgov-uswds .usa-footer__primary-link {
+    padding-inline: 0;
+    border-top: 0;
+  }
+
+  .localgov-uswds .usa-footer__secondary-link {
+    margin-left: 0;
+  }
+}

@@ -17,7 +17,7 @@
     "change": "theme=\"dark\"",
     "to": "/test-subsite-demo-all-components/example-page-different-page-components",
     "go": "Go to the components",
-    "spotlight": ".localgov-govuk-fact, .localgov-sgds-fact, .ct-fast-fact-card"
+    "spotlight": ".ct-fast-fact-card, .localgov-sgds-fact, .localgov-govuk-fact, .localgov-uswds-fact"
   },
   {
     "title": "See what Drupal sends",

@@ -8,7 +8,8 @@ or run `git checkout . && git clean -fd` in the terminal in GitHub Codespaces.
 The site is a council's, from LocalGov Drupal: the services, news, events and
 directories that councils in the UK and Ireland publish. Druxt draws every
 page from what Drupal sends, using Vue components you can edit. The bar at the
-top changes the design: the United Kingdom's, Australia's or Singapore's.
+top changes the design: Australia's, Singapore's, the United Kingdom's or the
+United States'.
 
 Reading tip: this file reads fine as it is. For a formatted view, press the
 "Open Preview to the Side" button at the top right of the editor.
