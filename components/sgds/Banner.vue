@@ -26,6 +26,8 @@ export default {
     image: { type: Object, default: null },
     /** Whether the picture is as wide as the page. */
     wide: { type: Boolean, default: false },
+    /** Whether the page is a step of a guide. */
+    guide: { type: Boolean, default: false },
     background: { type: Object, default: null },
     decorative: { type: Boolean, default: true },
   },

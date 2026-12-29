@@ -103,7 +103,7 @@ test.describe('smoke: the example tools', () => {
     await expect(async () => expect(await asked()).toBe(own)).toPass({ timeout: 6000 })
   })
 
-  for (const design of ['govuk', 'civictheme', 'sgds']) {
+  for (const design of ['civictheme', 'sgds', 'govuk', 'uswds']) {
     test(`the bar does not cover the link to the content: ${design}`, async ({ page }) => {
       await page.goto(`/news?design=${design}`)
       const skip = page.getByRole('link', { name: 'Skip to main content' })
@@ -171,9 +171,10 @@ test.describe('smoke: the example tools', () => {
 // Each design's design is another set of components over the same Drupal, so
 // a visitor sees and does the same in all of them.
 for (const [id, design] of [
-  ['govuk', 'GOV.UK Frontend'],
   ['civictheme', 'CivicTheme'],
   ['sgds', 'SGDS'],
+  ['govuk', 'GOV.UK Frontend'],
+  ['uswds', 'U.S. Web Design System'],
 ])
   test.describe(`smoke: ${id}`, () => {
     test.beforeEach(async ({ baseURL, context }) => {
@@ -384,15 +385,22 @@ for (const [id, design] of [
       await page.goto('/news')
       const button = page.getByRole('banner').getByRole('button', { name: 'Find a service' })
       const field = page.getByRole('banner').getByRole('searchbox')
-      await expect(async () => {
-        if ((await button.getAttribute('aria-expanded')) !== 'true') await button.press('Enter')
-        await expect(field).toBeFocused({ timeout: 1000 })
-      }).toPass()
-      await page.keyboard.press('Escape')
-      await expect(field).toBeHidden()
-      await expect(button).toBeFocused()
-
-      await button.press('Enter')
+      // The United States has the field in its header. The others have a button for it.
+      const always = id === 'uswds'
+      if (always) {
+        await page.waitForLoadState('networkidle')
+        await expect(button).toHaveCount(0)
+        await field.focus()
+      } else {
+        await expect(async () => {
+          if ((await button.getAttribute('aria-expanded')) !== 'true') await button.press('Enter')
+          await expect(field).toBeFocused({ timeout: 1000 })
+        }).toPass()
+        await page.keyboard.press('Escape')
+        await expect(field).toBeHidden()
+        await expect(button).toBeFocused()
+        await button.press('Enter')
+      }
       await page.keyboard.type('zebra')
       await expect(page.getByRole('banner')).toContainText('No service has that name.')
       await field.fill('wheels meals')
@@ -403,7 +411,8 @@ for (const [id, design] of [
       ).toBeFocused()
       await page.keyboard.press('Enter')
       await expect(heading(page, 'Meals on wheels')).toBeVisible()
-      await expect(field).toBeHidden()
+      if (always) await expect(field).toHaveValue('')
+      else await expect(field).toBeHidden()
     })
 
     test('the front page has a search, and the tasks editors chose', async ({ page }) => {
@@ -423,7 +432,7 @@ for (const [id, design] of [
 
     test('a guide keeps its place, and follows a reader', async ({ page }) => {
       const guide = '/adult-health-and-social-care/step-by-step/request-support-adult-step-step'
-      const steps = content(page).getByRole('navigation', { name: 'Step by step' })
+      const steps = content(page).getByLabel('Step by step', { exact: true })
       const following = page.getByRole('region', { name: 'The guide you are following' })
       await page.goto(`${guide}/find-out-what-support-we-offer`)
       await expect(steps).toContainText('0 of 4 done')
@@ -593,6 +602,67 @@ test('Singapore has its steps across the page, and in a list on a phone', async 
   expect(bottom.y).toBeGreaterThan(top.y + top.height)
 })
 
+test('the United States has the step a reader is on open in the list', async ({ page }) => {
+  await page.goto(`${STEP}?design=uswds`)
+  const steps = content(page).getByLabel('Step by step', { exact: true })
+  const open = steps
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { level: 1, name: 'Apply for financial support' }) })
+  const after = steps.getByRole('link', { name: 'Choosing how to manage your care', exact: true })
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 })
+    await expect(open).toContainText('If you have less than')
+    await expect(open.getByRole('button', { name: 'Mark as done' })).toBeVisible()
+    const [box, next] = [await open.boundingBox(), await after.boundingBox()]
+    expect(next.y).toBeGreaterThanOrEqual(box.y + box.height)
+  }
+})
+
+test("the fonts' and icons' licences are served beside them", async ({ page }) => {
+  for (const file of ['files/inter-LICENSE.txt', 'files/lexend-LICENSE.txt', 'uswds/LICENSE.txt']) {
+    const response = await page.request.get(`/_designs/${file}`)
+    expect(response.status(), file).toBe(200)
+    expect(await response.text(), file).toMatch(/Open Font License/i)
+  }
+})
+
+test("the United States' icons and fonts are served, and none of its banner's", async ({
+  page,
+}) => {
+  await page.goto('/?design=uswds')
+  const css = await (await page.request.get('/_designs/uswds.css')).text()
+  const files = [...new Set([...css.matchAll(/url\((uswds\/[^)]+)\)/g)].map(([, file]) => file))]
+  expect(files.filter((file) => /flag|lock|https|gov/.test(file))).toEqual([])
+  for (const file of files)
+    expect((await page.request.get(`/_designs/${file}`)).status(), file).toBe(200)
+  // Each popular task has an icon, which is one of them.
+  const icons = await content(page)
+    .locator('.localgov-tasks h3 a')
+    .evaluateAll((links) =>
+      links.map((link) => getComputedStyle(link, '::before').maskImage.match(/uswds\/[^")]+/)[0])
+    )
+  expect(icons).toHaveLength(6)
+  expect(icons.filter((icon) => !files.includes(icon))).toEqual([])
+})
+
+test("the keyboard stays in the United States' menu on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/news?design=uswds')
+  await page.waitForLoadState('networkidle')
+  const open = page.getByRole('banner').getByRole('button', { name: 'Menu' })
+  await expect(menu(page)).toBeHidden()
+  await open.click()
+  const close = menu(page).getByRole('button', { name: 'Close', exact: true })
+  await expect(close).toBeFocused()
+  await page.keyboard.press('Shift+Tab')
+  await expect(menu(page).getByRole('button', { name: 'Search' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(close).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(menu(page)).toBeHidden()
+  await expect(open).toBeFocused()
+})
+
 test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/news?design=civictheme')
@@ -610,7 +680,7 @@ test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
   await expect(open).toBeFocused()
 })
 
-for (const id of ['govuk', 'civictheme', 'sgds'])
+for (const id of ['civictheme', 'sgds', 'govuk', 'uswds'])
   test(`the menu stays in reach down the page: ${id}`, async ({ page }) => {
     await page.goto(`/libraries-leisure-and-culture?design=${id}`)
     await page.waitForLoadState('networkidle')

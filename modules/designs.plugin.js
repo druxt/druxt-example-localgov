@@ -7,9 +7,10 @@ const COOKIE = 'localgov-design'
 const read = (context) =>
   Object.fromEntries(context.keys().map((file) => [file.slice(2, -4), context(file).default]))
 const COMPONENTS = {
-  sgds: read(require.context('~/components/sgds', false, /\.vue$/)),
   civictheme: read(require.context('~/components/civictheme', false, /\.vue$/)),
+  sgds: read(require.context('~/components/sgds', false, /\.vue$/)),
   govuk: read(require.context('~/components/govuk', false, /\.vue$/)),
+  uswds: read(require.context('~/components/uswds', false, /\.vue$/)),
 }
 
 // <UiBanner> is the banner of the design a visitor chose, and so on.

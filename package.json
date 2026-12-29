@@ -1,7 +1,7 @@
 {
   "name": "druxt-example-localgov",
   "private": true,
-  "description": "A Druxt site on decoupled-drupal-mock's LocalGov preset: LocalGov Drupal's council demo in the designs of three governments, with no Drupal site.",
+  "description": "A Druxt site on decoupled-drupal-mock's LocalGov preset: LocalGov Drupal's council demo in the designs of four governments, with no Drupal site.",
   "packageManager": "npm@10.9.2",
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -31,6 +31,7 @@
     "@fontsource/inter": "6.0.1",
     "@fontsource/lexend": "5.2.11",
     "@govtechsg/sgds-web-component": "3.34.0",
+    "@uswds/uswds": "3.14.0",
     "axios": "0.35.0",
     "decoupled-drupal-mock": "1.0.0-alpha.7",
     "decoupled-drupal-mock-localgov": "1.0.0-alpha.7",

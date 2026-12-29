@@ -5,7 +5,9 @@
       <UiButton :text="$words.steps[done.includes(to) ? 'unmark' : 'mark']" @click="mark" />
       <UiButton v-if="next" :to="next.to" :text="$words.steps.next(next.text)" kind="secondary" />
     </div>
-    <template #steps><UiSteps :title="$words.steps.title" :steps="steps" /></template>
+    <template #steps>
+      <UiSteps :title="$words.steps.title" :guide="followed.title" :steps="steps" />
+    </template>
   </LocalgovPage>
 </template>
 
@@ -13,6 +15,7 @@
 import { mapState } from 'vuex'
 import guide from '~/mixins/guide'
 import node from '~/mixins/node'
+import { plain } from '~/utils/localgov'
 
 export default {
   mixins: [node, guide],
@@ -32,12 +35,15 @@ export default {
       const at = steps.findIndex((step) => step.to === to)
       return at < 0 ? title : $words.steps.of(title, at + 1, steps.length)
     },
-    steps: ({ done, followed, to }) =>
-      followed.steps.map((step) => ({
+    steps() {
+      const pages = this.related(this.pagesField, this.overview)
+      return this.followed.steps.map((step, index) => ({
         ...step,
-        current: step.to === to,
-        done: done.includes(step.to),
-      })),
+        current: step.to === this.to,
+        done: this.done.includes(step.to),
+        summary: plain((pages[index].attributes.localgov_step_summary || {}).processed),
+      }))
+    },
   },
   methods: {
     mark() {
