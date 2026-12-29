@@ -3,12 +3,6 @@
 // modules/designs.js makes each stylesheet from the design's own kit.
 export const DESIGNS = [
   { id: 'govuk', name: 'GOV.UK Frontend', country: 'United Kingdom', page: 'govuk-template__body' },
-  {
-    id: 'nldesign',
-    name: 'NL Design System',
-    country: 'Netherlands',
-    page: 'voorbeeld-theme utrecht-document',
-  },
   { id: 'civictheme', name: 'CivicTheme', country: 'Australia', page: 'ct-page' },
   { id: 'sgds', name: 'SGDS', country: 'Singapore', page: 'localgov-sgds' },
 ]

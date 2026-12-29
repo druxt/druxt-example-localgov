@@ -21,9 +21,6 @@ localgov
 metatag
 networkidle
 Neue
-nldesign
-nldesignsystem
-noto
 nuxt
 nuxtjs
 oembed
@@ -43,7 +40,6 @@ threecol
 twocol
 vars
 volar
-voorbeeld
 webcontainer
 webp
 youtu

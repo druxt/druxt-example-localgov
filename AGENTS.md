@@ -1,7 +1,7 @@
 # Agent instructions
 
 A Druxt example site on Nuxt 2: LocalGov Drupal's demo council. Its pages
-render through Druxt's entities and views. Its look is one of four
+render through Druxt's entities and views. Its look is one of three
 governments' design systems, written here in Vue, and a visitor picks which. It
 runs against a mock Drupal, with no Drupal site. Most people meet it on StackBlitz,
 which installs the root package and runs `npm run dev` in the visitor's
@@ -31,7 +31,7 @@ browser.
   wrapper, and the smoke spec needs to look for words only that wrapper
   renders. Look at the page in a browser before saying it renders.
 - **Pages name `Ui` components, never a design's own.** Every design has the
-  same ones, in its own folder in `components/`: `govuk/`, `nldesign/`,
+  same ones, in its own folder in `components/`: `govuk/`,
   `civictheme/` and `sgds/`, with the same props. A new one goes in all of them:
   `test/designs.test.mjs` checks. Look at a changed page in each design.
 - **Nothing that is a government's own mark.** GOV.UK's crown, crest and GDS

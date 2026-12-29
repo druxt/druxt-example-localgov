@@ -17,7 +17,7 @@
     "change": "theme=\"dark\"",
     "to": "/test-subsite-demo-all-components/example-page-different-page-components",
     "go": "Go to the components",
-    "spotlight": ".localgov-govuk-fact, .localgov-nldesign-fact, .ct-fast-fact-card"
+    "spotlight": ".localgov-govuk-fact, .localgov-sgds-fact, .ct-fast-fact-card"
   },
   {
     "title": "See what Drupal sends",
@@ -32,7 +32,7 @@
     "body": "The bar redraws the site in another government's design. This file has the list, and the one a new visitor sees. Swap the line marked - for the line marked + and save, then open the site in a private window.",
     "file": "designs/index.js",
     "find": "const FIRST = 'govuk'",
-    "change": "const FIRST = 'nldesign'",
+    "change": "const FIRST = 'sgds'",
     "to": "/news",
     "go": "Go to the news",
     "spotlight": ".druxt-example-bar :is(.druxt-example-bar__control, .druxt-example-bar__pick, .druxt-example-bar__menu)"

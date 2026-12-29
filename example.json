@@ -1,7 +1,7 @@
 {
   "name": "localgov",
   "title": "LocalGov Drupal",
-  "description": "LocalGov Drupal's demo council on Nuxt 2: services, guides, news, events and directories, drawn in the design systems of the UK, the Netherlands, Australia and Singapore.",
+  "description": "LocalGov Drupal's demo council on Nuxt 2: services, guides, news, events and directories, drawn in the design systems of the UK, Australia and Singapore.",
   "poster": "docs/poster.webp",
   "posterWide": "docs/poster-wide.webp",
   "druxt": "1.0.x",

@@ -103,7 +103,7 @@ test.describe('smoke: the example tools', () => {
     await expect(async () => expect(await asked()).toBe(own)).toPass({ timeout: 6000 })
   })
 
-  for (const design of ['govuk', 'nldesign', 'civictheme', 'sgds']) {
+  for (const design of ['govuk', 'civictheme', 'sgds']) {
     test(`the bar does not cover the link to the content: ${design}`, async ({ page }) => {
       await page.goto(`/news?design=${design}`)
       const skip = page.getByRole('link', { name: 'Skip to main content' })
@@ -172,7 +172,6 @@ test.describe('smoke: the example tools', () => {
 // a visitor sees and does the same in all of them.
 for (const [id, design] of [
   ['govuk', 'GOV.UK Frontend'],
-  ['nldesign', 'NL Design System'],
   ['civictheme', 'CivicTheme'],
   ['sgds', 'SGDS'],
 ])
@@ -484,15 +483,15 @@ test.describe('smoke: the choice of design', () => {
     await page.goto('/national-parks-uk')
     await expect(design(page)).toContainText('GOV.UK Frontend')
     await expect(async () => {
-      await choice(page, 'Netherlands').click()
-      await expect(design(page)).toContainText('NL Design System', { timeout: 1000 })
+      await choice(page, 'Singapore').click()
+      await expect(design(page)).toContainText('SGDS', { timeout: 1000 })
     }).toPass()
     // A click before the page is ready loads it again, with the choice in the address.
-    await expect(page).toHaveURL(/\/national-parks-uk(\?design=nldesign)?$/)
+    await expect(page).toHaveURL(/\/national-parks-uk(\?design=sgds)?$/)
     await expect(heading(page, 'National Parks in the UK')).toBeVisible()
     await page.goto('/news')
-    await expect(design(page)).toContainText('NL Design System')
-    await expect(choice(page, 'Netherlands')).toHaveAttribute('aria-pressed', 'true')
+    await expect(design(page)).toContainText('SGDS')
+    await expect(choice(page, 'Singapore')).toHaveAttribute('aria-pressed', 'true')
   })
 
   test('can be in the address, and the server draws it', async ({ page }) => {
@@ -505,13 +504,13 @@ test.describe('smoke: the choice of design', () => {
   test('works by keyboard, and keeps its place', async ({ page }) => {
     await page.goto('/news?design=civictheme')
     await page.waitForLoadState('networkidle')
-    await choice(page, 'Netherlands').focus()
+    await choice(page, 'Singapore').focus()
     await page.keyboard.press('Enter')
-    await expect(design(page)).toContainText('NL Design System')
-    await expect(choice(page, 'Netherlands')).toBeFocused()
+    await expect(design(page)).toContainText('SGDS')
+    await expect(choice(page, 'Singapore')).toBeFocused()
     await expect(page).toHaveURL(/\/news$/)
     await page.reload()
-    await expect(design(page)).toContainText('NL Design System')
+    await expect(design(page)).toContainText('SGDS')
   })
 
   test('works with no JavaScript', async ({ baseURL, browser }) => {
@@ -611,7 +610,7 @@ test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
   await expect(open).toBeFocused()
 })
 
-for (const id of ['govuk', 'nldesign', 'civictheme', 'sgds'])
+for (const id of ['govuk', 'civictheme', 'sgds'])
   test(`the menu stays in reach down the page: ${id}`, async ({ page }) => {
     await page.goto(`/libraries-leisure-and-culture?design=${id}`)
     await page.waitForLoadState('networkidle')
