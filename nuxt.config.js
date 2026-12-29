@@ -35,6 +35,10 @@ export default {
     '~/plugins/stale.client.js',
     '~/plugins/words.js',
   ],
+  // `npm run dev` runs the code once, as a built site does. Nuxt's default there
+  // is a fresh copy for each page, which fills the memory after a few hundred.
+  render: { bundleRenderer: { runInNewContext: false } },
+
   build: {
     // Nuxt's loading screen, with the Druxt logo and its colours.
     loadingScreen: {

@@ -53,7 +53,24 @@ describe('the components', () => {
     expect([...used].filter((name) => !own.includes(name))).toEqual([])
   })
 
-  test.each(['govuk', 'nldesign'])('%s has a component for each of the others', (id) => {
+  // `linkOf` takes "(opens new tab)" out of an editor's words, so a design has to say it.
+  test.each(DESIGNS.map(({ id }) => id))('%s says that a link opens a new tab', (id) => {
+    const silent = filesOf(`components/${id}/`).filter((file) => {
+      const source = read(`components/${id}/${file}`)
+      const opens = /<LocalgovAnchor[^>]*:new-window/.test(source)
+      return opens && !/ in (a )?new tab|TextIcon/.test(source)
+    })
+    expect(silent).toEqual([])
+  })
+
+  test.each(['govuk', 'nldesign', 'sgds'])('%s has a component for each of the others', (id) => {
     expect(filesOf(`components/${id}/`).sort()).toEqual(filesOf('components/govuk/').sort())
+  })
+
+  // It is for real government sites alone.
+  test("do not have SGDS's own masthead", () => {
+    const sources = filesOf('components/sgds/').map((file) => read(`components/sgds/${file}`))
+    expect(sources.length).toBeGreaterThan(0)
+    expect(sources.filter((source) => /masthead/i.test(source))).toEqual([])
   })
 })

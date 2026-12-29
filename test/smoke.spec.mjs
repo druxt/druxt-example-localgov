@@ -103,7 +103,7 @@ test.describe('smoke: the example tools', () => {
     await expect(async () => expect(await asked()).toBe(own)).toPass({ timeout: 6000 })
   })
 
-  for (const design of ['govuk', 'nldesign', 'civictheme']) {
+  for (const design of ['govuk', 'nldesign', 'civictheme', 'sgds']) {
     test(`the bar does not cover the link to the content: ${design}`, async ({ page }) => {
       await page.goto(`/news?design=${design}`)
       const skip = page.getByRole('link', { name: 'Skip to main content' })
@@ -174,6 +174,7 @@ for (const [id, design] of [
   ['govuk', 'GOV.UK Frontend'],
   ['nldesign', 'NL Design System'],
   ['civictheme', 'CivicTheme'],
+  ['sgds', 'SGDS'],
 ])
   test.describe(`smoke: ${id}`, () => {
     test.beforeEach(async ({ baseURL, context }) => {
@@ -574,6 +575,25 @@ test('a page from before a deploy loads again when a script is gone', async ({ p
   expect(new URL(page.url()).pathname).toBe('/news')
 })
 
+const STEP =
+  '/adult-health-and-social-care/step-by-step/request-support-adult-step-step/apply-financial-support'
+
+test('Singapore has its steps across the page, and in a list on a phone', async ({ page }) => {
+  await page.goto(`${STEP}?design=sgds`)
+  const links = content(page).getByRole('navigation', { name: 'Step by step' }).getByRole('link')
+  const boxes = () => Promise.all([0, 3].map((at) => links.nth(at).boundingBox()))
+  const [first, last] = await boxes()
+  expect(last.x).toBeGreaterThan(first.x + first.width)
+  expect(last.y).toBeCloseTo(first.y, 0)
+  // They are over what the step says.
+  const words = await content(page).getByText('If you have less than').boundingBox()
+  expect(words.y).toBeGreaterThan(first.y + first.height)
+  await page.setViewportSize({ width: 390, height: 800 })
+  const [top, bottom] = await boxes()
+  expect(bottom.x).toBeCloseTo(top.x, 0)
+  expect(bottom.y).toBeGreaterThan(top.y + top.height)
+})
+
 test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/news?design=civictheme')
@@ -591,7 +611,7 @@ test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
   await expect(open).toBeFocused()
 })
 
-for (const id of ['govuk', 'nldesign', 'civictheme'])
+for (const id of ['govuk', 'nldesign', 'civictheme', 'sgds'])
   test(`the menu stays in reach down the page: ${id}`, async ({ page }) => {
     await page.goto(`/libraries-leisure-and-culture?design=${id}`)
     await page.waitForLoadState('networkidle')

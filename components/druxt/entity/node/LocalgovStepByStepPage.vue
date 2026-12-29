@@ -5,7 +5,7 @@
       <UiButton :text="$words.steps[done.includes(to) ? 'unmark' : 'mark']" @click="mark" />
       <UiButton v-if="next" :to="next.to" :text="$words.steps.next(next.text)" kind="secondary" />
     </div>
-    <template #sidebar><UiSteps :title="$words.steps.title" :steps="steps" /></template>
+    <template #steps><UiSteps :title="$words.steps.title" :steps="steps" /></template>
   </LocalgovPage>
 </template>
 

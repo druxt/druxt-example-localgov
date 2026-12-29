@@ -3,9 +3,9 @@
   <div :class="['localgov-govuk-card', { 'localgov-govuk-card--image': image }]">
     <img v-if="image" :src="image.src" :alt="image.alt" />
     <component :is="`h${level}`" class="govuk-heading-s">
-      <LocalgovAnchor v-if="to" :to="to" :new-window="newWindow" class="govuk-link">{{
-        title
-      }}</LocalgovAnchor>
+      <LocalgovAnchor v-if="to" :to="to" :new-window="newWindow" class="govuk-link"
+        >{{ title }}<template v-if="newWindow"> (opens in new tab)</template></LocalgovAnchor
+      >
       <template v-else>{{ title }}</template>
     </component>
     <p v-if="date" class="govuk-body-s">

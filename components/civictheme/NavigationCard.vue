@@ -19,7 +19,10 @@
           :to="to"
           :new-window="newWindow"
           class="ct-navigation-card__title-link"
-          >{{ title }}</LocalgovAnchor
+          >{{ title
+          }}<span v-if="newWindow" class="ct-visually-hidden">
+            (opens in a new tab)</span
+          ></LocalgovAnchor
         >
         <template v-else>{{ title }}</template>
       </component>

@@ -1,7 +1,7 @@
 # Agent instructions
 
 A Druxt example site on Nuxt 2: LocalGov Drupal's demo council. Its pages
-render through Druxt's entities and views. Its look is one of three
+render through Druxt's entities and views. Its look is one of four
 governments' design systems, written here in Vue, and a visitor picks which. It
 runs against a mock Drupal, with no Drupal site. Most people meet it on StackBlitz,
 which installs the root package and runs `npm run dev` in the visitor's
@@ -31,12 +31,12 @@ browser.
   wrapper, and the smoke spec needs to look for words only that wrapper
   renders. Look at the page in a browser before saying it renders.
 - **Pages name `Ui` components, never a design's own.** Every design has the
-  same ones, in `components/govuk/`, `components/nldesign/` and
-  `components/civictheme/`, with the same props. A new one goes in all three:
+  same ones, in its own folder in `components/`: `govuk/`, `nldesign/`,
+  `civictheme/` and `sgds/`, with the same props. A new one goes in all of them:
   `test/designs.test.mjs` checks. Look at a changed page in each design.
 - **Nothing that is a government's own mark.** GOV.UK's crown, crest and GDS
   Transport font are for GOV.UK, and `modules/designs.js` takes them out.
-  France's design system is for its state's sites only, so it is not here.
+  SGDS's masthead is for Singapore's own sites, so it is not drawn. France's design system is for its state's sites only, so it is not here.
 - **CivicTheme comes from CivicTheme.** `components/civictheme/` has the markup
   and class names of the components in `@civictheme/sdc`, so it is
   GPL-2.0-or-later, as they are. Styles and icons are read from that package

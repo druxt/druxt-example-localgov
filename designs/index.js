@@ -10,6 +10,7 @@ export const DESIGNS = [
     page: 'voorbeeld-theme utrecht-document',
   },
   { id: 'civictheme', name: 'CivicTheme', country: 'Australia', page: 'ct-page' },
+  { id: 'sgds', name: 'SGDS', country: 'Singapore', page: 'localgov-sgds' },
 ]
 
 // TRY IT: step 4 of DEMO.md changes the design a visitor sees first.

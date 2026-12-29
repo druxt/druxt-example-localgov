@@ -16,9 +16,12 @@
         >
       </div>
       <component :is="`h${level}`" class="ct-event-card__title">
-        <LocalgovAnchor v-if="to" :to="to" :new-window="newWindow" class="ct-event-card__title-link">{{
-          title
-        }}</LocalgovAnchor>
+        <LocalgovAnchor v-if="to" :to="to" :new-window="newWindow" class="ct-event-card__title-link"
+          >{{ title
+          }}<span v-if="newWindow" class="ct-visually-hidden">
+            (opens in a new tab)</span
+          ></LocalgovAnchor
+        >
         <template v-else>{{ title }}</template>
       </component>
       <CivicthemeParagraph v-if="location" :theme="theme" class="ct-event-card__location">{{

@@ -7,6 +7,7 @@ const COOKIE = 'localgov-design'
 const read = (context) =>
   Object.fromEntries(context.keys().map((file) => [file.slice(2, -4), context(file).default]))
 const COMPONENTS = {
+  sgds: read(require.context('~/components/sgds', false, /\.vue$/)),
   civictheme: read(require.context('~/components/civictheme', false, /\.vue$/)),
   nldesign: read(require.context('~/components/nldesign', false, /\.vue$/)),
   govuk: read(require.context('~/components/govuk', false, /\.vue$/)),
