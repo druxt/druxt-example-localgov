@@ -263,3 +263,34 @@ describe('how to reach a service', () => {
     expect(lg.contactOf({ localgov_phone: null })).toBeNull()
   })
 })
+
+describe('the links with the words a reader types', () => {
+  const links = [
+    { to: '/a', text: 'Registering a birth' },
+    { to: '/b', text: 'Meals on wheels' },
+    { to: '/c', text: 'Meals on wheels' },
+  ]
+
+  test('have them all, in any order and any case', () => {
+    expect(lg.withWords(links, ' BIRTH reg ')).toEqual([links[0]])
+    expect(lg.withWords(links, 'birth wheels')).toEqual([])
+  })
+
+  test('are there once for each title', () => {
+    expect(lg.withWords(links, 'meals')).toEqual([links[1]])
+  })
+
+  test('are none when nothing is typed', () => {
+    expect(lg.withWords(links, '  ')).toEqual([])
+  })
+})
+
+test("a page's parts are its headings with an id", () => {
+  const html =
+    '<h2 id="cost">Cost &amp; times</h2><p>a</p><h2>No id</h2>\n<h2 class="a" id="b"><strong>Diets</strong></h2>'
+  expect(lg.headingsOf(html)).toEqual([
+    { to: '#cost', text: 'Cost & times' },
+    { to: '#b', text: 'Diets' },
+  ])
+  expect(lg.headingsOf()).toEqual([])
+})

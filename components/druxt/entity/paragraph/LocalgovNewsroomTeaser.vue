@@ -4,7 +4,6 @@
     :to="(link || {}).to"
     :summary="attributes.localgov_newsroom_teaser_summary"
     :image="image"
-    :tags="['News']"
   />
 </template>
 

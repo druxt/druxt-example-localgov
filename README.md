@@ -5,7 +5,7 @@
 
 [LocalGov Drupal](https://localgovdrupal.org)'s demo council, built with [Druxt](https://druxtjs.org) and drawn in the design systems of three governments. Switch between them on the page. It runs on [recorded responses](https://github.com/Decipher/decoupled-drupal-mock), so you don't need a Drupal site.
 
-[![The front page: a lake below mountains beside a welcome message](docs/poster-wide.webp)](https://stackblitz.com/github/druxt/druxt-example-localgov/tree/1.0.x?file=DEMO.md)
+[![The front page: a welcome message with a search box, over a wide photo of a lake below mountains](docs/poster-wide.webp)](https://stackblitz.com/github/druxt/druxt-example-localgov/tree/1.0.x?file=DEMO.md)
 
 ## Try it
 
@@ -21,9 +21,9 @@ npm run dev
 
 Open <http://localhost:3000>. Press **Try it** in the bar for four small changes to make, which [DEMO.md](DEMO.md) has too. **Notes** shows and hides the explanations in the pages, and **Components** shows which file draws each part, and its code.
 
-| United Kingdom                                                                                            | Netherlands                                                                                 | Australia                                                                                          |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| ![A page of services in GOV.UK's style: black headings, thin rules and underlined links](docs/govuk.webp) | ![The same page in Dutch style: a purple menu and a red service update](docs/nldesign.webp) | ![The same page in CivicTheme: a dark teal banner with a slanted lower edge](docs/civictheme.webp) |
+| United Kingdom                                                                                                                | Netherlands                                                                                                 | Australia                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| ![The front page in GOV.UK's style: a white box on a wide photo of a lake, and pale cards for popular tasks](docs/govuk.webp) | ![The same page in Dutch style: a purple menu, the photo on one half, and purple cards](docs/nldesign.webp) | ![The same page in CivicTheme: a dark teal banner with a slanted photo, and white cards over its edge](docs/civictheme.webp) |
 
 ## What it shows
 
@@ -31,6 +31,8 @@ Open <http://localhost:3000>. Press **Try it** in the bar for four small changes
 - One Drupal in three designs, switched on the page with no reload
 - Pages an editor lays out in columns, with Drupal's Layout Paragraphs
 - Alert banners on the pages Drupal names, which stay closed once closed
+- "Find a service" on every page, over the services Drupal lists
+- A step-by-step guide that remembers what a reader has done, and follows them to other pages
 - Menus, breadcrumbs and views, through Druxt
 
 ## How it works
@@ -65,7 +67,7 @@ The site needs LocalGov Drupal with its demo content, and the [Druxt module](htt
 
 ## Good to know
 
-- Search and the forms aren't here. The recording has neither.
+- "Find a service" looks through the names of the services. LocalGov Drupal's own search and forms aren't here, as the recording has neither.
 - Maps come from OpenStreetMap and videos from YouTube, so those two need the internet.
 - The site is read-only, and in English only.
 - This is a demo, and no government's website. It leaves out what GOV.UK keeps for itself: its crown, its crest and its GDS Transport font.

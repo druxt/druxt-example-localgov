@@ -1,6 +1,6 @@
 <!-- The top of a page: the trail to it, its title and its first words. -->
 <template>
-  <div class="localgov-nldesign-banner">
+  <div :class="['localgov-nldesign-banner', { 'localgov-nldesign-banner--wide': wide && image }]">
     <div class="localgov-nldesign-width">
       <slot name="breadcrumb" />
       <div :class="['localgov-nldesign-banner__inner', { 'localgov-nldesign-banner__inner--image': image }]">
@@ -24,6 +24,8 @@ export default {
     title: { type: String, required: true },
     section: { type: String, default: '' },
     image: { type: Object, default: null },
+    /** Whether the picture is as wide as the page. */
+    wide: { type: Boolean, default: false },
     background: { type: Object, default: null },
     decorative: { type: Boolean, default: true },
   },

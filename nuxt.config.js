@@ -27,7 +27,14 @@ export default {
   },
   // The site's own few rules. modules/designs.js serves each design's.
   css: ['~/assets/css/site.css'],
-  plugins: ['~/plugins/links.js', '~/plugins/stale.client.js'],
+  // plugins/smooth.client.js moves from page to page in place of Nuxt's own way.
+  features: { transitions: false },
+  plugins: [
+    '~/plugins/links.js',
+    '~/plugins/smooth.client.js',
+    '~/plugins/stale.client.js',
+    '~/plugins/words.js',
+  ],
   build: {
     // Nuxt's loading screen, with the Druxt logo and its colours.
     loadingScreen: {

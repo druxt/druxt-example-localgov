@@ -3,8 +3,14 @@
 
 .govuk-template__body {
   --council: #00625a;
+  --localgov-bar: #00443f;
+  --localgov-brand: var(--council);
+  --localgov-ink: #0b0c0c;
+  --localgov-line: #b1b4b6;
+  --localgov-tint: #f4f8fb;
 
   background: #fff;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 .localgov-text,
@@ -86,8 +92,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding: 1rem 0;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
 }
 
 .localgov-govuk-header__top :is(a, a:visited) {
@@ -97,6 +103,35 @@
 
 .localgov-govuk-header__top a:focus {
   color: #0b0c0c;
+}
+
+.localgov-govuk-header__inner .localgov-name {
+  flex: 1;
+}
+
+.localgov-govuk-header__button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid #fff;
+  background: none;
+  color: #fff;
+  font:
+    700 1.1875rem 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+
+.localgov-govuk-header__button:hover {
+  background: #fff3;
+}
+
+.localgov-govuk-header__button:focus-visible {
+  outline: 3px solid #fd0;
+  box-shadow: inset 0 0 0 1px #0b0c0c;
 }
 
 .localgov-govuk-links--inline .govuk-list {
@@ -152,6 +187,20 @@
   .localgov-govuk-header__list--closed {
     display: none;
   }
+
+  /* The icon alone, with its words for a screen reader. */
+  .localgov-govuk-header__button {
+    border: 0;
+  }
+
+  .localgov-govuk-header__button span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 @media (min-width: 640.02px) {
@@ -188,6 +237,89 @@
 
 .localgov-govuk-banner .govuk-heading-xl {
   margin-bottom: 1.875rem;
+}
+
+/* The front page's: a white box on a picture as wide as the page. */
+.localgov-govuk-banner--wide {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.localgov-govuk-banner--wide .localgov-govuk-banner__inner {
+  display: flex;
+  align-items: center;
+  min-height: 23rem;
+  padding: 0;
+}
+
+.localgov-govuk-banner--wide .localgov-govuk-banner__inner > div {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  padding: 2rem;
+  background: #fff;
+}
+
+.localgov-govuk-banner--wide .govuk-heading-xl {
+  text-wrap: balance;
+}
+
+.localgov-govuk-banner--wide img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.localgov-tasks .localgov-govuk-card {
+  position: relative;
+  padding: 1rem 3rem 1rem 1rem;
+  border: solid var(--council);
+  border-width: 0 0 4px;
+  background: var(--localgov-tint);
+}
+
+.localgov-tasks .localgov-govuk-card::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  right: 1.25rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: solid #1a65a6;
+  border-width: 3px 3px 0 0;
+  transform: rotate(45deg);
+}
+
+.localgov-tasks .localgov-govuk-card:hover {
+  background: #e4eef6;
+}
+
+.localgov-tasks .localgov-govuk-card > * {
+  margin: 0;
+}
+
+/* A tag is as wide as its words. */
+.localgov-row .govuk-tag {
+  max-width: none;
+}
+
+.localgov-govuk-banner .localgov-row {
+  margin-bottom: 1.25rem;
+}
+
+.localgov-tasks {
+  margin-top: 1.25rem;
+}
+
+.localgov-govuk-steps {
+  padding-top: 1rem;
+  border-top: 2px solid var(--council);
 }
 
 .localgov-govuk-layout {
@@ -255,8 +387,18 @@
 
 .localgov-govuk-campaign {
   display: grid;
-  align-items: center;
-  gap: 1.5rem;
+  background: var(--localgov-tint);
+}
+
+.localgov-govuk-campaign > div:first-child {
+  align-self: center;
+  padding: 1.875rem;
+}
+
+.localgov-govuk-campaign > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (min-width: 768px) {
@@ -287,7 +429,7 @@
 }
 
 .localgov-govuk-alert {
-  padding: 1.25rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid #fff6;
   background: #1a65a6;
 }
@@ -304,25 +446,8 @@
   background: #0b5c35;
 }
 
-.localgov-govuk-alert :is(h2, div, p, a, button) {
+.localgov-govuk-alert :is(h2, div, p, a, button, .localgov-text) {
   color: #fff;
-}
-
-.localgov-govuk-alert h2 {
-  margin-bottom: 0.5rem;
-}
-
-.localgov-govuk-alert__hide {
-  margin-top: 0.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  font:
-    1.1875rem 'Helvetica Neue',
-    Arial,
-    sans-serif;
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 .localgov-govuk-alert :is(a, button):focus-visible {
@@ -378,9 +503,20 @@
   }
 }
 
+/* On a phone it is the row with the name, its icons, and what they open. */
 @media (min-height: 30em) and (max-width: 640px) {
-  .localgov-govuk-header .govuk-service-navigation {
+  .localgov-govuk-header {
+    display: block;
+    position: sticky;
+    z-index: 20;
+    top: var(--druxt-example-bar-height, 0px);
+    max-height: calc(100vh - var(--druxt-example-bar-height, 0px));
     overflow-y: auto;
+  }
+
+  .localgov-govuk-header .govuk-service-navigation {
+    position: static;
+    max-height: none;
   }
 }
 

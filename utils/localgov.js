@@ -39,6 +39,23 @@ export const pathOf = (resource) => {
 export const nodeLink = (resource) => ({ to: pathOf(resource), text: resource.attributes.title })
 
 /**
+ * The links whose text has every word asked for, once each.
+ *
+ * @param {{ to: string, text: string }[]} links - The links.
+ * @param {string} words - What a reader typed.
+ * @returns {{ to: string, text: string }[]} Those that match, or none for no words.
+ */
+export const withWords = (links, words) => {
+  const wanted = words.toLowerCase().split(/\s+/).filter(Boolean)
+  if (!wanted.length) return []
+  const matches = links.filter(({ text }) =>
+    wanted.every((word) => text.toLowerCase().includes(word))
+  )
+  // An editor can have two pages with one title, and the demo does.
+  return matches.filter(({ text }, at) => matches.findIndex((one) => one.text === text) === at)
+}
+
+/**
  * The words of some HTML, for a card or a meta tag.
  *
  * @param {string} [html] - The HTML.
@@ -58,6 +75,18 @@ export const plain = (html, length = 200) => {
     .trim()
   return text.length > length ? `${text.slice(0, length).replace(/\s+\S*$/, '')}…` : text
 }
+
+/**
+ * The parts of a page, as links to them. Drupal gives each heading its `id`.
+ *
+ * @param {string} [html] - The page's HTML.
+ * @returns {{ to: string, text: string }[]} A link for each heading 2.
+ */
+export const headingsOf = (html) =>
+  [...(html || '').matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>(.*?)<\/h2>/gs)].map(([, id, text]) => ({
+    to: `#${id}`,
+    text: plain(text),
+  }))
 
 /**
  * A node's summary: the one an editor wrote, or the start of its body.

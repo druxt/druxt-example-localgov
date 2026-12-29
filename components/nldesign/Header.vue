@@ -3,14 +3,22 @@
   <header class="localgov-nldesign-header">
     <div class="localgov-nldesign-width localgov-nldesign-header__inner">
       <NuxtLink to="/" class="localgov-name">{{ name }}</NuxtLink>
-      <slot />
+      <button
+        type="button"
+        class="utrecht-button utrecht-button--secondary-action"
+        aria-controls="find-panel"
+        :aria-expanded="finding ? 'true' : 'false'"
+        @click="find"
+      >
+        <LocalgovIcon name="search" /><span>{{ $words.find.button }}</span>
+      </button>
       <button
         type="button"
         class="utrecht-button utrecht-button--secondary-action localgov-nldesign-header__menu"
         :aria-expanded="shown ? 'true' : 'false'"
         @click="shown = !shown"
       >
-        Menu
+        <LocalgovIcon name="menu" /><span>{{ $words.menu }}</span>
       </button>
     </div>
     <nav :class="['localgov-nldesign-nav', { 'localgov-nldesign-nav--closed': !shown }]" aria-label="Main">
@@ -40,14 +48,20 @@
         </li>
       </ul>
     </nav>
+    <div v-show="finding" id="find-panel" class="localgov-panel" @keydown.esc="stopFinding">
+      <div class="localgov-nldesign-width">
+        <LocalgovFindService id="find" :label="$words.find.question" />
+      </div>
+    </div>
   </header>
 </template>
 
 <script>
+import finder from '~/mixins/finder'
 import menu from '~/mixins/menu'
 
 export default {
-  mixins: [menu],
+  mixins: [finder, menu],
   props: {
     name: { type: String, required: true },
     menu: { type: Array, default: () => [] },

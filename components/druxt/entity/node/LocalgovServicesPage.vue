@@ -4,8 +4,10 @@
     <LocalgovSections :paragraphs="components" />
     <UiCallout v-if="tasks.length" title="What would you like to do?" :links="tasks" />
 
-    <template v-if="parent" #sidebar>
+    <template v-if="parent || headings.length > 1" #sidebar>
+      <UiSideNavigation v-if="headings.length > 1" :title="$words.page.contents" :items="headings" />
       <LocalgovSection
+        v-if="parent"
         :title="parent.attributes.title"
         type="node--localgov_services_page"
         :filter="{ 'localgov_services_parent.id': parent.id }"
@@ -16,7 +18,7 @@
 
 <script>
 import node from '~/mixins/node'
-import { linkOf } from '~/utils/localgov'
+import { headingsOf, linkOf } from '~/utils/localgov'
 
 export default {
   mixins: [node],
@@ -31,6 +33,7 @@ export default {
         this.related('paragraphs', item)
       )
     },
+    headings: ({ body }) => headingsOf(body),
     parent() {
       return this.related('localgov_services_parent')[0]
     },
