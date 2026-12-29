@@ -53,7 +53,14 @@ describe('the components', () => {
     expect([...used].filter((name) => !own.includes(name))).toEqual([])
   })
 
-  test.each(['govuk', 'nldesign'])('%s has a component for each of the others', (id) => {
+  test.each(['govuk', 'nldesign', 'kern'])('%s has a component for each of the others', (id) => {
     expect(filesOf(`components/${id}/`).sort()).toEqual(filesOf('components/govuk/').sort())
+  })
+
+  // It is for real government sites alone.
+  test("do not have KERN's own header", () => {
+    const sources = filesOf('components/kern/').map((file) => read(`components/kern/${file}`))
+    expect(sources.length).toBeGreaterThan(0)
+    expect(sources.filter((source) => /kopfzeile/i.test(source))).toEqual([])
   })
 })

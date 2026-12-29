@@ -103,7 +103,7 @@ test.describe('smoke: the example tools', () => {
     await expect(async () => expect(await asked()).toBe(own)).toPass({ timeout: 6000 })
   })
 
-  for (const design of ['govuk', 'nldesign', 'civictheme']) {
+  for (const design of ['govuk', 'nldesign', 'civictheme', 'kern']) {
     test(`the bar does not cover the link to the content: ${design}`, async ({ page }) => {
       await page.goto(`/news?design=${design}`)
       const skip = page.getByRole('link', { name: 'Skip to main content' })
@@ -174,6 +174,7 @@ for (const [id, design] of [
   ['govuk', 'GOV.UK Frontend'],
   ['nldesign', 'NL Design System'],
   ['civictheme', 'CivicTheme'],
+  ['kern', 'KERN'],
 ])
   test.describe(`smoke: ${id}`, () => {
     test.beforeEach(async ({ baseURL, context }) => {
@@ -574,6 +575,21 @@ test('a page from before a deploy loads again when a script is gone', async ({ p
   expect(new URL(page.url()).pathname).toBe('/news')
 })
 
+const STEP =
+  '/adult-health-and-social-care/step-by-step/request-support-adult-step-step/apply-financial-support'
+
+test('Germany has a badge on each step', async ({ page }) => {
+  await page.goto(`${STEP}?design=kern`)
+  await page.waitForLoadState('networkidle')
+  const steps = content(page).getByRole('navigation', { name: 'Step by step' })
+  const step = (name) => steps.getByRole('listitem').filter({ hasText: name })
+  await expect(step('Apply for financial support')).toContainText('You are here')
+  await expect(step('Contact the support team')).toContainText('To do')
+  await content(page).getByRole('button', { name: 'Mark as done' }).click()
+  await expect(step('Apply for financial support')).toContainText('Done')
+  await expect(steps.getByRole('progressbar', { name: '1 of 4 done' })).toBeVisible()
+})
+
 test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/news?design=civictheme')
@@ -591,7 +607,7 @@ test("the keyboard stays in CivicTheme's menu on a phone", async ({ page }) => {
   await expect(open).toBeFocused()
 })
 
-for (const id of ['govuk', 'nldesign', 'civictheme'])
+for (const id of ['govuk', 'nldesign', 'civictheme', 'kern'])
   test(`the menu stays in reach down the page: ${id}`, async ({ page }) => {
     await page.goto(`/libraries-leisure-and-culture?design=${id}`)
     await page.waitForLoadState('networkidle')

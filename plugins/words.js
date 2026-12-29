@@ -25,6 +25,7 @@ const WORDS = {
     progress: (done, count) => `${done} of ${count} done`,
     stop: 'Stop following this guide',
     title: 'Step by step',
+    todo: 'To do',
     unmark: 'Mark as not done',
   },
 }

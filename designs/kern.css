@@ -1,0 +1,649 @@
+/* What KERN leaves to each site: the frame of the page, the styles of an
+   editor's plain HTML, and the parts the kit has no component for, in KERN's own
+   colours and sizes. The kit itself is in a layer, so these rules win.
+
+   The kit is @kern-ux/native 2.10.1, unchanged, under the EUPL-1.2:
+   https://www.npmjs.com/package/@kern-ux/native */
+
+.localgov-kern {
+  --localgov-bar: var(--kern-color-neutral-950);
+  --localgov-brand: var(--kern-color-action-default);
+  --localgov-ink: var(--kern-color-layout-text-default);
+  --localgov-line: var(--kern-color-decorative-border-default);
+  --localgov-tint: var(--kern-color-layout-background-hued);
+
+  min-height: 100vh;
+  color: var(--localgov-ink);
+  font: 1.125rem/1.5 var(--kern-typography-font-family-default);
+}
+
+/* The page is light, so what is around it is too. */
+body {
+  background: #fff;
+}
+
+/* KERN has these for every page. Going back would scroll slowly, and the page
+   would have an empty strip beside it. */
+html {
+  scroll-behavior: auto;
+  scrollbar-gutter: auto;
+}
+
+/* KERN sets its font on every tag, and the example's bar has a font of its own. */
+*:not(i) {
+  font-family: inherit;
+}
+
+/* The bottom of a paragraph has no space of its own in KERN. */
+.localgov-kern :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
+}
+
+.localgov-kern .kern-heading-display {
+  font-size: clamp(2.25rem, 1.75rem + 2vw, 3rem);
+  line-height: 1.15;
+}
+
+.localgov-kern :is(a, button):not(.kern-btn):focus-visible {
+  outline: 4px solid var(--kern-color-action-focus-default);
+  outline-offset: 2px;
+}
+
+/* A link in a list has KERN's size, and one in a heading its heading's. */
+.localgov-kern .kern-title .kern-link {
+  padding: 0;
+  font: inherit;
+}
+
+.localgov-kern-width {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.localgov-kern .localgov-text > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-kern .localgov-text :is(h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.localgov-kern .localgov-text > * + :is(h2, h3, h4, h5, h6) {
+  margin-top: 2rem;
+}
+
+.localgov-kern .localgov-text h2 {
+  font-size: 1.625rem;
+}
+
+.localgov-kern .localgov-text h3 {
+  font-size: 1.3125rem;
+}
+
+.localgov-kern .localgov-text :is(h4, h5, h6) {
+  font-size: 1.125rem;
+}
+
+.localgov-kern .localgov-text :is(ul, ol) {
+  margin-bottom: 0;
+  padding-left: 1.5rem;
+}
+
+.localgov-kern .localgov-text a {
+  color: var(--kern-color-action-default);
+  text-underline-offset: 3px;
+}
+
+.localgov-kern .localgov-text a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.localgov-stack .kern-heading-large,
+.localgov-sections .kern-heading-large {
+  margin-bottom: 1rem;
+}
+
+.localgov-quote blockquote {
+  margin: 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-left: 4px solid var(--localgov-brand);
+  font-size: 1.3125rem;
+}
+
+.localgov-quote cite {
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.localgov-kern .localgov-search__row {
+  align-self: stretch;
+}
+
+.localgov-kern .localgov-search__row input {
+  background: #fff;
+}
+
+/* The header, on one line. It stays under the tools' bar as the page scrolls. A
+   short window, or one zoomed in, keeps the room to read. */
+.localgov-kern-header {
+  border-bottom: 1px solid var(--localgov-line);
+  background: #fff;
+}
+
+.localgov-kern-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding-block: 0.5rem;
+}
+
+.localgov-kern-header .localgov-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.localgov-kern-header__inner .kern-btn {
+  order: 1;
+}
+
+.localgov-kern-nav {
+  flex: 1;
+}
+
+.localgov-kern-nav li {
+  position: relative;
+}
+
+.localgov-kern-nav .kern-nav__link {
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.localgov-kern-nav .kern-nav__link .kern-label {
+  font-weight: 600;
+}
+
+.localgov-kern-nav .kern-nav__link .kern-icon {
+  width: 1.25rem;
+  min-width: 1.25rem;
+}
+
+.localgov-kern-nav .localgov-kern-nav__panel {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .localgov-kern-header .localgov-kern-header__menu {
+    display: none;
+  }
+
+  .localgov-kern-nav .localgov-kern-nav__panel {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    width: 20rem;
+    border: 1px solid var(--localgov-line);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px #0003;
+  }
+}
+
+/* The name, and the icons with their words for a screen reader. */
+@media (max-width: 767.98px) {
+  .localgov-kern-header__inner {
+    gap: 0;
+    padding-block: 0.25rem;
+  }
+
+  .localgov-kern-header .localgov-name {
+    flex: 1;
+    font-size: 1.25rem;
+  }
+
+  .localgov-kern-header__inner .kern-btn {
+    order: 0;
+    padding: 0 0.625rem;
+    border-color: transparent;
+  }
+
+  .localgov-kern-header__inner .kern-btn .kern-label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .localgov-kern-nav {
+    flex-basis: 100%;
+    padding-bottom: 0.75rem;
+  }
+
+  .localgov-kern-nav--closed {
+    display: none;
+  }
+
+  .localgov-kern-nav .kern-nav {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+}
+
+@media (min-height: 30em) {
+  /* On what a link or the keyboard goes to, and not on the page: a menu in the
+     row would then count as hidden, and the page would jump to it. */
+  :is(main, footer) * {
+    scroll-margin-top: 5rem;
+  }
+
+  .localgov-kern-header {
+    position: sticky;
+    z-index: 20;
+    top: var(--druxt-example-bar-height, 0px);
+  }
+}
+
+/* The menu opens in the header here, so it scrolls in it. */
+@media (min-height: 30em) and (max-width: 767.98px) {
+  .localgov-kern-header {
+    max-height: calc(100vh - var(--druxt-example-bar-height, 0px));
+    overflow-y: auto;
+  }
+}
+
+.localgov-kern-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.localgov-kern-trail :is(a, span) {
+  padding: 0;
+  font-size: 1rem;
+}
+
+.localgov-kern-trail li + li::before {
+  content: '›';
+  margin: 0 0.6rem;
+}
+
+.localgov-kern-banner {
+  padding: 1.25rem 0 0;
+}
+
+.localgov-kern-banner__inner {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+.localgov-kern-banner__words {
+  max-width: 46rem;
+}
+
+.localgov-kern .localgov-kern-banner__words > * + * {
+  margin-top: 0.75rem;
+}
+
+.localgov-kern-banner img,
+.localgov-kern-figure img {
+  border-radius: 4px;
+}
+
+/* The front page's: a grey band, with the picture beside the words. */
+.localgov-kern-banner--wide {
+  padding: 2rem 0;
+  background: var(--localgov-tint);
+}
+
+.localgov-kern-banner--wide h1 {
+  text-wrap: balance;
+}
+
+.localgov-kern-banner--wide .localgov-kern-banner__inner {
+  padding-top: 0;
+}
+
+@media (min-width: 900px) {
+  .localgov-kern-banner__inner--image {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .localgov-kern-banner--wide {
+    padding: 3.5rem 0;
+  }
+
+  .localgov-kern-banner--wide .localgov-kern-banner__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem;
+  }
+
+  .localgov-kern-banner--wide img {
+    width: 100%;
+    height: 21.25rem;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+}
+
+.localgov-kern-layout {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 2.5rem 4rem;
+}
+
+.localgov-kern-layout > * {
+  min-width: 0;
+}
+
+.localgov-kern-layout > div > .localgov-text {
+  max-width: 46rem;
+}
+
+@media (min-width: 900px) {
+  .localgov-kern-layout--sidebar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.localgov-kern .kern-card__media img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* The popular tasks, as two columns of rows. */
+.localgov-tasks .localgov-grid {
+  gap: 0 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .localgov-tasks .localgov-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.localgov-tasks .kern-card {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--localgov-line);
+  border-radius: 0;
+}
+
+.localgov-tasks .kern-card__container {
+  flex: 1;
+  gap: 0;
+  padding: 0.75rem 0;
+}
+
+.localgov-tasks .kern-title {
+  font-size: 1.1875rem;
+}
+
+.localgov-tasks .kern-card::after {
+  content: '→';
+  padding: 0 0.25rem;
+  color: var(--localgov-brand);
+  font-size: 1.5rem;
+}
+
+.localgov-tasks .kern-card:hover {
+  background: var(--localgov-tint);
+}
+
+/* A guide's steps, beside the text. */
+.localgov-kern-steps {
+  padding: 1.5rem;
+  border: 1px solid var(--localgov-line);
+  border-radius: 4px;
+}
+
+.localgov-kern-steps .kern-progress {
+  gap: 0.25rem;
+  margin: 0.25rem 0 1rem;
+}
+
+.localgov-kern-steps progress {
+  border: 0;
+  accent-color: var(--localgov-brand);
+}
+
+.localgov-kern-steps .kern-task-list__item {
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.localgov-kern-steps .kern-number {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.localgov-kern-steps .kern-task-list__status {
+  margin-top: 0.625rem;
+}
+
+.localgov-kern-steps [aria-current] {
+  font-weight: 600;
+}
+
+/* KERN's badges are green, blue, orange and red. This one says nothing of note. */
+.kern-badge--plain {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--kern-color-layout-border);
+}
+
+.kern-badge.kern-badge--small .kern-label {
+  padding-inline: 0.25rem 0;
+}
+
+.localgov-kern-fact,
+.localgov-kern-callout {
+  padding: 1.5rem;
+  border-radius: 4px;
+  background: var(--localgov-tint);
+}
+
+.localgov-kern-fact > .kern-heading-display {
+  color: var(--localgov-brand);
+}
+
+.localgov-kern-fact--dark {
+  background: var(--localgov-brand);
+}
+
+.localgov-kern .localgov-kern-fact--dark :is(p, div) {
+  color: #fff;
+}
+
+.localgov-kern-callout > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-kern-campaign {
+  display: grid;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--localgov-tint);
+}
+
+.localgov-kern-campaign > div:first-child {
+  align-self: center;
+  padding: 2rem;
+}
+
+.localgov-kern-campaign > div:first-child > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-kern-campaign :is(h2, h3) {
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+.localgov-kern-campaign > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .localgov-kern-campaign {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .localgov-kern-campaign--left > :first-child {
+    order: 2;
+  }
+}
+
+.localgov-kern-promo {
+  padding: 2rem;
+  border-radius: 4px;
+  background: var(--localgov-bar);
+}
+
+.localgov-kern-promo > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-kern .localgov-kern-promo :is(h2, h3, h4, p, div) {
+  color: #fff;
+}
+
+.localgov-kern-promo .kern-btn {
+  background: #fff;
+}
+
+.localgov-kern-alert {
+  background: var(--kern-color-feedback-info-background);
+}
+
+.localgov-kern-alert--warning {
+  background: var(--kern-color-feedback-warning-background);
+}
+
+.localgov-kern-alert--error {
+  background: var(--kern-color-feedback-danger-background);
+}
+
+.localgov-kern-alert--success {
+  background: var(--kern-color-feedback-success-background);
+}
+
+.localgov-kern-alert > .localgov-kern-width {
+  padding-block: 0.375rem;
+}
+
+.localgov-kern-figure {
+  margin: 0;
+}
+
+.localgov-kern-filter h2 {
+  margin-bottom: 0.75rem;
+}
+
+.localgov-kern-chip {
+  display: block;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--localgov-brand);
+  border-radius: 4px;
+  color: var(--localgov-brand);
+  text-decoration: none;
+}
+
+.localgov-kern-chip--on {
+  background: var(--localgov-brand);
+  color: #fff;
+}
+
+.localgov-kern .kern-accordion__header {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.localgov-kern .kern-accordion__header[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+.localgov-kern-tabs > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--kern-color-layout-border);
+  list-style: none;
+}
+
+.localgov-kern-tabs [role='tab'] {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-bottom: 4px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.localgov-kern-tabs [aria-selected='true'] {
+  border-color: var(--localgov-brand);
+  color: var(--localgov-brand);
+  font-weight: 600;
+}
+
+.localgov-kern-tabs__panel {
+  padding-top: 1.25rem;
+}
+
+.localgov-kern-links--inline ul {
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+.localgov-kern-footer {
+  padding: 2.5rem 0;
+  background: var(--localgov-tint);
+}
+
+.localgov-kern-footer h2 {
+  font-size: 1.125rem;
+}
+
+.localgov-kern-footer .kern-link {
+  font-size: 1rem;
+}
+
+.localgov-kern-footer hr {
+  margin: 1.5rem 0 1rem;
+}
+
+/* Only for the keyboard. Its place is the top of the window, where the bar is. */
+.localgov-kern-skip {
+  position: fixed;
+  z-index: 30;
+  top: -10rem;
+  left: 1rem;
+}
+
+.localgov-kern-skip:focus {
+  top: calc(var(--druxt-example-bar-height, 0px) + 0.5rem);
+}

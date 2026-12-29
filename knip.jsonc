@@ -36,6 +36,7 @@
         "decoupled-drupal-mock-*",
         "nuxt",
         "@fontsource/*",
+        "@kern-ux/native",
         "@nl-design-system-unstable/voorbeeld-design-tokens",
         "@utrecht/component-library-css",
         "govuk-frontend",

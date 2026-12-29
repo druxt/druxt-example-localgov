@@ -7,6 +7,7 @@ druxt
 druxtjs
 enolock
 filemime
+fira
 flyout
 fsmonitor
 fulfill
@@ -14,6 +15,7 @@ govuk
 gpgsign
 knip
 koalaman
+kopfzeile
 ksection
 lexend
 localgov

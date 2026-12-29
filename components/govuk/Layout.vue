@@ -5,11 +5,13 @@
       :class="[
         'govuk-main-wrapper',
         'localgov-govuk-layout',
-        { 'localgov-govuk-layout--sidebar': $slots.sidebar },
+        { 'localgov-govuk-layout--sidebar': $slots.sidebar || $slots.steps },
       ]"
     >
       <div class="localgov-stack"><slot /></div>
-      <aside v-if="$slots.sidebar" class="localgov-stack"><slot name="sidebar" /></aside>
+      <aside v-if="$slots.sidebar || $slots.steps" class="localgov-stack">
+        <slot name="steps" /><slot name="sidebar" />
+      </aside>
     </div>
   </div>
 </template>

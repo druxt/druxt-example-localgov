@@ -21,6 +21,16 @@ const withoutBrand = (css) =>
     .replace(/["']?GDS Transport["']?/g, 'Helvetica Neue')
     .replace(/url\([^)]*govuk-crest[^)]*\)/g, 'none')
 
+/**
+ * A kit's styles in a layer of their own, unchanged. A layer gives way to all
+ * the CSS outside it, so the site's own rules and the example's bar win over the
+ * kit's rules for plain tags.
+ *
+ * @param {string} css - The kit's styles.
+ * @returns {string} The styles, in a layer.
+ */
+const inLayer = (css) => `@layer kit {\n${css}\n}`
+
 /** What each design's stylesheet is made of, in order. */
 const SHEETS = {
   govuk: {
@@ -39,6 +49,11 @@ const SHEETS = {
     fonts: ['lexend', 400, 500, 600, 700],
     files: () => civictheme().css,
     change: ownFonts,
+  },
+  kern: {
+    fonts: ['fira-sans', 400, 500, 600],
+    files: () => [file('@kern-ux/native/dist/kern.min.css')],
+    change: inLayer,
   },
 }
 
