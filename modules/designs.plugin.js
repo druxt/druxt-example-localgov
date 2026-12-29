@@ -9,7 +9,6 @@ const read = (context) =>
 const COMPONENTS = {
   sgds: read(require.context('~/components/sgds', false, /\.vue$/)),
   civictheme: read(require.context('~/components/civictheme', false, /\.vue$/)),
-  nldesign: read(require.context('~/components/nldesign', false, /\.vue$/)),
   govuk: read(require.context('~/components/govuk', false, /\.vue$/)),
 }
 
@@ -40,7 +39,7 @@ const loaded = (href) =>
     document.head.appendChild(link)
   })
 
-// The choice is in the address, as ?design=nldesign, or else in a cookie,
+// The choice is in the address, as ?design=sgds, or else in a cookie,
 // so the server draws the page the same way the browser does.
 export default ({ app, query, req, res }, inject) => {
   const cookies = process.server ? req && req.headers.cookie : document.cookie

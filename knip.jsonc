@@ -37,8 +37,6 @@
         "nuxt",
         "@fontsource/*",
         "@govtechsg/sgds-web-component",
-        "@nl-design-system-unstable/voorbeeld-design-tokens",
-        "@utrecht/component-library-css",
         "govuk-frontend",
         "webpack",
       ],

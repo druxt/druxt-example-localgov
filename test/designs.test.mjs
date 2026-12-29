@@ -21,8 +21,8 @@ describe('the design', () => {
   })
 
   test('is read from a cookie among others', () => {
-    const cookies = 'a=1; localgov-design=nldesign; b=2'
-    expect(cookieOf(cookies, 'localgov-design')).toBe('nldesign')
+    const cookies = 'a=1; localgov-design=sgds; b=2'
+    expect(cookieOf(cookies, 'localgov-design')).toBe('sgds')
     expect(cookieOf('not-localgov-design=govuk', 'localgov-design')).toBe('')
     expect(cookieOf(undefined, 'localgov-design')).toBe('')
   })
@@ -63,7 +63,7 @@ describe('the components', () => {
     expect(silent).toEqual([])
   })
 
-  test.each(['govuk', 'nldesign', 'sgds'])('%s has a component for each of the others', (id) => {
+  test.each(['govuk', 'sgds'])('%s has a component for each of the others', (id) => {
     expect(filesOf(`components/${id}/`).sort()).toEqual(filesOf('components/govuk/').sort())
   })
 

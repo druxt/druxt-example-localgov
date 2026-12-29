@@ -10,9 +10,8 @@ Changes to this example are recorded here. The format is
 - The example: LocalGov Drupal's demo council on Druxt 0.26.0 and Nuxt 2, from
   decoupled-drupal-mock's LocalGov preset, with no Drupal site. Its tools
   and pipeline are the ones the Druxt examples share.
-- Four designs over the same Drupal, and a bar to switch between them: GOV.UK
-  Frontend 6.6.0 for the United Kingdom, NL Design System's Utrecht components
-  with its example theme for the Netherlands, CivicTheme for Australia, and
+- Three designs over the same Drupal, and a bar to switch between them: GOV.UK
+  Frontend 6.6.0 for the United Kingdom, CivicTheme for Australia, and
   the colours, sizes and text styles of SGDS 3.34.0 for Singapore. The choice is
   in a cookie or `?design=`, and the server draws the page in it.
 - The row with the menu stays under the bar as a page scrolls, in each design.
