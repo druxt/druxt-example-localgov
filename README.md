@@ -21,20 +21,29 @@ npm run dev
 
 Open <http://localhost:3000>. Press **Try it** in the bar for four small changes to make, which [DEMO.md](DEMO.md) has too. **Notes** shows and hides the explanations in the pages, and **Components** shows which file draws each part, and its code.
 
+One Drupal, in four designs:
+
 | Australia                                                                                                                     | Singapore                                                                                                                    |
 | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | ![The front page in CivicTheme: a dark teal banner with a slanted photo, and white cards over its edge](docs/civictheme.webp) | ![The same page in Singapore's style: white words over a dark photo, a red search button, and rounded cards](docs/sgds.webp) |
 | **United Kingdom**                                                                                                            | **United States**                                                                                                            |
 | ![The same page in GOV.UK's style: a white box on a wide photo of a lake, and pale cards for popular tasks](docs/govuk.webp)  | ![The same page in the U.S. style: a navy box on the photo, above a navy band of tasks with round icons](docs/uswds.webp)    |
 
+And past the front page:
+
+| News                                                                                               | A step-by-step guide                                                                                                   | The code of a card                                                                                                                    |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| ![The news page in Singapore's style: three stories as cards, each with a picture](docs/news.webp) | ![A guide's first step in GOV.UK's style, beside a list of its seven steps with the first one ticked](docs/guide.webp) | ![The news page in CivicTheme with Components on: one card is outlined, and a panel shows the Vue file that draws it](docs/code.webp) |
+
 ## What it shows
 
 - All 18 of LocalGov Drupal's content types, and 23 of its page components
-- One Drupal in four designs, switched on the page with no reload
+- Four designs, switched on the page with no reload
 - Pages an editor lays out in columns, with Drupal's Layout Paragraphs
 - Alert banners on the pages Drupal names, which stay closed once closed
 - "Find a service" on every page, over the services Drupal lists
 - A step-by-step guide that remembers what a reader has done, and follows them to other pages
+- Events by year, which change in place and keep the reader's spot on the page
 - Menus, breadcrumbs and views, through Druxt
 
 ## How it works
