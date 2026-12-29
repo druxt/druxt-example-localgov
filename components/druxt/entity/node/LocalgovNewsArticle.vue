@@ -1,8 +1,9 @@
 <template>
-  <LocalgovPage :title="title" :image="media('field_media_image')[0]">
+  <LocalgovPage :title="title">
     <template #banner><UiTagList theme="dark" :tags="tags" /></template>
+    <UiFigure v-if="picture" :image="picture" class="localgov-lead" />
     <UiBasicContent :html="body" />
-    <UiGrid v-slot="{ item }" :items="related('localgov_news_related')" title="Related news">
+    <UiGrid v-slot="{ item }" :items="related('localgov_news_related')" :title="$words.news.related">
       <UiPromoCard
         :title="item.attributes.title"
         :to="pathOf(item)"
@@ -10,6 +11,7 @@
         :image="media('field_media_image', item)[0]"
       />
     </UiGrid>
+    <p><UiLink to="/news" :text="$words.news.all" /></p>
   </LocalgovPage>
 </template>
 
@@ -29,6 +31,9 @@ export default {
     },
   },
   computed: {
+    picture() {
+      return this.media('field_media_image')[0]
+    },
     tags() {
       const date = dateOf(this.attributes.localgov_news_date)
       return [

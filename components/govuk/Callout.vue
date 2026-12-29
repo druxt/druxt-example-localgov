@@ -3,7 +3,7 @@
     <GovukHeading v-if="title" :level="level">{{ title }}</GovukHeading>
     <!-- eslint-disable-next-line vue/no-v-html -- HTML that Drupal's text format has filtered -->
     <div v-if="html" class="localgov-text" @click="$followLink" v-html="html" />
-    <div v-else class="localgov-text"><slot /></div>
+    <div v-if="!html" class="localgov-text"><slot /></div>
     <GovukItemList v-slot="{ item, index }" :items="links">
       <GovukButton
         :to="item.to"

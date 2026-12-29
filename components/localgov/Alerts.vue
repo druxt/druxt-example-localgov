@@ -1,6 +1,7 @@
 <!-- LocalGov's alert banners for the page a reader is on. Drupal sends them
-     all, each with the paths it is for. A reader who closes one does not see
-     it again until the browser is closed. -->
+     all, each with the paths it is for. Each has one line, and opens to say
+     more. A reader who hides one does not see it again until the browser is
+     closed. -->
 <template>
   <div>
     <UiAlert
@@ -10,7 +11,9 @@
       :html="(attributes.short_description || {}).processed"
       :type="kind(attributes.type_of_alert)"
       :can-close="!attributes.remove_hide_link"
+      :open="opened === id"
       theme="dark"
+      @toggle="opened = opened === id ? '' : id"
       @close="close(attributes.token)"
     />
   </div>
@@ -22,7 +25,7 @@ import { alertShows, alertType } from '~/utils/localgov'
 const KEY = 'localgov-alerts-closed'
 
 export default {
-  data: () => ({ alerts: [], closed: [] }),
+  data: () => ({ alerts: [], closed: [], opened: '' }),
   async fetch() {
     const { data } = await this.$druxt.getCollection('localgov_alert_banner--localgov_alert_banner')
     this.alerts = data || []

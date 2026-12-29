@@ -74,8 +74,10 @@ browser.
 | `components/`      | A folder for each design, this site's own parts, and Druxt's wrappers  |
 | `mixins/`          | What the node wrappers share, and what the paragraph wrappers share    |
 | `layouts/`         | The header, the footer and the "Page not found" page                   |
+| `store/`           | The step-by-step guide a reader follows                                |
 | `modules/`         | Each design's styles and fonts, from its published kit                 |
-| `plugins/`         | Links in the HTML that Drupal sends, followed without a reload         |
+| `plugins/`         | Links in Drupal's HTML, the move between pages, and the site's words   |
+| `app/`             | Where a page starts when a reader goes to it, or back to it            |
 | `assets/css/`      | The few rules that are the same in every design                        |
 | `utils/`           | How LocalGov Drupal stores links, dates, alerts and columns            |
 | `DEMO.md`          | The first-visit guide, in the file list                                |

@@ -22,7 +22,17 @@ Changes to this example are recorded here. The format is
   nothing.
 - A wrapper for each of LocalGov Drupal's 18 content types and for 23 of its
   paragraph types, its menus, its breadcrumb and its events view.
-- Alert banners on the pages Drupal names for them.
+- Alert banners on the pages Drupal names for them, on one line each. "More"
+  opens one, and "Hide" takes it away.
+- "Find a service" in the header of every page and on the front page. It looks
+  through the names of the services Drupal lists.
+- A front page with a wide photo, and the tasks that editors chose for each
+  landing page.
+- Step-by-step guides with numbered steps to mark as done. A bar follows the
+  reader to other pages, and leads back to the next step. The browser keeps it.
+- "On this page" links on a service page.
+- A page fades into the next one, unless a reader asks for less motion. Going
+  back returns to the same place on the page.
 - Links follow Druxt's own rules, so one written with the site's full address
   changes the page with no reload, and links work on a Drupal older than 11.4.
 - `DRUXT_BASE_URL`, which names a real Drupal for `npm run dev` and

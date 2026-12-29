@@ -2,7 +2,7 @@
      the title, then the body, with a column beside it when a page has one. -->
 <template>
   <div>
-    <UiBanner :title="title" :section="section" :image="image" theme="dark">
+    <UiBanner :title="title" :section="section" :image="image" :wide="wide" theme="dark">
       <template #breadcrumb><DruxtBreadcrumb /></template>
       <template v-if="summary || $slots.banner" #default>
         <UiParagraph v-if="summary" theme="dark" size="large">{{ summary }}</UiParagraph>
@@ -23,6 +23,8 @@ export default {
     summary: { type: String, default: '' },
     section: { type: String, default: '' },
     image: { type: Object, default: null },
+    /** Whether the picture is as wide as the page, as on the front page. */
+    wide: { type: Boolean, default: false },
   },
 }
 </script>
