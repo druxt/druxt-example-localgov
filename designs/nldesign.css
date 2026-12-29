@@ -466,6 +466,10 @@
   color: #fff;
 }
 
+.localgov-nldesign-promo .localgov-text a:not(:focus-visible) {
+  color: #fff;
+}
+
 .localgov-nldesign-promo .utrecht-button-link {
   background: #fff;
 }

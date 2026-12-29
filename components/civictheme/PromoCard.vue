@@ -16,12 +16,11 @@
         >
       </div>
       <component :is="`h${level}`" class="ct-promo-card__title">
-        <LocalgovAnchor
-          v-if="to"
-          :to="to"
-          :new-window="newWindow"
-          class="ct-promo-card__title-link"
-          >{{ title }}</LocalgovAnchor
+        <LocalgovAnchor v-if="to" :to="to" :new-window="newWindow" class="ct-promo-card__title-link"
+          >{{ title
+          }}<span v-if="newWindow" class="ct-visually-hidden">
+            (opens in a new tab)</span
+          ></LocalgovAnchor
         >
         <template v-else>{{ title }}</template>
       </component>

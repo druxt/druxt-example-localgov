@@ -4,13 +4,7 @@
     <img v-if="image" :src="image.src" :alt="image.alt" />
     <div class="localgov-sgds-card__words">
       <component :is="`h${level}`">
-        <LocalgovAnchor
-          v-if="to"
-          :to="to"
-          :new-window="newWindow"
-         
-          >{{ title }}</LocalgovAnchor
-        >
+        <SgdsLink v-if="to" :to="to" :text="title" :new-window="newWindow" />
         <template v-else>{{ title }}</template>
       </component>
       <p v-if="date" class="localgov-sgds-small">

@@ -420,6 +420,10 @@
   color: #fff;
 }
 
+.localgov-govuk-promo .localgov-text a:not(:focus) {
+  color: #fff;
+}
+
 .localgov-govuk-promo .localgov-text {
   margin-bottom: 1.5rem;
 }

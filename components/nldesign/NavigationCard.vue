@@ -10,7 +10,10 @@
           :to="to"
           :new-window="newWindow"
           class="utrecht-link utrecht-link--html-a"
-          >{{ title }}</LocalgovAnchor
+          >{{ title
+          }}<span v-if="newWindow" class="localgov-nldesign-hidden">
+            (opens in a new tab)</span
+          ></LocalgovAnchor
         >
         <template v-else>{{ title }}</template>
       </component>

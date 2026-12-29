@@ -657,6 +657,18 @@
   color: #fff;
 }
 
+.localgov-sgds .localgov-sgds-promo .localgov-text a {
+  color: #fff;
+}
+
+.localgov-sgds .localgov-sgds-promo .localgov-text a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.localgov-sgds .localgov-sgds-promo a:focus-visible {
+  outline-color: #fff;
+}
+
 .localgov-sgds-alert,
 .localgov-sgds-message {
   background: var(--sgds-accent-surface-muted);
