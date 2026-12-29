@@ -1,8 +1,9 @@
-<!-- The events page. Drupal's own listing has a row for each date of an event
-     that repeats, so this asks for the events themselves. The filter is in
+<!-- The events page. Druxt hands it Drupal's view, which has the page's title.
+     The view's rows are one for each date of an event that repeats, and come
+     with no pictures, so this asks for the events themselves. The filter is in
      the address, so a filtered list can be shared. -->
 <template>
-  <LocalgovPage title="Events" summary="What is on, and where.">
+  <LocalgovPage :title="title" summary="What is on, and where.">
     <DruxtExampleNote
       match="/jsonapi/node/localgov_event"
       file="components/druxt/view/LocalgovEventsListing.vue"
@@ -31,13 +32,16 @@
 </template>
 
 <script>
+import { DruxtViewsViewMixin } from 'druxt-views'
 import { eventDate, pathOf, summaryOf } from '~/utils/localgov'
 
 export default {
-  // Druxt passes the view's own rows and pager, which this does not use.
-  inheritAttrs: false,
-  head: () => ({ title: 'Events | LocalGov Drupal' }),
+  mixins: [DruxtViewsViewMixin],
+  head() {
+    return { title: `${this.title} | LocalGov Drupal` }
+  },
   computed: {
+    title: ({ display }) => (display.display_options || {}).title || '',
     year: ({ $route }) => $route.query.year || '',
   },
   methods: {

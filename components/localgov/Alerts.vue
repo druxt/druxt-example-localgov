@@ -27,7 +27,13 @@ const KEY = 'localgov-alerts-closed'
 export default {
   data: () => ({ alerts: [], closed: [], opened: '' }),
   async fetch() {
-    const { data } = await this.$druxt.getCollection('localgov_alert_banner--localgov_alert_banner')
+    // This is asked once for a visit, so nothing would use a copy in Druxt's
+    // store, and every page the server sends would carry it a second time.
+    const { data } = await this.$druxt.getCollection(
+      'localgov_alert_banner--localgov_alert_banner',
+      '',
+      this.$route.meta.langcode
+    )
     this.alerts = data || []
   },
   computed: {

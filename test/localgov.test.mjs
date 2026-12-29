@@ -40,6 +40,36 @@ describe('a link field', () => {
   })
 })
 
+describe("a page's head", () => {
+  const meta = (attributes) => ({ tag: 'meta', attributes })
+
+  test("has Drupal's title and its meta tags", () => {
+    const tags = [
+      meta({ name: 'title', content: 'News | The council' }),
+      meta({ name: 'description', content: 'What is new' }),
+      meta({ property: 'og:title', content: 'News' }),
+      { tag: 'link', attributes: { rel: 'canonical', href: '/news' } },
+    ]
+    expect(lg.headOf(tags, 'News')).toEqual({
+      title: 'News | The council',
+      meta: [
+        { hid: 'description', name: 'description', content: 'What is new' },
+        { hid: 'og:title', property: 'og:title', content: 'News' },
+      ],
+    })
+  })
+
+  test("leaves out Drupal's schema.org data, which is no meta tag", () => {
+    const image = { '@type': 'ImageObject', url: '/a.jpg' }
+    const tags = [meta({ name: 'image', content: image, schema_metatag: true })]
+    expect(lg.headOf(tags, 'News').meta).toEqual([])
+  })
+
+  test.each([[undefined], [null], [[null, meta()]]])('has the title of the node, with %j', (tags) =>
+    expect(lg.headOf(tags, 'News')).toEqual({ title: 'News', meta: [] })
+  )
+})
+
 describe('a node', () => {
   test('lives at its alias, or at its number', () => {
     expect(lg.pathOf({ attributes: { path: { alias: '/news' }, drupal_internal__nid: 4 } })).toBe(

@@ -15,7 +15,6 @@ const logo = readFileSync(resolve(__dirname, 'static/druxt.svg'))
 // path that Drupal resolves to content renders through the wrapper of its
 // type in components/druxt/entity/node/.
 export default {
-  target: 'server',
   telemetry: false,
   head: {
     htmlAttrs: { lang: 'en' },

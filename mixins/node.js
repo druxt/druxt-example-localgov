@@ -1,6 +1,6 @@
 import { DruxtEntityMixin } from 'druxt-entity'
 import resource from './resource'
-import { pathOf, summaryOf } from '~/utils/localgov'
+import { headOf, pathOf, summaryOf } from '~/utils/localgov'
 
 // For the wrapper of a content type, in components/druxt/entity/node/. The
 // wrapper says which related resources its page needs, in
@@ -14,17 +14,7 @@ export default {
 
   // The page's title and meta tags, which Drupal sends with the node.
   head() {
-    const { metatag } = this.attributes
-    const tags = (Array.isArray(metatag) ? metatag : []).filter(
-      (item) => item && item.tag === 'meta' && item.attributes
-    )
-    const title = tags.find(({ attributes }) => attributes.name === 'title')
-    return {
-      title: title ? title.attributes.content : this.title,
-      meta: tags
-        .filter((item) => item !== title)
-        .map(({ attributes }) => ({ hid: attributes.name || attributes.property, ...attributes })),
-    }
+    return headOf(this.attributes.metatag, this.title)
   },
 
   computed: {

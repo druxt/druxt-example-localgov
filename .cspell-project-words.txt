@@ -16,6 +16,7 @@ gpgsign
 knip
 koalaman
 ksection
+langcode
 lexend
 localgov
 metatag
