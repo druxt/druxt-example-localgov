@@ -8,7 +8,8 @@ or run `git checkout . && git clean -fd` in the terminal in GitHub Codespaces.
 The site is a council's, from LocalGov Drupal: the services, news, events and
 directories that councils in the UK and Ireland publish. Druxt draws every
 page from what Drupal sends, using Vue components you can edit. The bar at the
-top changes the design: the United Kingdom's, the Netherlands' or Australia's.
+top changes the design: the United Kingdom's, the Netherlands', Australia's
+or Singapore's.
 
 Reading tip: this file reads fine as it is. For a formatted view, press the
 "Open Preview to the Side" button at the top right of the editor.
@@ -117,7 +118,8 @@ package, which every Druxt example shares.
 ## Where to go next
 
 - The Druxt documentation: <https://druxtjs.org>
-- The three design systems: <https://design-system.service.gov.uk>,
-  <https://nldesignsystem.nl> and <https://www.civictheme.io>
+- The design systems: <https://design-system.service.gov.uk>,
+  <https://nldesignsystem.nl>, <https://www.civictheme.io> and
+  <https://www.designsystem.tech.gov.sg>
 - This example's code: <https://github.com/druxt/druxt-example-localgov>
 - README.md, in the file list, explains how the example is built.

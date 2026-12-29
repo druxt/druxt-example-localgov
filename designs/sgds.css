@@ -1,0 +1,907 @@
+/* Singapore's design system keeps the styles of its components inside its web
+   components. This file draws the same parts for Vue, with the design system's
+   own colours, sizes and corners. The kit itself is in a layer, so these rules
+   win.
+
+   The kit is @govtechsg/sgds-web-component 3.34.0, Copyright (c) 2026 Government
+   Technology Agency of Singapore (GovTech), under the MIT licence:
+   https://github.com/GovTechSG/sgds-web-component */
+
+/* The kit's red theme, in the names its other colours are made from. */
+:root {
+  --sgds-product-primary-100: var(--gt-color-100);
+  --sgds-product-primary-200: var(--gt-color-200);
+  --sgds-product-primary-400: var(--gt-color-400);
+  --sgds-product-primary-600: var(--gt-color-600);
+  --sgds-product-primary-700: var(--gt-color-700);
+  --sgds-product-primary-800: var(--gt-color-800);
+}
+
+.localgov-sgds {
+  --localgov-bar: var(--sgds-product-primary-800);
+  --localgov-brand: var(--sgds-primary-surface-default);
+  --localgov-ink: var(--sgds-color-default);
+  --localgov-line: var(--sgds-border-color-muted);
+  --localgov-tint: var(--sgds-surface-raised);
+
+  /* SGDS's links are blue, and its buttons have the site's own colour. */
+  --sgds-link-color-default: var(--sgds-blue-700);
+  --sgds-link-color-emphasis: var(--sgds-blue-900);
+
+  min-height: 100vh;
+  background: var(--sgds-bg-default);
+  color: var(--sgds-body-color-default);
+  font: var(--sgds-font-size-18) / 1.55 var(--sgds-font-family-body);
+}
+
+.localgov-sgds :is(h1, h2, h3, h4, h5, h6, p, ul, ol) {
+  margin-bottom: 0;
+}
+
+.localgov-sgds :is(p, ul, ol, li, label, input) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.localgov-sgds h1 {
+  font-size: clamp(2.25rem, 1.75rem + 2vw, 3rem);
+  line-height: 1.15;
+}
+
+.localgov-sgds h4 {
+  line-height: 1.4;
+}
+
+.localgov-sgds :is(a, button, input):focus-visible {
+  outline: 3px solid var(--sgds-blue-600);
+  outline-offset: 2px;
+}
+
+.localgov-sgds .localgov-sgds-small {
+  color: var(--sgds-body-color-subtle);
+  font-size: var(--sgds-font-size-16);
+  line-height: 1.5;
+}
+
+.localgov-sgds .localgov-sgds-large {
+  font-size: var(--sgds-font-size-20);
+  line-height: 1.5;
+}
+
+/* SGDS marks a link that opens a new tab. The example's bar has its own icons. */
+[class*='druxt-example'] a::after {
+  content: none;
+}
+
+.localgov-sgds-width {
+  box-sizing: border-box;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.localgov-sgds-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.localgov-sgds .localgov-text > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-sgds .localgov-text > * + :is(h2, h3, h4, h5, h6) {
+  margin-top: 2rem;
+}
+
+.localgov-sgds .localgov-text li + li {
+  margin-top: var(--sgds-list-spacing-sm);
+}
+
+.localgov-stack h2:not(.localgov-text h2),
+.localgov-sections h2:not(.localgov-text h2) {
+  margin-bottom: 1rem;
+}
+
+.localgov-quote blockquote {
+  margin: 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-left: 4px solid var(--localgov-brand);
+  font-size: var(--sgds-font-size-22);
+}
+
+.localgov-quote cite {
+  font-size: 1rem;
+  font-style: normal;
+}
+
+.localgov-sgds-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--sgds-dimension-48);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--sgds-primary-border-color-default);
+  border-radius: var(--sgds-interactive-border-radius);
+  background: var(--sgds-primary-surface-default);
+  color: #fff;
+  font: 600 1rem/1.25 var(--sgds-font-family-label);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.localgov-sgds-button:is(:hover, :focus) {
+  background: var(--sgds-primary-surface-emphasis);
+  color: #fff;
+}
+
+.localgov-sgds-button--secondary {
+  background: #fff;
+  color: var(--sgds-primary-color-default);
+}
+
+.localgov-sgds-button--secondary:is(:hover, :focus) {
+  background: var(--sgds-primary-surface-muted);
+  color: var(--sgds-primary-color-emphasis);
+}
+
+.localgov-sgds .localgov-search label {
+  font-weight: 700;
+}
+
+.localgov-sgds .localgov-search__row input {
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--sgds-border-color-default);
+  border-right: 0;
+  border-radius: var(--sgds-form-border-radius) 0 0 var(--sgds-form-border-radius);
+  background: #fff;
+  color: var(--localgov-ink);
+  font-family: inherit;
+}
+
+.localgov-sgds .localgov-search label + div {
+  margin-top: 0.5rem;
+}
+
+/* The header, on one line. It stays under the tools' bar as the page scrolls. A
+   short window, or one zoomed in, keeps the room to read. */
+.localgov-sgds-header {
+  position: relative;
+  z-index: 20;
+  background: #fff;
+  box-shadow: 0 2px 4px 0 hsla(0, 0%, 5%, 0.08);
+}
+
+.localgov-sgds-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.localgov-sgds-header .localgov-name {
+  flex: 1;
+  color: inherit;
+  font-size: var(--sgds-font-size-20);
+}
+
+.localgov-sgds-header__inner .localgov-sgds-button {
+  order: 1;
+  min-height: 2.75rem;
+}
+
+.localgov-sgds-header .localgov-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.localgov-sgds-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.localgov-sgds-nav > ul {
+  display: flex;
+}
+
+.localgov-sgds-nav li {
+  position: relative;
+  margin: 0;
+}
+
+.localgov-sgds-nav > ul > li > :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 1rem/1.25 var(--sgds-font-family-label);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.localgov-sgds-nav > ul > li > :is(a, button):hover,
+.localgov-sgds-nav > ul > .localgov-sgds-nav__active > :is(a, button) {
+  color: var(--sgds-primary-color-default);
+}
+
+.localgov-sgds-nav .localgov-sgds-nav__panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  .localgov-sgds-header .localgov-sgds-header__menu {
+    display: none;
+  }
+
+  .localgov-sgds-nav .localgov-sgds-nav__panel {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    width: 20rem;
+    border-radius: var(--sgds-overlay-border-radius);
+    box-shadow: 0 8px 24px #0003;
+  }
+}
+
+/* The name, and the icons with their words for a screen reader. */
+@media (max-width: 767.98px) {
+  .localgov-sgds-header__inner {
+    gap: 0;
+    padding-block: 0.25rem;
+  }
+
+  .localgov-sgds-header__inner .localgov-sgds-button {
+    order: 0;
+    padding: 0 0.75rem;
+    border-color: transparent;
+    color: inherit;
+  }
+
+  .localgov-sgds-header__inner .localgov-sgds-button span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .localgov-sgds-nav {
+    flex-basis: 100%;
+    padding-bottom: 0.75rem;
+  }
+
+  .localgov-sgds-nav--closed {
+    display: none;
+  }
+
+  .localgov-sgds-nav > ul {
+    display: block;
+  }
+
+  .localgov-sgds-nav > ul > li > :is(a, button) {
+    padding: 0;
+  }
+}
+
+@media (min-height: 30em) {
+  /* On what a link or the keyboard goes to, and not on the page: a menu in the
+     row would then count as hidden, and the page would jump to it. */
+  :is(main, footer) * {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .localgov-sgds-header {
+    position: sticky;
+    top: var(--druxt-example-bar-height, 0px);
+  }
+}
+
+/* The menu opens in the header here, so it scrolls in it. */
+@media (min-height: 30em) and (max-width: 767.98px) {
+  .localgov-sgds-header {
+    max-height: calc(100vh - var(--druxt-example-bar-height, 0px));
+    overflow-y: auto;
+  }
+}
+
+.localgov-sgds-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  font-size: 1rem;
+  list-style: none;
+}
+
+.localgov-sgds-trail li {
+  margin: 0;
+}
+
+.localgov-sgds-trail li + li::before {
+  content: '›';
+  margin: 0 0.6rem;
+}
+
+.localgov-sgds-banner {
+  padding: 1.25rem 0 2rem;
+  background: var(--localgov-tint);
+}
+
+.localgov-sgds-banner__inner {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+.localgov-sgds-banner__words {
+  max-width: 46rem;
+}
+
+.localgov-sgds .localgov-sgds-banner__words > * + * {
+  margin-top: 0.75rem;
+}
+
+.localgov-sgds-banner img,
+.localgov-sgds-figure img {
+  border-radius: var(--sgds-surface-border-radius);
+}
+
+@media (min-width: 900px) {
+  .localgov-sgds-banner__inner--image {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+/* The front page's: the words over a dark photo. */
+.localgov-sgds-banner--wide {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 28rem;
+  padding: 3rem 0;
+  background: var(--sgds-surface-inverse);
+  color: #fff;
+  text-align: center;
+}
+
+.localgov-sgds-banner--wide .localgov-sgds-width {
+  width: 100%;
+}
+
+.localgov-sgds-banner--wide .localgov-sgds-banner__inner {
+  display: block;
+  padding: 0;
+}
+
+.localgov-sgds-banner--wide .localgov-sgds-banner__words {
+  position: relative;
+  z-index: 1;
+  max-width: 45rem;
+  margin: 0 auto;
+}
+
+.localgov-sgds .localgov-sgds-banner--wide :is(h1, p, label) {
+  color: inherit;
+}
+
+.localgov-sgds .localgov-sgds-banner--wide h1 {
+  text-wrap: balance;
+}
+
+.localgov-sgds-banner--wide .localgov-find {
+  max-width: none;
+  text-align: left;
+}
+
+.localgov-sgds .localgov-sgds-banner--wide .localgov-find__box p {
+  color: var(--localgov-ink);
+}
+
+.localgov-sgds-banner--wide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 38%;
+  filter: brightness(0.45);
+}
+
+.localgov-sgds-layout {
+  padding-block: 2.5rem 4rem;
+}
+
+.localgov-sgds-layout > div > * {
+  min-width: 0;
+}
+
+.localgov-sgds-layout .localgov-stack > .localgov-text {
+  max-width: 46rem;
+}
+
+.localgov-sgds-layout__columns {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .localgov-sgds-layout__columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+/* What a step says, in a box below the steps. */
+.localgov-sgds-layout__box {
+  box-sizing: border-box;
+  max-width: 47.5rem;
+  margin: 2.5rem auto 0;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--localgov-line);
+  border-radius: var(--sgds-surface-border-radius);
+}
+
+.localgov-sgds-steps ol {
+  padding: 0;
+}
+
+.localgov-sgds-steps li {
+  margin: 0;
+}
+
+.localgov-sgds-steps a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.localgov-sgds-steps a:hover {
+  text-decoration: underline;
+}
+
+.localgov-sgds-steps .localgov-steps__step--done::before {
+  border-color: var(--localgov-brand);
+}
+
+/* From one mark to the next, across the page. */
+@media (min-width: 768px) {
+  .localgov-sgds-steps ol {
+    display: flex;
+  }
+
+  .localgov-sgds-steps li {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0 0.5rem;
+    text-align: center;
+  }
+
+  .localgov-sgds-steps .localgov-steps__list > li:not(:last-child)::before {
+    top: 1rem;
+    right: calc(-50% + 1.5rem);
+    bottom: auto;
+    left: calc(50% + 1.5rem);
+    border-top: 2px solid var(--localgov-line);
+    border-left: 0;
+  }
+
+  .localgov-sgds-steps .localgov-steps__list > .localgov-steps__step--done:not(:last-child)::before {
+    border-color: var(--localgov-brand);
+  }
+}
+
+.localgov-sgds-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--localgov-line);
+  border-radius: var(--sgds-surface-border-radius);
+  background: #fff;
+}
+
+.localgov-sgds-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.localgov-sgds-card__words {
+  padding: 1.25rem;
+}
+
+.localgov-sgds-card__words > * + * {
+  margin-top: 0.5rem;
+}
+
+.localgov-sgds-card :is(h2, h3) {
+  font-size: var(--sgds-font-size-20);
+  line-height: 1.35;
+}
+
+.localgov-sgds-card ul:not(.localgov-row) {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.localgov-sgds-card li {
+  margin: 0;
+}
+
+.localgov-sgds-card--service {
+  border: 0;
+  background: var(--localgov-tint);
+}
+
+.localgov-tasks .localgov-grid {
+  gap: 1rem;
+}
+
+.localgov-tasks .localgov-sgds-card h3 {
+  font-size: var(--sgds-font-size-18);
+}
+
+.localgov-tasks .localgov-sgds-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.localgov-tasks .localgov-sgds-card:hover {
+  border-color: var(--localgov-brand);
+}
+
+.localgov-tasks .localgov-sgds-card__words > * + * {
+  margin-top: 0.125rem;
+}
+
+.localgov-sgds-fact,
+.localgov-sgds-callout {
+  padding: 1.5rem;
+  border-radius: var(--sgds-surface-border-radius);
+  background: var(--localgov-tint);
+}
+
+.localgov-sgds .localgov-sgds-fact__title {
+  color: var(--localgov-brand);
+  font-size: var(--sgds-font-size-40);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.localgov-sgds-fact__title + * {
+  margin-top: 0.25rem;
+}
+
+.localgov-sgds-fact--dark {
+  background: var(--localgov-brand);
+}
+
+.localgov-sgds .localgov-sgds-fact--dark :is(p, div) {
+  color: #fff;
+}
+
+.localgov-sgds-callout > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-sgds-campaign {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--sgds-surface-border-radius);
+  background: var(--localgov-tint);
+}
+
+.localgov-sgds-campaign > div:first-child {
+  align-self: center;
+  padding: 2rem;
+}
+
+.localgov-sgds-campaign > div:first-child > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-sgds-campaign :is(h2, h3) {
+  font-size: var(--sgds-font-size-32);
+  line-height: 1.25;
+}
+
+.localgov-sgds-campaign > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .localgov-sgds-campaign {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .localgov-sgds-campaign--left > :first-child {
+    order: 2;
+  }
+}
+
+.localgov-sgds-promo {
+  padding: 2rem;
+  border-radius: var(--sgds-surface-border-radius);
+  background: var(--localgov-bar);
+}
+
+.localgov-sgds-promo > * + * {
+  margin-top: 1rem;
+}
+
+.localgov-sgds .localgov-sgds-promo :is(h2, h3, h4, p, div) {
+  color: #fff;
+}
+
+.localgov-sgds-alert,
+.localgov-sgds-message {
+  background: var(--sgds-accent-surface-muted);
+}
+
+.localgov-sgds-alert--warning {
+  background: var(--sgds-warning-surface-muted);
+}
+
+.localgov-sgds-alert--error {
+  background: var(--sgds-danger-surface-muted);
+}
+
+.localgov-sgds-alert--success {
+  background: var(--sgds-success-surface-muted);
+}
+
+.localgov-sgds-alert > .localgov-sgds-width {
+  padding-block: 0.375rem;
+}
+
+.localgov-sgds .localgov-alert h2 {
+  font-size: 1rem;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+.localgov-sgds .localgov-alert button {
+  font-size: 1rem;
+}
+
+.localgov-sgds-message {
+  padding: 1rem 1.25rem;
+  border-radius: var(--sgds-surface-border-radius);
+}
+
+.localgov-sgds-message > * + * {
+  margin-top: 0.5rem;
+}
+
+.localgov-sgds-message h3 {
+  font-size: var(--sgds-font-size-20);
+}
+
+.localgov-sgds-figure {
+  margin: 0;
+}
+
+.localgov-sgds-side h2,
+.localgov-sgds-filter h2 {
+  font-size: var(--sgds-font-size-18);
+}
+
+.localgov-sgds-side ul {
+  padding: 0;
+  border-left: 2px solid var(--localgov-line);
+  list-style: none;
+}
+
+.localgov-sgds-side li {
+  margin: 0;
+}
+
+.localgov-sgds-side a {
+  display: block;
+  margin-left: -2px;
+  padding: 0.5rem 1rem;
+  border-left: 2px solid transparent;
+}
+
+.localgov-sgds-side a[aria-current] {
+  border-color: var(--localgov-brand);
+  color: var(--sgds-primary-color-default);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.localgov-sgds-filter h2 {
+  margin-bottom: 0.75rem;
+}
+
+.localgov-sgds .localgov-row > li {
+  margin: 0;
+}
+
+.localgov-sgds-chip {
+  display: block;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--localgov-line);
+  border-radius: var(--sgds-interactive-border-radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.localgov-sgds-chip--on,
+.localgov-sgds-chip--on:hover {
+  border-color: var(--localgov-brand);
+  background: var(--localgov-brand);
+  color: #fff;
+}
+
+.localgov-sgds .localgov-sgds-tag {
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--sgds-indicator-border-radius);
+  background: var(--sgds-neutral-surface-muted);
+  font-size: var(--sgds-font-size-14);
+}
+
+.localgov-sgds-accordion {
+  overflow: hidden;
+  border: 1px solid var(--localgov-line);
+  border-radius: var(--sgds-surface-border-radius);
+}
+
+.localgov-sgds-accordion > div + div {
+  border-top: 1px solid var(--localgov-line);
+}
+
+.localgov-sgds-accordion button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 var(--sgds-font-size-18) / 1.4 var(--sgds-font-family-subtitle);
+  text-align: left;
+  cursor: pointer;
+}
+
+.localgov-sgds-accordion button:hover {
+  background: var(--localgov-tint);
+}
+
+.localgov-sgds-accordion button:focus-visible {
+  outline-offset: -3px;
+}
+
+.localgov-sgds-accordion [aria-expanded='true'] .localgov-icon {
+  transform: rotate(180deg);
+}
+
+.localgov-sgds-accordion__content {
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+
+.localgov-sgds-tabs > ul {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  border-bottom: 1px solid var(--localgov-line);
+  list-style: none;
+}
+
+.localgov-sgds-tabs > ul > li {
+  margin: 0;
+}
+
+.localgov-sgds-tabs [role='tab'] {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.localgov-sgds-tabs [aria-selected='true'] {
+  border-color: var(--localgov-brand);
+  color: var(--sgds-primary-color-default);
+  font-weight: 600;
+}
+
+.localgov-sgds-tabs__panel {
+  padding-top: 1.25rem;
+}
+
+.localgov-sgds-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.localgov-sgds-table :is(th, td) {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--localgov-line);
+  text-align: left;
+}
+
+.localgov-sgds-table caption {
+  font-size: 1rem;
+  text-align: left;
+}
+
+.localgov-sgds-table--striped tbody tr:nth-child(odd) {
+  background: var(--localgov-tint);
+}
+
+.localgov-sgds-links ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.localgov-sgds-links li {
+  margin: 0;
+}
+
+.localgov-sgds-links--inline ul {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.localgov-sgds-footer {
+  padding: 2.5rem 0;
+  background: var(--sgds-surface-inverse);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.localgov-sgds .localgov-sgds-footer :is(a, h2, p) {
+  color: #fff;
+}
+
+.localgov-sgds .localgov-sgds-footer h2 {
+  font-size: var(--sgds-font-size-18);
+}
+
+.localgov-sgds-footer hr {
+  margin: 1.5rem 0 1rem;
+  border: 0;
+  border-top: 1px solid var(--sgds-gray-700);
+}
+
+/* Only for the keyboard. Its place is the top of the window, where the bar is. */
+.localgov-sgds-skip {
+  position: fixed;
+  z-index: 30;
+  top: -10rem;
+  left: 1rem;
+}
+
+.localgov-sgds-skip:focus {
+  top: calc(var(--druxt-example-bar-height, 0px) + 0.5rem);
+}

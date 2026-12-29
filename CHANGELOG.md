@@ -10,10 +10,11 @@ Changes to this example are recorded here. The format is
 - The example: LocalGov Drupal's demo council on Druxt 0.26.0 and Nuxt 2, from
   decoupled-drupal-mock's LocalGov preset, with no Drupal site. Its tools
   and pipeline are the ones the Druxt examples share.
-- Three designs over the same Drupal, and a bar to switch between them: GOV.UK
+- Four designs over the same Drupal, and a bar to switch between them: GOV.UK
   Frontend 6.6.0 for the United Kingdom, NL Design System's Utrecht components
-  with its example theme for the Netherlands, and CivicTheme for Australia. The
-  choice is in a cookie or `?design=`, and the server draws the page in it.
+  with its example theme for the Netherlands, CivicTheme for Australia, and
+  the colours, sizes and text styles of SGDS 3.34.0 for Singapore. The choice is
+  in a cookie or `?design=`, and the server draws the page in it.
 - The row with the menu stays under the bar as a page scrolls, in each design.
 - A page that was open during a deploy loads again when its scripts are gone.
 - CivicTheme's components in Vue, in `components/civictheme/`, with the markup
@@ -28,8 +29,8 @@ Changes to this example are recorded here. The format is
   through the names of the services Drupal lists.
 - A front page with a wide photo, and the tasks that editors chose for each
   landing page.
-- Step-by-step guides with numbered steps to mark as done. A bar follows the
-  reader to other pages, and leads back to the next step. The browser keeps it.
+- Step-by-step guides with numbered steps to mark as done. Singapore has
+  them across the page. A bar follows the reader to other pages, and leads back to the next step. The browser keeps it.
 - "On this page" links on a service page.
 - A page fades into the next one, unless a reader asks for less motion. Going
   back returns to the same place on the page.

@@ -10,6 +10,7 @@ filemime
 flyout
 fsmonitor
 fulfill
+govtechsg
 govuk
 gpgsign
 knip
@@ -33,6 +34,7 @@ quot
 reflows
 rsquo
 sendemail
+sgds
 stackblitz
 sublanding
 subsite

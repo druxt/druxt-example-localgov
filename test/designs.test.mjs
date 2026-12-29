@@ -53,7 +53,14 @@ describe('the components', () => {
     expect([...used].filter((name) => !own.includes(name))).toEqual([])
   })
 
-  test.each(['govuk', 'nldesign'])('%s has a component for each of the others', (id) => {
+  test.each(['govuk', 'nldesign', 'sgds'])('%s has a component for each of the others', (id) => {
     expect(filesOf(`components/${id}/`).sort()).toEqual(filesOf('components/govuk/').sort())
+  })
+
+  // It is for real government sites alone.
+  test("do not have SGDS's own masthead", () => {
+    const sources = filesOf('components/sgds/').map((file) => read(`components/sgds/${file}`))
+    expect(sources.length).toBeGreaterThan(0)
+    expect(sources.filter((source) => /masthead/i.test(source))).toEqual([])
   })
 })
