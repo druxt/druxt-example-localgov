@@ -49,3 +49,8 @@ Changes to this example are recorded here. The format is
   what Drupal answered. The name in the bar goes to the other Druxt examples.
 - A licence for `components/civictheme/`, GPL-2.0-or-later. The screenshots are
   under it too. The rest of the example is MIT.
+
+### Fixed
+
+- A news article's head no longer has Drupal's schema.org data in it as meta tags,
+  some of them with `[object Object]` for their words.

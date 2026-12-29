@@ -108,6 +108,28 @@ export const summaryOf = (resource) => {
 }
 
 /**
+ * A page's title and meta tags, from Drupal's Metatag module. It lists its
+ * schema.org data with them, which is for a script of its own and is no meta tag.
+ *
+ * @param {object[]} [metatag] - The node's `metatag`.
+ * @param {string} title - The node's own title, for a page with none there.
+ * @returns {{ title: string, meta: object[] }} What Nuxt's `head` takes.
+ */
+export const headOf = (metatag, title) => {
+  const tags = (Array.isArray(metatag) ? metatag : [])
+    .filter((item) => item && item.tag === 'meta')
+    .map(({ attributes }) => attributes)
+    .filter((attributes) => attributes && !attributes.schema_metatag)
+  const own = tags.find(({ name }) => name === 'title')
+  return {
+    title: own ? own.content : title,
+    meta: tags
+      .filter((tag) => tag !== own)
+      .map((tag) => ({ hid: tag.name || tag.property, ...tag })),
+  }
+}
+
+/**
  * A day, for a reader and for a machine. The words are the same on the server
  * and in the browser, whatever the time zone of either.
  *
