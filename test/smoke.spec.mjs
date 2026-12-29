@@ -546,10 +546,12 @@ test("the arrow on the United Kingdom's tasks is part of the link", async ({ pag
 
 for (const id of ['civictheme', 'sgds', 'govuk', 'uswds']) {
   test(`a filter leaves a reader at the list: ${id}`, async ({ page }) => {
+    // A tall window, where a short list could end the page too soon.
+    await page.setViewportSize({ width: 1280, height: 1300 })
     await page.goto(`/events?design=${id}`)
     const cards = page.locator('main h2 a')
     const all = await cards.count()
-    const year = page.locator('main a[href*="year="]').first()
+    const year = page.locator('main a[href*="year="]').last()
     await year.evaluate((link) => window.scrollBy(0, link.getBoundingClientRect().top - 300))
     const before = await page.evaluate(() => window.scrollY)
     expect(before).toBeGreaterThan(0)

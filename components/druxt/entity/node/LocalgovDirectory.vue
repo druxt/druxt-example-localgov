@@ -10,6 +10,7 @@
     <LocalgovList
       v-if="types.length"
       v-slot="{ items }"
+      class="localgov-filtered"
       :type="types.map((type) => `node--${type}`)"
       :filter="{ 'localgov_directory_channels.id': entity.id }"
     >

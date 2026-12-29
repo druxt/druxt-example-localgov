@@ -468,3 +468,9 @@ main {
     overflow-y: auto;
   }
 }
+
+/* A list that a filter makes short keeps a screen's height. With less, the page
+   would end too soon, and the browser would move a reader up. */
+.localgov-filtered {
+  min-height: 100vh;
+}
